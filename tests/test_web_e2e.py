@@ -512,3 +512,40 @@ def test_web_title_xss_escape_and_prose_placeholder_collision(tmp_path: Path) ->
         assert "<script>window.__xss=1</script>" not in text
         assert "&lt;/title&gt;&lt;script&gt;window.__xss=1&lt;/script&gt;" in text
     assert "@@CSATMATH_99@@" in (out_site / "2027" / "COM-01" / "index.html").read_text(encoding="utf-8")
+
+
+def test_subpath_deployment_pdfjs_asset_resolution(tmp_path: Path) -> None:
+    """GitHub Pages 서브패스(/csat-2027-math/) 배포에서도 pdf_viewer.js가 PDF.js 모듈·워커를 200으로 로드하는지 검증한다."""
+    mount_root = tmp_path / "pages_root"
+    sub_site = mount_root / "csat-2027-math"
+    build_web(2027, sub_site, items=["COM-07"], commit_sha="deadbeef1234")
+    server, root_url = _serve_directory(mount_root)
+    try:
+        with sync_playwright() as p:
+            browser, context = _new_clipboard_context(p)
+            try:
+                page = context.new_page()
+                bad_statuses: list[tuple[int, str]] = []
+                page.on(
+                    "response",
+                    lambda resp: bad_statuses.append((resp.status, resp.url)) if resp.status >= 400 else None,
+                )
+                page.goto(f"{root_url}/csat-2027-math/2027/COM-07/index.html", wait_until="networkidle")
+                page.get_by_role("button", name="문제 보기").click()
+                page.wait_for_function(
+                    """() => {
+                        const c = document.querySelector('.viewer-canvas');
+                        return c && !c.hidden && c.dataset.renderedForm === 'odd';
+                    }""",
+                    timeout=30000,
+                )
+                assert not bad_statuses, f"서브패스 배포에서 4xx/5xx 응답 발생: {bad_statuses}"
+                stats = _canvas_pixel_stats(page)
+                assert stats["ready"] is True and int(stats["nonWhite"]) > 200
+                page.close()
+            finally:
+                context.close()
+                browser.close()
+    finally:
+        server.shutdown()
+        server.server_close()

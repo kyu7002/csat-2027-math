@@ -2,9 +2,13 @@ const pdfCache = (window.__kicePdfCache = window.__kicePdfCache || {});
 let pdfjsPromise = null;
 
 function resolveAssetUrl(basePath, rel) {
-  const cleanBase = (basePath || ".").replace(/\/+$/, "");
   const cleanRel = rel.replace(/^\/+/, "");
-  return cleanBase === "." ? `./${cleanRel}` : `${cleanBase}/${cleanRel}`;
+  if (typeof import.meta !== "undefined" && import.meta.url) {
+    return new URL(`../${cleanRel}`, import.meta.url).href;
+  }
+  const cleanBase = (basePath || ".").replace(/\/+$/, "");
+  const docRel = cleanBase === "." ? `./${cleanRel}` : `${cleanBase}/${cleanRel}`;
+  return new URL(docRel, document.baseURI).href;
 }
 
 async function getPdfjsLib(basePath) {
