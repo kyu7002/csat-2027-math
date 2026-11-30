@@ -1,0 +1,1395 @@
+{
+  "version": "4.19.0",
+  "mathlib": "c44e0c8ee63ca166450922a373c7409c5d26b00b",
+  "environment": "Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)\nc44e0c8ee63ca166450922a373c7409c5d26b00b",
+  "modules": [
+    {
+      "module": "Common",
+      "sha256": "ec7ae8467988a3362cb439984cb34221f9642eab96fa4e62e6af0e1fb38f966d",
+      "status": "passed",
+      "exit_code": 0,
+      "seconds": 73.2,
+      "theorems": [
+        {
+          "name": "CSAT2027.Common.q09_factor",
+          "statement": "CSAT2027.Common.q09_factor : ∀ (t : ℝ), CSAT2027.Common.q09Velocity t = 3 * (t - 1) * (t - 5)",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "native": false
+        },
+        {
+          "name": "CSAT2027.Common.q09_nonneg",
+          "statement": "CSAT2027.Common.q09_nonneg : ∀ (t : ℝ), 0 ≤ t → t ≤ 1 → 0 ≤ CSAT2027.Common.q09Velocity t",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "native": false
+        },
+        {
+          "name": "CSAT2027.Common.q09_nonpos",
+          "statement": "CSAT2027.Common.q09_nonpos : ∀ (t : ℝ), 1 ≤ t → t ≤ 2 → CSAT2027.Common.q09Velocity t ≤ 0",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "native": false
+        },
+        {
+          "name": "CSAT2027.Common.q09_endpoint_calculation",
+          "statement": "CSAT2027.Common.q09_endpoint_calculation : CSAT2027.Common.q09Primitive 1 - CSAT2027.Common.q09Primitive 0 -\n    (CSAT2027.Common.q09Primitive 2 - CSAT2027.Common.q09Primitive 1) =\n  12",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "native": false
+        },
+        {
+          "name": "CSAT2027.Common.q10_side_squared",
+          "statement": "CSAT2027.Common.q10_side_squared : ∀ (a b c k : ℝ),\n  a = 3 * k → b = 4 * k → c ^ 2 = a ^ 2 + b ^ 2 - 2 * a * b * (1 / 3) → c ^ 2 = 4 * 17 * (1 - (1 / 3) ^ 2) → a ^ 2 = 32",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "native": false
+        },
+        {
+          "name": "CSAT2027.Common.q10_positive_length",
+          "statement": "CSAT2027.Common.q10_positive_length : ∀ (a : ℝ), 0 < a → a ^ 2 = 32 → a = 4 * √2",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "native": false
+        },
+        {
+          "name": "CSAT2027.Common.q11_tangent_algebra",
+          "statement": "CSAT2027.Common.q11_tangent_algebra : ∀ (f1 fp1 : ℝ), f1 = 7 - 11 → 2 * f1 + fp1 = 7 → fp1 = 15",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "native": false
+        },
+        {
+          "name": "CSAT2027.Common.q12_sum_three",
+          "statement": "CSAT2027.Common.q12_sum_three : ∀ (A d : ℝ), CSAT2027.Common.q12Sum A d 3 = 3 * A + 3 * d",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "native": false
+        },
+        {
+          "name": "CSAT2027.Common.q12_sum_four",
+          "statement": "CSAT2027.Common.q12_sum_four : ∀ (A d : ℝ), CSAT2027.Common.q12Sum A d 4 = 4 * A + 6 * d",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "native": false
+        },
+        {
+          "name": "CSAT2027.Common.q12_sum_eight",
+          "statement": "CSAT2027.Common.q12_sum_eight : ∀ (A d : ℝ), CSAT2027.Common.q12Sum A d 8 = 8 * A + 28 * d",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "native": false
+        },
+        {
+          "name": "CSAT2027.Common.q12_parameters",
+          "statement": "CSAT2027.Common.q12_parameters : ∀ (A d : ℝ),\n  A + 2 * d = |A + 7 * d| → 3 * A + 3 * d = 8 * A + 28 * d + 15 → A = 27 ∧ d = -6",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "native": false
+        },
+        {
+          "name": "CSAT2027.Common.q12_original_model",
+          "statement": "CSAT2027.Common.q12_original_model : ∀ (A d : ℝ),\n  CSAT2027.Common.q12Term A d 2 = |CSAT2027.Common.q12Term A d 7| →\n    CSAT2027.Common.q12Sum A d 3 = CSAT2027.Common.q12Sum A d 8 + 15 → CSAT2027.Common.q12Sum A d 4 = 72",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "native": false
+        },
+        {
+          "name": "CSAT2027.Common.q12_solution_exists",
+          "statement": "CSAT2027.Common.q12_solution_exists : CSAT2027.Common.q12Term 27 (-6) 2 = |CSAT2027.Common.q12Term 27 (-6) 7| ∧\n  CSAT2027.Common.q12Sum 27 (-6) 3 = CSAT2027.Common.q12Sum 27 (-6) 8 + 15",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "native": false
+        },
+        {
+          "name": "CSAT2027.Common.q13_c_factor",
+          "statement": "CSAT2027.Common.q13_c_factor : ∀ (x : ℝ), CSAT2027.Common.q13C x + 3 = (x - 1) * (x ^ 2 - 3 * x - 3)",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "native": false
+        },
+        {
+          "name": "CSAT2027.Common.q13_c_left_sign",
+          "statement": "CSAT2027.Common.q13_c_left_sign : ∀ (x : ℝ), 0 ≤ x → x ≤ 1 → 0 ≤ CSAT2027.Common.q13C x + 3",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "native": false
+        },
+        {
+          "name": "CSAT2027.Common.q13_c_right_sign",
+          "statement": "CSAT2027.Common.q13_c_right_sign : ∀ (x : ℝ), 1 ≤ x → x ≤ 2 → CSAT2027.Common.q13C x + 3 ≤ 0",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "native": false
+        },
+        {
+          "name": "CSAT2027.Common.q13_c_endpoint_counterexample_data",
+          "statement": "CSAT2027.Common.q13_c_endpoint_counterexample_data : CSAT2027.Common.q13C 1 = -3 ∧\n  2 * CSAT2027.Common.q13CPrimitive 1 - CSAT2027.Common.q13CPrimitive 2 - CSAT2027.Common.q13CPrimitive 0 = 9 / 2 ∧\n    ¬-3 < CSAT2027.Common.q13C 1",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "native": false
+        },
+        {
+          "name": "CSAT2027.Common.q14_centroid_algebra",
+          "statement": "CSAT2027.Common.q14_centroid_algebra : ∀ (q r yq yr : ℝ),\n  q = -1 → yq = 2 → yr = -2 * r + 11 → (1 + yq + yr) / 3 = 2 * ((5 + q + r) / 3) → r = 3 / 2 ∧ yr = 8",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "native": false
+        },
+        {
+          "name": "CSAT2027.Common.q14_power_algebra",
+          "statement": "CSAT2027.Common.q14_power_algebra : ∀ (a r : ℝ), r = 3 / 2 → a ^ 6 = r + 2 → a ^ 6 = 7 / 2",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "native": false
+        },
+        {
+          "name": "CSAT2027.Common.q15_factor",
+          "statement": "CSAT2027.Common.q15_factor : ∀ (x : ℝ), CSAT2027.Common.q15F x = x * (x - 1) * (x - 4)",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "native": false
+        },
+        {
+          "name": "CSAT2027.Common.q15_composite_formula",
+          "statement": "CSAT2027.Common.q15_composite_formula : ∀ (x : ℝ), CSAT2027.Common.q15G (x ^ 2) = CSAT2027.Common.q15Composite x",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "native": false
+        },
+        {
+          "name": "CSAT2027.Common.q15_values",
+          "statement": "CSAT2027.Common.q15_values : CSAT2027.Common.q15G 0 = -6 ∧\n  CSAT2027.Common.q15G 1 = 4 ∧ CSAT2027.Common.q15G 4 = 2 ∧ 4 + CSAT2027.Common.q15G 1 = 8",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "native": false
+        },
+        {
+          "name": "CSAT2027.Common.q20_excludes_both_axis_endpoints",
+          "statement": "CSAT2027.Common.q20_excludes_both_axis_endpoints : ∀ (b c : ℝ),\n  0 < b → CSAT2027.Common.q20Parabola b c 0 = 0 → CSAT2027.Common.q20Parabola b c (2 * b) = 0 → False",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "native": false
+        },
+        {
+          "name": "CSAT2027.Common.q20_secant_algebra",
+          "statement": "CSAT2027.Common.q20_secant_algebra : ∀ (b c x1 x2 : ℝ),\n  x1 ≠ x2 → x1 + x2 = 2 * b → (CSAT2027.Common.q20Parabola b c x2 - CSAT2027.Common.q20Parabola b c x1) / (x2 - x1) = -2",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "native": false
+        },
+        {
+          "name": "CSAT2027.Common.q20_quadratic_branch",
+          "statement": "CSAT2027.Common.q20_quadratic_branch : ∀ (b x : ℝ), 0 < b → x < b → 36 * x ^ 2 - 72 * b * x + 11 * b ^ 2 = 0 → x = b / 6",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "native": false
+        },
+        {
+          "name": "CSAT2027.Common.q20_final_arithmetic",
+          "statement": "CSAT2027.Common.q20_final_arithmetic : 6 * (-2 + 1 / 6 + 10 * 9 / 3) = 169",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "native": false
+        },
+        {
+          "name": "CSAT2027.Common.q20_additional_intersection_sign_data",
+          "statement": "CSAT2027.Common.q20_additional_intersection_sign_data : 0 - CSAT2027.Common.q20Parabola 2 (47 / 9) 2 = 25 / 9 ∧\n  -20 / 3 - CSAT2027.Common.q20Parabola 2 (47 / 9) 3 = -26 / 9 ∧ 0 < 25 / 9 ∧ -26 / 9 < 0",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "native": false
+        },
+        {
+          "name": "CSAT2027.Common.q21_positive_parameter_root",
+          "statement": "CSAT2027.Common.q21_positive_parameter_root : ∀ (d : ℝ), 0 < d → 27 * d ^ 2 * (1 - d) = 4 → d = 2 / 3",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "native": false
+        },
+        {
+          "name": "CSAT2027.Common.q21_excludes_positive_minimum",
+          "statement": "CSAT2027.Common.q21_excludes_positive_minimum : ∀ (m d h : ℝ),\n  0 < d →\n    m + d = 2 → CSAT2027.Common.centeredCubic m d h (-1) = 0 → 9 * d ^ 2 * (h - 2 * d ^ 3) = 36 → 0 < m - 2 * d → False",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "native": false
+        },
+        {
+          "name": "CSAT2027.Common.q21_negative_maximum_parameters",
+          "statement": "CSAT2027.Common.q21_negative_maximum_parameters : ∀ (m d h : ℝ),\n  0 < d →\n    m - d = -1 →\n      CSAT2027.Common.centeredCubic m d h 2 = 0 →\n        -9 * d ^ 2 * (h + 2 * d ^ 3) = 36 → m = -1 / 3 ∧ d = 2 / 3 ∧ h = -259 / 27",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "native": false
+        },
+        {
+          "name": "CSAT2027.Common.q21_remaining_branch_value",
+          "statement": "CSAT2027.Common.q21_remaining_branch_value : ∀ (m d h : ℝ),\n  0 < d →\n    m - d = -1 →\n      CSAT2027.Common.centeredCubic m d h 2 = 0 →\n        -9 * d ^ 2 * (h + 2 * d ^ 3) = 36 → CSAT2027.Common.centeredCubic m d h 5 = 135",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "native": false
+        },
+        {
+          "name": "CSAT2027.Common.q21_polynomial_identity",
+          "statement": "CSAT2027.Common.q21_polynomial_identity : ∀ (x : ℝ),\n  CSAT2027.Common.centeredCubic (-1 / 3) (2 / 3) (-259 / 27) x = x ^ 3 + x ^ 2 - x - 10",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "native": false
+        },
+        {
+          "name": "CSAT2027.Common.q22_period_three",
+          "statement": "CSAT2027.Common.q22_period_three : ∀ (a : ℕ → ℝ),\n  (∀ (n : ℕ), 1 ≤ n → a n = a (n + 6)) → (∀ (n : ℕ), 1 ≤ n → a n = a (n + 9)) → ∀ (n : ℕ), 1 ≤ n → a n = a (n + 3)",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "native": false
+        },
+        {
+          "name": "CSAT2027.Common.q22_mod_formula",
+          "statement": "CSAT2027.Common.q22_mod_formula : ∀ (s : ℕ → ℝ), (∀ (n : ℕ), s (n + 3) = s n) → ∀ (n : ℕ), s n = s (n % 3)",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "native": false
+        },
+        {
+          "name": "CSAT2027.Common.q22_triplet_formula",
+          "statement": "CSAT2027.Common.q22_triplet_formula : ∀ (s : ℕ → ℝ),\n  (∀ (n : ℕ), s (n + 3) = s n) → ∀ (n : ℕ), s n = CSAT2027.Common.triplet (s 0) (s 1) (s 2) n",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "native": false
+        },
+        {
+          "name": "CSAT2027.Common.q22_sum_twenty",
+          "statement": "CSAT2027.Common.q22_sum_twenty : ∀ (x y z : ℝ),\n  ∑ k ∈ Finset.range 20, CSAT2027.Common.triplet x y z k = 7 * x + 7 * y + 6 * z",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "native": false
+        },
+        {
+          "name": "CSAT2027.Common.q22_log_sum_thirty_five",
+          "statement": "CSAT2027.Common.q22_log_sum_thirty_five : ∀ (x y z : ℝ),\n  ∑ k ∈ Finset.range 35, CSAT2027.Common.logTwo (CSAT2027.Common.triplet x y z k) =\n    12 * CSAT2027.Common.logTwo x + 12 * CSAT2027.Common.logTwo y + 11 * CSAT2027.Common.logTwo z",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "native": false
+        },
+        {
+          "name": "CSAT2027.Common.q22_recip_sum_forty",
+          "statement": "CSAT2027.Common.q22_recip_sum_forty : ∀ (x y z : ℝ),\n  ∑ k ∈ Finset.range 40, 1 / (CSAT2027.Common.triplet x y z k * CSAT2027.Common.triplet x y z (k + 1)) =\n    14 / (x * y) + 13 / (y * z) + 13 / (z * x)",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "native": false
+        },
+        {
+          "name": "CSAT2027.Common.q22_log_quarter",
+          "statement": "CSAT2027.Common.q22_log_quarter : CSAT2027.Common.logTwo (1 / 4) = -2",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "native": false
+        },
+        {
+          "name": "CSAT2027.Common.q22_log_product",
+          "statement": "CSAT2027.Common.q22_log_product : ∀ (x y : ℝ),\n  0 < x →\n    0 < y →\n      12 * CSAT2027.Common.logTwo x + 12 * CSAT2027.Common.logTwo y + 11 * CSAT2027.Common.logTwo (1 / 4) = -10 →\n        x * y = 2",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "native": false
+        },
+        {
+          "name": "CSAT2027.Common.q22_reciprocal_algebra",
+          "statement": "CSAT2027.Common.q22_reciprocal_algebra : ∀ (x y z : ℝ),\n  0 < x → 0 < y → z = 1 / 4 → x + y = 7 / 2 → x * y = 2 → 14 / (x * y) + 13 / (y * z) + 13 / (z * x) = 98",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "native": false
+        },
+        {
+          "name": "CSAT2027.Common.q22_original_model",
+          "statement": "CSAT2027.Common.q22_original_model : ∀ (a : ℕ → ℝ),\n  (∀ (n : ℕ), 1 ≤ n → 0 < a n) →\n    (∀ (n : ℕ), 1 ≤ n → a n = a (n + 6)) →\n      (∀ (n : ℕ), 1 ≤ n → a n = a (n + 9)) →\n        3 * a 5 + 2 * a 6 + 3 * a 10 = 11 →\n          ∑ k ∈ Finset.range 20, a (k + 1) = 26 →\n            ∑ k ∈ Finset.range 35, CSAT2027.Common.logTwo (a (k + 1)) = -10 →\n              ∑ k ∈ Finset.range 40, 1 / (a (k + 1) * a (k + 2)) = 98",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "native": false
+        },
+        {
+          "name": "CSAT2027.Common.q22_positive_initial_values_exist",
+          "statement": "CSAT2027.Common.q22_positive_initial_values_exist : ∃ x y, 0 < x ∧ 0 < y ∧ x + y = 7 / 2 ∧ x * y = 2",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "native": false
+        },
+        {
+          "name": "CSAT2027.Common.q20_sine_ratio_strictAnti",
+          "statement": "CSAT2027.Common.q20_sine_ratio_strictAnti : StrictAntiOn (fun t => Real.sin t / t) (Set.Ioc 0 Real.pi)",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "native": false
+        },
+        {
+          "name": "CSAT2027.Common.q20_sine_ratio_injective",
+          "statement": "CSAT2027.Common.q20_sine_ratio_injective : ∀ (u v : ℝ),\n  0 < u ∧ u ≤ Real.pi → 0 < v ∧ v ≤ Real.pi → Real.sin u / u = Real.sin v / v → u = v",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "native": false
+        },
+        {
+          "name": "CSAT2027.Common.q21_reflected_candidate",
+          "statement": "CSAT2027.Common.q21_reflected_candidate : ∀ (x : ℝ),\n  -((1 - x) ^ 3 + (1 - x) ^ 2 - (1 - x) - 10) = x ^ 3 - 4 * x ^ 2 + 4 * x + 9",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "native": false
+        },
+        {
+          "name": "CSAT2027.Common.q21_reflected_candidate_data",
+          "statement": "CSAT2027.Common.q21_reflected_candidate_data : 5 ^ 3 - 4 * 5 ^ 2 + 4 * 5 + 9 = 54 ∧ 1 - 1 = 0",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "native": false
+        },
+        {
+          "name": "CSAT2027.Common.q21_candidate_factorizations",
+          "statement": "CSAT2027.Common.q21_candidate_factorizations : ∀ (x : ℝ),\n  x ^ 3 + x ^ 2 - x - 10 = (x - 2) * (x ^ 2 + 3 * x + 5) ∧ x ^ 3 - 4 * x ^ 2 + 4 * x + 9 = (x + 1) * (x ^ 2 - 5 * x + 9)",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "native": false
+        }
+      ]
+    },
+    {
+      "module": "Calculus",
+      "sha256": "be58834a4de2db2f6035444d9fcc52d3ee9106631a778cc5e9394c2146ed6890",
+      "status": "passed",
+      "exit_code": 0,
+      "seconds": 54.93,
+      "theorems": [
+        {
+          "name": "ExamCalculus.q28_rational_value",
+          "statement": "ExamCalculus.q28_rational_value : ∀ (E : ℝ),\n  1 < E → 1 / (2 / E) + (1 - 1 / (1 - E / (E * E))) = (E + 1) * (E - 2) / (2 * (E - 1))",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "native": false
+        },
+        {
+          "name": "ExamCalculus.q28_parameters_from_contact",
+          "statement": "ExamCalculus.q28_parameters_from_contact : ∀ (E a b k : ℝ),\n  1 < E →\n    0 < b →\n      a * (1 / b) / E = 1 / b →\n        k = 1 / b + 1 / b →\n          a * k / (E * E) = 1 →\n            a = E ∧ b = 2 / E ∧ k = E ∧ 1 / b + (1 - 1 / (1 - a / (E * E))) = (E + 1) * (E - 2) / (2 * (E - 1))",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "native": false
+        },
+        {
+          "name": "ExamCalculus.q29_k1_below",
+          "statement": "ExamCalculus.q29_k1_below : ∀ (n : ℕ), ExamCalculus.q29A 1 n < -1",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "native": false
+        },
+        {
+          "name": "ExamCalculus.q29_k2_below",
+          "statement": "ExamCalculus.q29_k2_below : ∀ (n : ℕ), ExamCalculus.q29A 2 n < -1",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "native": false
+        },
+        {
+          "name": "ExamCalculus.q29_k3_below",
+          "statement": "ExamCalculus.q29_k3_below : ∀ (n : ℕ), ExamCalculus.q29A 3 n < -1",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "native": false
+        },
+        {
+          "name": "ExamCalculus.q29_k4_above",
+          "statement": "ExamCalculus.q29_k4_above : ∀ (n : ℕ), 10 ≤ n → 1 < ExamCalculus.q29A 4 n",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "native": false
+        },
+        {
+          "name": "ExamCalculus.q29_k5_window",
+          "statement": "ExamCalculus.q29_k5_window : ∀ (n : ℕ), 1 ≤ n → -1 < ExamCalculus.q29A 5 n ∧ ExamCalculus.q29A 5 n < 1",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "native": false
+        },
+        {
+          "name": "ExamCalculus.q29_k6_below",
+          "statement": "ExamCalculus.q29_k6_below : ∀ (n : ℕ), 19 ≤ n → ExamCalculus.q29A 6 n < -1",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "native": false
+        },
+        {
+          "name": "ExamCalculus.q29_k7_window",
+          "statement": "ExamCalculus.q29_k7_window : ∀ (n : ℕ), 9 ≤ n → -1 < ExamCalculus.q29A 7 n ∧ ExamCalculus.q29A 7 n < 1",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "native": false
+        },
+        {
+          "name": "ExamCalculus.q29_ge8_above",
+          "statement": "ExamCalculus.q29_ge8_above : ∀ (k n : ℕ), 8 ≤ k → 1 < ExamCalculus.q29A (↑k) n",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "native": false
+        },
+        {
+          "name": "ExamCalculus.q29_indicator_one",
+          "statement": "ExamCalculus.q29_indicator_one : ∀ (k : ℝ) (n : ℕ),\n  ExamCalculus.q29A k n < 1 → -1 < ExamCalculus.q29A k (n + 1) → ExamCalculus.q29B k n = 1",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "native": false
+        },
+        {
+          "name": "ExamCalculus.q29_indicator_zero_below",
+          "statement": "ExamCalculus.q29_indicator_zero_below : ∀ (k : ℝ) (n : ℕ),\n  ExamCalculus.q29A k n < -1 → ExamCalculus.q29A k (n + 1) < -1 → ExamCalculus.q29B k n = 0",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "native": false
+        },
+        {
+          "name": "ExamCalculus.q29_indicator_zero_above",
+          "statement": "ExamCalculus.q29_indicator_zero_above : ∀ (k : ℝ) (n : ℕ),\n  1 < ExamCalculus.q29A k n → 1 < ExamCalculus.q29A k (n + 1) → ExamCalculus.q29B k n = 0",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "native": false
+        },
+        {
+          "name": "ExamCalculus.q29_tail_classification",
+          "statement": "ExamCalculus.q29_tail_classification : ∀ (k n : ℕ),\n  1 ≤ k → 19 ≤ n → ExamCalculus.q29B (↑k) n = if k = 5 ∨ k = 7 then 1 else 0",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "native": false
+        },
+        {
+          "name": "ExamCalculus.q29_tail_sum",
+          "statement": "ExamCalculus.q29_tail_sum : ∀ (k N : ℕ), 1 ≤ k → ExamCalculus.q29TailSum k N = if k = 5 ∨ k = 7 then N else 0",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "native": false
+        },
+        {
+          "name": "ExamCalculus.q29_unbounded_tail_iff",
+          "statement": "ExamCalculus.q29_unbounded_tail_iff : ∀ (k : ℕ),\n  1 ≤ k → ((∀ (M : ℕ), ∃ N, M < ExamCalculus.q29TailSum k N) ↔ k = 5 ∨ k = 7)",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "native": false
+        },
+        {
+          "name": "ExamCalculus.q29_answer_sum",
+          "statement": "ExamCalculus.q29_answer_sum : 5 + 7 = 12",
+          "axioms": [
+            "propext"
+          ],
+          "native": false
+        },
+        {
+          "name": "ExamCalculus.q30_sign_selection",
+          "statement": "ExamCalculus.q30_sign_selection : ∀ (A L R s1 s2 s3 s4 : ℝ),\n  0 < A →\n    L < R →\n      s1 = -1 ∨ s1 = 1 →\n        s2 = -1 ∨ s2 = 1 →\n          s4 = -1 ∨ s4 = 1 →\n            s3 = -s2 → 0 < A * (s1 + s2 + s3 + s4) → 0 < s2 * L + s3 * R → s1 = 1 ∧ s2 = -1 ∧ s3 = 1 ∧ s4 = 1",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "native": false
+        },
+        {
+          "name": "ExamCalculus.q30_moment_arithmetic",
+          "statement": "ExamCalculus.q30_moment_arithmetic : ExamCalculus.q30Moment = 5 / 18",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "native": false
+        },
+        {
+          "name": "ExamCalculus.q30_value_after_moment_reduction",
+          "statement": "ExamCalculus.q30_value_after_moment_reduction : ∀ (A L R s1 s2 s3 s4 : ℝ),\n  0 < A →\n    L < R →\n      s1 = -1 ∨ s1 = 1 →\n        s2 = -1 ∨ s2 = 1 →\n          s4 = -1 ∨ s4 = 1 →\n            s3 = -s2 →\n              0 < A * (s1 + s2 + s3 + s4) →\n                0 < s2 * L + s3 * R → 90 * ((s1 - 2 * s2 - s3 + s4) * ExamCalculus.q30Moment) = 75",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "native": false
+        }
+      ]
+    },
+    {
+      "module": "Geometry",
+      "sha256": "0d5e4ef994bea63b993109dc76335712ecb3f3a9e7f4debdad4d4f109a9a9e29",
+      "status": "passed",
+      "exit_code": 0,
+      "seconds": 53.5,
+      "theorems": [
+        {
+          "name": "CSATAudit.Geometry.parameter_region28",
+          "statement": "CSATAudit.Geometry.parameter_region28 : ∀ (x y : ℝ),\n  CSATAudit.Geometry.admissible28 x y ↔\n    ∃ s t, 0 ≤ s ∧ s ≤ 1 ∧ 0 ≤ t ∧ t ≤ 1 ∧ x = 4 * s - 2 * t ∧ y = 4 * s ∧ 10 ≤ x + 2 * y",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "native": false
+        },
+        {
+          "name": "CSATAudit.Geometry.inner_product_condition28",
+          "statement": "CSATAudit.Geometry.inner_product_condition28 : ∀ (x y : ℝ),\n  16 ≤ 2 * (2 * (x - 2) + 2 * y) - 2 * (x - 2) ↔ 10 ≤ x + 2 * y",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "native": false
+        },
+        {
+          "name": "CSATAudit.Geometry.objective_identity28",
+          "statement": "CSATAudit.Geometry.objective_identity28 : ∀ (x y : ℝ), x * (x - 2) + y * y = CSATAudit.Geometry.objective28 x y",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "native": false
+        },
+        {
+          "name": "CSATAudit.Geometry.minimum_bound28",
+          "statement": "@CSATAudit.Geometry.minimum_bound28 : ∀ {x y : ℝ},\n  CSATAudit.Geometry.admissible28 x y → 76 / 5 ≤ CSATAudit.Geometry.objective28 x y",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "native": false
+        },
+        {
+          "name": "CSATAudit.Geometry.maximum_bound28",
+          "statement": "@CSATAudit.Geometry.maximum_bound28 : ∀ {x y : ℝ},\n  CSATAudit.Geometry.admissible28 x y → CSATAudit.Geometry.objective28 x y ≤ 24",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "native": false
+        },
+        {
+          "name": "CSATAudit.Geometry.minimum_attained28",
+          "statement": "CSATAudit.Geometry.minimum_attained28 : CSATAudit.Geometry.admissible28 (14 / 5) (18 / 5) ∧\n  CSATAudit.Geometry.objective28 (14 / 5) (18 / 5) = 76 / 5",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "native": false
+        },
+        {
+          "name": "CSATAudit.Geometry.maximum_attained28",
+          "statement": "CSATAudit.Geometry.maximum_attained28 : CSATAudit.Geometry.admissible28 4 4 ∧ CSATAudit.Geometry.objective28 4 4 = 24",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "native": false
+        },
+        {
+          "name": "CSATAudit.Geometry.global_minimum28",
+          "statement": "CSATAudit.Geometry.global_minimum28 : IsLeast CSATAudit.Geometry.valueSet28 (76 / 5)",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "native": false
+        },
+        {
+          "name": "CSATAudit.Geometry.global_maximum28",
+          "statement": "CSATAudit.Geometry.global_maximum28 : IsGreatest CSATAudit.Geometry.valueSet28 24",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "native": false
+        },
+        {
+          "name": "CSATAudit.Geometry.answer28",
+          "statement": "CSATAudit.Geometry.answer28 : 24 + 76 / 5 = 196 / 5",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "native": false
+        },
+        {
+          "name": "CSATAudit.Geometry.focal_ratio29",
+          "statement": "@CSATAudit.Geometry.focal_ratio29 : ∀ {s t : ℝ}, 0 < t → 4 * (s - |s - t|) = t → s < t ∧ 8 * s = 5 * t",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "native": false
+        },
+        {
+          "name": "CSATAudit.Geometry.parameter29",
+          "statement": "@CSATAudit.Geometry.parameter29 : ∀ {p u : ℝ}, 0 < p → 1 < u → 8 * (p * u ^ 2) = 5 * (2 * p * u) → u = 5 / 4",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "native": false
+        },
+        {
+          "name": "CSATAudit.Geometry.extra_condition_is_redundant29",
+          "statement": "@CSATAudit.Geometry.extra_condition_is_redundant29 : ∀ {p u : ℝ},\n  0 < p → 1 < u → 8 * (p * u ^ 2) = 5 * (2 * p * u) → p * u ^ 2 < 2 * p",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "native": false
+        },
+        {
+          "name": "CSATAudit.Geometry.scale_and_perimeter29",
+          "statement": "@CSATAudit.Geometry.scale_and_perimeter29 : ∀ {p : ℝ},\n  15 * p / 8 = 15 → p = 8 ∧ 25 * p / 16 + 25 * p / 16 + 5 * p / 2 = 45",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "native": false
+        },
+        {
+          "name": "CSATAudit.Geometry.numerical_witness29",
+          "statement": "CSATAudit.Geometry.numerical_witness29 : 8 > 0 ∧\n  12 ^ 2 = 4 * 8 * (9 / 2) ∧\n    (9 / 2 - 8) ^ 2 + 12 ^ 2 = (25 / 2) ^ 2 ∧\n      (-8 - 8) ^ 2 + 12 ^ 2 = 20 ^ 2 ∧\n        25 / 4 - 15 / 4 = 20 / 8 ∧ 25 / 2 < 2 * 8 ∧ 15 * 8 / 8 = 15 ∧ 25 / 2 + 25 / 2 + 20 = 45",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "native": false
+        },
+        {
+          "name": "CSATAudit.Geometry.point_coordinates30",
+          "statement": "@CSATAudit.Geometry.point_coordinates30 : ∀ {x y : ℝ},\n  x ^ 2 + y ^ 2 = 25 → (x - 5) ^ 2 + y ^ 2 = 40 → x = 1 ∧ y ^ 2 = 24",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "native": false
+        },
+        {
+          "name": "CSATAudit.Geometry.center_and_radius30",
+          "statement": "@CSATAudit.Geometry.center_and_radius30 : ∀ {x y h : ℝ},\n  x ^ 2 + y ^ 2 = 25 → (x - 5) ^ 2 + y ^ 2 = 40 → h ^ 2 = 20 → x ^ 2 + y ^ 2 + (-h) ^ 2 = 45 ∧ y ^ 2 = 24",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "native": false
+        },
+        {
+          "name": "CSATAudit.Geometry.intersection_plane30",
+          "statement": "@CSATAudit.Geometry.intersection_plane30 : ∀ {x y h u v w : ℝ},\n  x ^ 2 + y ^ 2 + h ^ 2 = 45 →\n    u ^ 2 + v ^ 2 + w ^ 2 = 45 → (u - x) ^ 2 + (v - y) ^ 2 + (w + h) ^ 2 = 24 → u * x + v * y - w * h = 33",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "native": false
+        },
+        {
+          "name": "CSATAudit.Geometry.circle_radius_squared30",
+          "statement": "CSATAudit.Geometry.circle_radius_squared30 : 45 - 33 ^ 2 / 45 = 104 / 5",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "native": false
+        },
+        {
+          "name": "CSATAudit.Geometry.circle_is_nondegenerate30",
+          "statement": "CSATAudit.Geometry.circle_is_nondegenerate30 : 0 < 104 / 5",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "native": false
+        },
+        {
+          "name": "CSATAudit.Geometry.projected_area_coefficient30",
+          "statement": "CSATAudit.Geometry.projected_area_coefficient30 : (45 - 33 ^ 2 / 45) * (2 / 3) = 208 / 15",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "native": false
+        },
+        {
+          "name": "CSATAudit.Geometry.reduced_fraction30",
+          "statement": "CSATAudit.Geometry.reduced_fraction30 : Nat.Coprime 15 208 ∧ 15 + 208 = 223",
+          "axioms": [
+            "propext"
+          ],
+          "native": false
+        }
+      ]
+    },
+    {
+      "module": "Probability",
+      "sha256": "4d45fb39dfa586cebffca0a0d865064a5ef26ea229f0742437e26782066397f6",
+      "status": "passed",
+      "exit_code": 0,
+      "seconds": 50.96,
+      "theorems": [
+        {
+          "name": "CSATAudit.Probability.adjacency_truth_table28",
+          "statement": "CSATAudit.Probability.adjacency_truth_table28 : ∀ (a b : CSATAudit.Probability.Card28),\n  CSATAudit.Probability.adjacent28 a b = true ↔ ¬(a = 0 ∧ b = 1 ∨ a = 1 ∧ b = 0)",
+          "axioms": [
+            "propext"
+          ],
+          "native": false
+        },
+        {
+          "name": "CSATAudit.Probability.generated_count28",
+          "statement": "CSATAudit.Probability.generated_count28 : CSATAudit.Probability.words28.length = 5040",
+          "axioms": [
+            "propext",
+            "Lean.ofReduceBool"
+          ],
+          "native": true
+        },
+        {
+          "name": "CSATAudit.Probability.generated_words_have_original_counts28",
+          "statement": "CSATAudit.Probability.generated_words_have_original_counts28 : CSATAudit.Probability.words28.all\n    CSATAudit.Probability.originalCounts28 =\n  true",
+          "axioms": [
+            "propext",
+            "Lean.ofReduceBool"
+          ],
+          "native": true
+        },
+        {
+          "name": "CSATAudit.Probability.generated_words_are_distinct28",
+          "statement": "CSATAudit.Probability.generated_words_are_distinct28 : CSATAudit.Probability.words28.Nodup",
+          "axioms": [
+            "propext",
+            "Lean.ofReduceBool"
+          ],
+          "native": true
+        },
+        {
+          "name": "CSATAudit.Probability.accepted_count28",
+          "statement": "CSATAudit.Probability.accepted_count28 : CSATAudit.Probability.accepted28.length = 800",
+          "axioms": [
+            "propext",
+            "Lean.ofReduceBool"
+          ],
+          "native": true
+        },
+        {
+          "name": "CSATAudit.Probability.gap_count_arithmetic28",
+          "statement": "CSATAudit.Probability.gap_count_arithmetic28 : 4 * (5 * Nat.choose 6 3 + Nat.choose 5 2 * Nat.choose 5 2) = 800",
+          "axioms": [],
+          "native": false
+        },
+        {
+          "name": "CSATAudit.Probability.mean_zero29",
+          "statement": "CSATAudit.Probability.mean_zero29 : ∀ (k a b : ℝ), CSATAudit.Probability.mean29 k a b = 0",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "native": false
+        },
+        {
+          "name": "CSATAudit.Probability.second_moment_formula29",
+          "statement": "CSATAudit.Probability.second_moment_formula29 : ∀ (k a b : ℝ),\n  (-3 * k) ^ 2 * a ^ 2 + (-2 * k) ^ 2 * b + (-k) ^ 2 * a + k ^ 2 * a + (2 * k) ^ 2 * b + (3 * k) ^ 2 * a ^ 2 =\n    CSATAudit.Probability.variance29 k a b",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "native": false
+        },
+        {
+          "name": "CSATAudit.Probability.variance_eq_one29",
+          "statement": "@CSATAudit.Probability.variance_eq_one29 : ∀ {k a b sigma : ℝ},\n  CSATAudit.Probability.feasible29 k a b sigma → CSATAudit.Probability.variance29 k a b = 1",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "native": false
+        },
+        {
+          "name": "CSATAudit.Probability.complete_square29",
+          "statement": "@CSATAudit.Probability.complete_square29 : ∀ {k a b : ℝ},\n  2 * a ^ 2 + 2 * b + 2 * a = 1 → CSATAudit.Probability.variance29 k a b = k ^ 2 * (10 * (a - 3 / 10) ^ 2 + 31 / 10)",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "native": false
+        },
+        {
+          "name": "CSATAudit.Probability.upper_bound29",
+          "statement": "@CSATAudit.Probability.upper_bound29 : ∀ {k a b sigma : ℝ},\n  CSATAudit.Probability.feasible29 k a b sigma → k ^ 2 ≤ 10 / 31",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "native": false
+        },
+        {
+          "name": "CSATAudit.Probability.upper_bound_attained29",
+          "statement": "CSATAudit.Probability.upper_bound_attained29 : ∃ k a b sigma,\n  CSATAudit.Probability.feasible29 k a b sigma ∧ k ^ 2 = 10 / 31",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "native": false
+        },
+        {
+          "name": "CSATAudit.Probability.reduced_fraction29",
+          "statement": "CSATAudit.Probability.reduced_fraction29 : Nat.Coprime 31 10 ∧ 31 + 10 = 41",
+          "axioms": [
+            "propext"
+          ],
+          "native": false
+        },
+        {
+          "name": "CSATAudit.Probability.number_of_draws30",
+          "statement": "CSATAudit.Probability.number_of_draws30 : CSATAudit.Probability.draws30.length = 20",
+          "axioms": [],
+          "native": false
+        },
+        {
+          "name": "CSATAudit.Probability.draws_are_distinct30",
+          "statement": "CSATAudit.Probability.draws_are_distinct30 : CSATAudit.Probability.draws30.Nodup",
+          "axioms": [],
+          "native": false
+        },
+        {
+          "name": "CSATAudit.Probability.generated_draws_are_valid30",
+          "statement": "CSATAudit.Probability.generated_draws_are_valid30 : (CSATAudit.Probability.draws30.all fun d =>\n    decide (CSATAudit.Probability.validDraw30 d)) =\n  true",
+          "axioms": [],
+          "native": false
+        },
+        {
+          "name": "CSATAudit.Probability.sorted_draw_completeness30",
+          "statement": "CSATAudit.Probability.sorted_draw_completeness30 : ∀ (i j k : Fin 6),\n  ↑i < ↑j → ↑j < ↑k → (↑i + 1, ↑j + 1, ↑k + 1) ∈ CSATAudit.Probability.draws30",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ],
+          "native": false
+        },
+        {
+          "name": "CSATAudit.Probability.sample_space_count30",
+          "statement": "CSATAudit.Probability.sample_space_count30 : CSATAudit.Probability.outcomes30.length = 8000",
+          "axioms": [
+            "Lean.ofReduceBool"
+          ],
+          "native": true
+        },
+        {
+          "name": "CSATAudit.Probability.denominator_count30",
+          "statement": "CSATAudit.Probability.denominator_count30 : CSATAudit.Probability.conditioned30.length = 2808",
+          "axioms": [
+            "Lean.ofReduceBool"
+          ],
+          "native": true
+        },
+        {
+          "name": "CSATAudit.Probability.numerator_count30",
+          "statement": "CSATAudit.Probability.numerator_count30 : CSATAudit.Probability.favorable30.length = 432",
+          "axioms": [
+            "Lean.ofReduceBool"
+          ],
+          "native": true
+        },
+        {
+          "name": "CSATAudit.Probability.conditional_ratio30",
+          "statement": "CSATAudit.Probability.conditional_ratio30 : CSATAudit.Probability.conditionalRatio30 = 2 / 13",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Lean.ofReduceBool",
+            "Quot.sound"
+          ],
+          "native": true
+        },
+        {
+          "name": "CSATAudit.Probability.reduced_fraction30",
+          "statement": "CSATAudit.Probability.reduced_fraction30 : Nat.Coprime 13 2 ∧ 13 + 2 = 15",
+          "axioms": [
+            "propext"
+          ],
+          "native": false
+        }
+      ]
+    },
+    {
+      "module": "TwoAlternatives",
+      "sha256": "7b670805f3ec78f68c6f36924c942b09d8c5a281e16c0dbb0d032a24d9cd7587",
+      "status": "passed",
+      "exit_code": 0,
+      "seconds": 49.42,
+      "theorems": [
+        {
+          "name": "q30_phi_join",
+          "statement": "q30_phi_join : HasDerivAt phi 0 (Real.pi / 2)",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "native": false
+        },
+        {
+          "name": "q30_glued_join",
+          "statement": "q30_glued_join : HasDerivAt glued 0 (Real.pi / 2)",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "native": false
+        },
+        {
+          "name": "q30_plane_distance_squared",
+          "statement": "q30_plane_distance_squared : ∀ (g h : ℝ),\n  g ^ 2 = 24 →\n    h ^ 2 = 20 →\n      ∃ a b c,\n        a + g * b - h * c = 33 ∧\n          a ^ 2 + b ^ 2 + c ^ 2 = 121 / 5 ∧ ∀ (x y z : ℝ), x + g * y - h * z = 33 → 121 / 5 ≤ x ^ 2 + y ^ 2 + z ^ 2",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "native": false
+        }
+      ]
+    },
+    {
+      "module": "CommonA",
+      "sha256": "9a7cf4f7b1922f82cf0a24a1ba0e3cd6469b7383ba1d8afaf21862b90953d365",
+      "status": "passed",
+      "exit_code": 0,
+      "seconds": 52.87,
+      "theorems": [
+        {
+          "name": "CSAT2027.RoundTwo.CommonA.q09_distance_integral",
+          "statement": "CSAT2027.RoundTwo.CommonA.q09_distance_integral : ∫ (x : ℝ) in 0 ..2, |3 * x ^ 2 - 18 * x + 15| = 12",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "native": false
+        },
+        {
+          "name": "CSAT2027.RoundTwo.CommonA.q11_tangent_polynomial",
+          "statement": "CSAT2027.RoundTwo.CommonA.q11_tangent_polynomial : ∀ (p : Polynomial ℝ),\n  (∀ (x : ℝ), Polynomial.eval 1 p + deriv (fun t => t ^ 2 * Polynomial.eval t p) 1 * (x - 1) = 7 * x - 11) →\n    deriv (fun t => Polynomial.eval t p) 1 = 15",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "native": false
+        },
+        {
+          "name": "CSAT2027.RoundTwo.CommonA.q13_midpoint_equality_iff",
+          "statement": "CSAT2027.RoundTwo.CommonA.q13_midpoint_equality_iff : ∀ (f : ℝ → ℝ),\n  Continuous f →\n    ∀ (t : ℝ),\n      (∀ x ∈ Icc 0 1, f 1 ≤ f x) →\n        (∀ x ∈ Icc 1 2, f x ≤ f 1) →\n          (∫ (x : ℝ) in 0 ..2, |f x - t| = (∫ (x : ℝ) in 0 ..1, f x) - ∫ (x : ℝ) in 1 ..2, f x ↔ t = f 1)",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "native": false
+        },
+        {
+          "name": "CSAT2027.RoundTwo.CommonA.q13_a_value",
+          "statement": "CSAT2027.RoundTwo.CommonA.q13_a_value : ∫ (x : ℝ) in 0 ..2, |-x + 1 - 0| = 1",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "native": false
+        },
+        {
+          "name": "CSAT2027.RoundTwo.CommonA.q13_b_value",
+          "statement": "CSAT2027.RoundTwo.CommonA.q13_b_value : ∫ (x : ℝ) in 0 ..2, |x ^ 2 - 4 * x - -3| =\n  (∫ (x : ℝ) in 0 ..1, x ^ 2 - 4 * x) - ∫ (x : ℝ) in 1 ..2, x ^ 2 - 4 * x",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "native": false
+        },
+        {
+          "name": "CSAT2027.RoundTwo.CommonA.q13_c_all_heights",
+          "statement": "CSAT2027.RoundTwo.CommonA.q13_c_all_heights : ∀ (t : ℝ),\n  ∫ (x : ℝ) in 0 ..2, |x ^ 2 * (x - 4) - t| =\n      (∫ (x : ℝ) in 0 ..1, x ^ 2 * (x - 4)) - ∫ (x : ℝ) in 1 ..2, x ^ 2 * (x - 4) ↔\n    t = -3",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "native": false
+        },
+        {
+          "name": "CSAT2027.RoundTwo.CommonA.q13_c_false",
+          "statement": "CSAT2027.RoundTwo.CommonA.q13_c_false : ¬∀ (t : ℝ),\n    ∫ (x : ℝ) in 0 ..2, |x ^ 2 * (x - 4) - t| =\n        (∫ (x : ℝ) in 0 ..1, x ^ 2 * (x - 4)) - ∫ (x : ℝ) in 1 ..2, x ^ 2 * (x - 4) →\n      t < 1 ^ 2 * (1 - 4)",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "native": false
+        }
+      ]
+    },
+    {
+      "module": "Advanced",
+      "sha256": "569541acf144aacd9d95c03dc385bd7cbc757f9560c768617411753c2813e19c",
+      "status": "passed",
+      "exit_code": 0,
+      "seconds": 49.85,
+      "theorems": [
+        {
+          "name": "RoundTwoAdvanced.q21_normalized_halfline_extrema",
+          "statement": "RoundTwoAdvanced.q21_normalized_halfline_extrema : ∀ (t : ℝ),\n  IsGreatest ((fun x => x ^ 3 - 3 * x) '' Set.Iic t)\n      (if t ≤ -1 then t ^ 3 - 3 * t else if t ≤ 2 then 2 else t ^ 3 - 3 * t) ∧\n    IsLeast ((fun x => x ^ 3 - 3 * x) '' Set.Ici t)\n      (-if -t ≤ -1 then (-t) ^ 3 - 3 * -t else if -t ≤ 2 then 2 else (-t) ^ 3 - 3 * -t)",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "native": false
+        },
+        {
+          "name": "RoundTwoAdvanced.q21_center_coordinates",
+          "statement": "RoundTwoAdvanced.q21_center_coordinates : ∀ (c d h z : ℝ),\n  (c + d * z - c) ^ 3 - 3 * d ^ 2 * (c + d * z - c) + h = h + d ^ 3 * (z ^ 3 - 3 * z)",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "native": false
+        },
+        {
+          "name": "RoundTwoAdvanced.q21_shared_half_gap",
+          "statement": "RoundTwoAdvanced.q21_shared_half_gap : ∀ (d : ℝ), 0 < d → 243 * d ^ 2 * (1 - d) = 36 → d = 2 / 3",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "native": false
+        },
+        {
+          "name": "RoundTwoAdvanced.q29_full_series_from_tail",
+          "statement": "RoundTwoAdvanced.q29_full_series_from_tail : ∀ (b : ℕ → ℕ) (k : ℕ),\n  (∀ (n : ℕ), 19 ≤ n → b n = if k = 5 ∨ k = 7 then 1 else 0) → ((¬Summable fun n => ↑(b (n + 1))) ↔ k = 5 ∨ k = 7)",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "native": false
+        },
+        {
+          "name": "RoundTwoAdvanced.q29_full_series_original",
+          "statement": "RoundTwoAdvanced.q29_full_series_original : ∀ (k : ℕ),\n  1 ≤ k → ((¬Summable fun n => ↑(ExamCalculus.q29B (↑k) (n + 1))) ↔ k = 5 ∨ k = 7)",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "native": false
+        }
+      ]
+    },
+    {
+      "module": "GeometrySequence",
+      "sha256": "a4b4fc84dd6ece0d675b08990182106df801ca11a175ef47f31227aa351dc05d",
+      "status": "passed",
+      "exit_code": 0,
+      "seconds": 54.15,
+      "theorems": [
+        {
+          "name": "CSAT2027.StageTwoGeometry.centered_sine_pair",
+          "statement": "CSAT2027.StageTwoGeometry.centered_sine_pair : ∀ (a b x₁ x₂ y₁ y₂ : ℝ),\n  0 < a →\n    0 < b →\n      0 ≤ x₁ →\n        x₁ < b →\n          b < x₂ →\n            x₂ ≤ 2 * b →\n              y₁ = a * Real.sin (Real.pi * x₁ / b) →\n                y₂ = a * Real.sin (Real.pi * x₂ / b) → y₂ * (x₁ - b) = y₁ * (x₂ - b) → x₁ + x₂ = 2 * b ∧ y₁ + y₂ = 0",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "native": false
+        },
+        {
+          "name": "CSAT2027.StageTwoGeometry.sine_parabola_from_intersections",
+          "statement": "CSAT2027.StageTwoGeometry.sine_parabola_from_intersections : ∀ (a b c x₁ x₂ y₁ y₂ : ℝ),\n  0 < a →\n    1 < b →\n      0 ≤ x₁ →\n        x₁ ≠ 0 →\n          x₁ < b →\n            b < x₂ →\n              x₂ ≤ 2 * b →\n                y₁ = a * Real.sin (Real.pi * x₁ / b) →\n                  y₂ = a * Real.sin (Real.pi * x₂ / b) →\n                    y₁ = x₁ ^ 2 - 2 * (b + 1) * x₁ + c →\n                      y₂ = x₂ ^ 2 - 2 * (b + 1) * x₂ + c →\n                        y₂ * (x₁ - b) = y₁ * (x₂ - b) →\n                          y₁ / x₁ + y₂ / x₂ = 100 / 11 → (y₂ - y₁) / (x₂ - x₁) = -2 ∧ x₁ = b / 6 ∧ a = 10 * b / 3",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "native": false
+        },
+        {
+          "name": "CSAT2027.StageTwoGeometry.focal_asymptote_perimeter",
+          "statement": "CSAT2027.StageTwoGeometry.focal_asymptote_perimeter : ∀ (s x y : ℝ),\n  0 < s →\n    y < 0 →\n      x ^ 2 + y ^ 2 = (8 * s / 5) ^ 2 →\n        (x - s) ^ 2 + y ^ 2 = s ^ 2 →\n          x = 32 * s / 25 ∧\n            y = -(24 * s / 25) ∧ 3 * x + 4 * y = 0 ∧ 2 * s + 8 * s / 5 = 3 * (|4 * x - 3 * y - 2 * s| / 5)",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "native": false
+        },
+        {
+          "name": "CSAT2027.StageTwoGeometry.common_circle_shortcut",
+          "statement": "CSAT2027.StageTwoGeometry.common_circle_shortcut : ∀ (R r t : ℝ),\n  0 < R →\n    0 < r →\n      r < 2 * R → 2 * R * t = 2 * R ^ 2 - r ^ 2 → R ^ 2 - t ^ 2 = r ^ 2 * (1 - r ^ 2 / (4 * R ^ 2)) ∧ 0 < R ^ 2 - t ^ 2",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "native": false
+        }
+      ]
+    },
+    {
+      "module": "CardCompleteness",
+      "sha256": "757532094150cefc876ba87de5b1663ddc80e3fbc85a7e1bed4bae454212e9b3",
+      "status": "passed",
+      "exit_code": 0,
+      "seconds": 8.66,
+      "theorems": [
+        {
+          "name": "RoundTwo.Cards.generated_from_own_counts",
+          "statement": "RoundTwo.Cards.generated_from_own_counts : ∀ (w : List CSATAudit.Probability.Card28),\n  w ∈ CSATAudit.Probability.arrange28 w.length (List.count 0 w) (List.count 1 w) (List.count 2 w) (List.count 3 w)",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "native": false
+        },
+        {
+          "name": "RoundTwo.Cards.complete_for_original_counts",
+          "statement": "RoundTwo.Cards.complete_for_original_counts : ∀ (w : List CSATAudit.Probability.Card28),\n  CSATAudit.Probability.originalCounts28 w = true → w ∈ CSATAudit.Probability.words28",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "native": false
+        },
+        {
+          "name": "RoundTwo.Cards.accepted_exactly_the_question",
+          "statement": "RoundTwo.Cards.accepted_exactly_the_question : ∀ (w : List CSATAudit.Probability.Card28),\n  w ∈ CSATAudit.Probability.accepted28 ↔\n    CSATAudit.Probability.originalCounts28 w = true ∧ CSATAudit.Probability.obeysAdjacency28 w = true",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Lean.ofReduceBool",
+            "Quot.sound"
+          ],
+          "native": true
+        }
+      ]
+    }
+  ],
+  "status": "passed",
+  "verified_at": "2026-11-30T09:02:41.740077+00:00"
+}

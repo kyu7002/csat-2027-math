@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="440" height="247" viewBox="68 18 295 233" role="img" aria-label="정육각형의 밑면. GI에 수직인 세 선분 GL, TN, QK의 길이는 각각 4, 5, 6이다.">
+<g stroke-linejoin="round" stroke-linecap="round">
+<path d="M296.28 80 L213.14 32 L130 80 L130 176 L213.14 224 L296.28 176 Z" stroke="#385458" fill="none" stroke-width="1.8"/>
+<path d="M296.28 80 L296.28 176 L213.14 224 L213.14 80 Z" fill="#e4f0eb" stroke="none"/>
+<path d="M130 80 L296.28 80 M213.14 32 L213.14 224" fill="none" stroke="#547678" stroke-width="1.6"/>
+<path d="M296.28 80 V176 L213.14 224" fill="none" stroke="#385458" stroke-width="1.8"/>
+<path d="M254.71 80 V200" fill="none" stroke="#166361" stroke-width="2.7" stroke-dasharray="5 3"/>
+<path d="M296.28 88 h-8 v-8 M254.71 88 h-8 v-8 M213.14 88 h-8 v-8" fill="none" stroke="#567978" stroke-width="1.3"/>
+<g fill="#214344"><circle cx="296.28" cy="80" r="2.4"/><circle cx="213.14" cy="80" r="2.4"/><circle cx="254.71" cy="80" r="2.8"/><circle cx="254.71" cy="200" r="2.8"/></g>
+</g>
+<g font-family="New Computer Modern Math, Cambria, serif" font-size="15" fill="#233b3c" font-style="italic">
+<text x="115" y="83">I</text><text x="209" y="28">H</text><text x="300" y="79">G</text><text x="300" y="184">L</text><text x="206" y="242">K</text><text x="114" y="181">J</text><text x="204" y="73">Q</text><text x="251" y="73">T</text><text x="257" y="217">N</text>
+</g><g font-family="Cambria, serif" font-size="15" fill="#214344"><text x="304" y="137">4</text><text x="239" y="147">5</text><text x="197" y="157">6</text></g>
+</svg>

@@ -1,0 +1,57 @@
+{
+  "item_id": "CALC-29",
+  "full_id": "CSAT-2027-MATH-CALC-29",
+  "module": "advanced",
+  "formal_class": "model_to_answer",
+  "primary_theorems": [
+    "ExamCalculus.q29_tail_classification",
+    "ExamCalculus.q29_tail_sum",
+    "ExamCalculus.q29_unbounded_tail_iff",
+    "RoundTwoAdvanced.q29_full_series_from_tail",
+    "RoundTwoAdvanced.q29_full_series_original",
+    "ExamCalculus.q29_answer_sum"
+  ],
+  "supporting_lemmas": [],
+  "formal_from": "기존 Lean은 원문의 유리식과 $0,1$ 지시함수를 직접 정의한다. 모든 자연수 $k\\ge1$, $n\\ge19$에서 $b_n$은 $k=5,7$이면 1, 나머지이면 0임을 증명한다. 이어 꼬리 부분합이 $N$ 또는 $0$임과 그 부분합이 위로 유계가 아닌 조건을 보인다. 일부 $n$만 계산해 패턴을 추측한 결론보다 강하다.",
+  "formal_new": "기존의 모든 꼬리항 분류를 원문 수열 자체에 적용하고, 실수 급수에서 처음 18항을 더하거나 빼도 수렴 여부가 같다는 정리와 상수급수의 수렴 조건을 이었다. 그 결과 모든 자연수 $k\\ge1$에 대하여 $\\sum_{n=1}^\\infty b_n$이 수렴하지 않는 조건이 정확히 $k=5$ 또는 $k=7$임을 mathlib의 실수 급수 수렴 명제(Summable)로 증명했다. 기존 정리에서 두 정수의 합이 $12$임도 확인된다.",
+  "formal_gap": "첨자 $n=1$부터의 원문 수열 모형에서 실수 급수의 발산 조건, 두 정수의 합까지 연결했다. 합의 시작과 엄밀한 부등호가 시험지에 적힌 대로라는 전사 확인은 원문 그림을 읽고 대조한 결과다. 시험지 이미지를 Lean이 읽은 것은 아니다.",
+  "model_limits": "계산기는 원문의 여덟 계수를 추출한다. 양수인 보정항과 $2k-15$를 이용해 $k\\ge8$ 전체를 먼저 묶고, 나머지는 밑의 비, 극한과 접근 방향을 정확한 수로 판정한다. $n=100,101$의 값은 별도 참고값이다. 모든 $k,n$에 대한 증명은 원문 계수의 Lean 정리에서 제공되며, 계수가 바뀐 경우에는 계산기에서 새로 분류한 결과만 사용한다.",
+  "model_inputs": {
+    "factor": 6,
+    "base": 8,
+    "offset": 15,
+    "extra": 10,
+    "slope": 2,
+    "intercept": 15,
+    "upper": 1,
+    "lower": 1
+  },
+  "numeric_result": "12",
+  "anchor": {
+    "path": "divergent_k",
+    "expected": "5,7",
+    "wrong": "5,7,8"
+  },
+  "mutation": {
+    "patch": {
+      "factor": 7
+    },
+    "outcome": "recomputed",
+    "answer": "7",
+    "reason": "k=5에서 극한이 2로 변하여 k=7에서만 발산한다."
+  },
+  "extra_mutations": [],
+  "alternatives": [
+    {
+      "id": "alt-CALC-29-1",
+      "title": "두 인수의 부호로 경우 나누기",
+      "claim": "두 인수 (a_n-1)과 (a_{n+1}+1)의 부호가 교대로 달라지는 자연수 k는 극한이 [-1, 1] 경계에 걸리는 k=5, 7뿐이며 합은 12이다.",
+      "scope": "model_to_answer",
+      "lean_theorems": [
+        "RoundTwoAdvanced.q29_full_series_from_tail",
+        "RoundTwoAdvanced.q29_full_series_original"
+      ],
+      "sympy_check": "alt-CALC-29-1"
+    }
+  ]
+}

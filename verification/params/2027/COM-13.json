@@ -1,0 +1,62 @@
+{
+  "item_id": "COM-13",
+  "full_id": "CSAT-2027-MATH-COM-13",
+  "module": "common_a",
+  "formal_class": "model_to_answer",
+  "primary_theorems": [
+    "CSAT2027.Common.q13_c_left_sign",
+    "CSAT2027.Common.q13_c_right_sign",
+    "CSAT2027.Common.q13_c_endpoint_counterexample_data",
+    "CSAT2027.RoundTwo.CommonA.q13_midpoint_equality_iff",
+    "CSAT2027.RoundTwo.CommonA.q13_a_value",
+    "CSAT2027.RoundTwo.CommonA.q13_b_value",
+    "CSAT2027.RoundTwo.CommonA.q13_c_all_heights",
+    "CSAT2027.RoundTwo.CommonA.q13_c_false"
+  ],
+  "supporting_lemmas": [],
+  "formal_from": "기존 정리는 ㄷ의 삼차식이 $-3$의 양쪽에 놓이는 부호와 원시함수의 끝값으로 얻는 $9/2$를 증명했다. 절댓값 적분 자체나 ㄷ의 모든 높이는 진술에 없었다.",
+  "formal_new": "ㄱ의 절댓값 적분값과 ㄴ의 적분 등식을 각각 증명했다. 좌우 구간에서 함수가 중점 높이의 위·아래에 놓이는 연속함수에 대하여, 두 부호 있는 적분의 차와 실제 절댓값 적분이 같은 높이는 중점 높이뿐임을 증명했다. 이를 ㄷ의 삼차식에 적용해 $\\alpha=-3$과 원래 엄격한 부등식 명제의 거짓을 증명했다.",
+  "formal_gap": "보기별 적분식과 마지막 진술의 참·거짓은 모형에서 모두 증명했다. 임의 구간 $[a,b]$에 대한 지도 메모의 일반화에서 Lean이 다루는 구간은 $[0,2]$이다.",
+  "model_limits": "원문에서 세 다항식의 계수, 기준 높이·적분 구간·보기의 결론을 읽어 절댓값을 분할 적분한다. ㄷ의 모든 높이에 대해서는 기준 높이에서 얻은 수치 하나로 추정하지 않고 연속성에 대한 일반 증명을 함께 사용한다.",
+  "model_inputs": {
+    "lo": 0,
+    "mid": 1,
+    "hi": 2,
+    "a1": 1,
+    "test_a": 0,
+    "stated_a": 1,
+    "coeff_b": 4,
+    "test_b": -3,
+    "coeff_c": 4,
+    "conclusion_x": 1
+  },
+  "numeric_result": "ㄱ, ㄴ",
+  "anchor": {
+    "path": "c_minimum",
+    "expected": "9/2",
+    "wrong": "9"
+  },
+  "mutation": {
+    "patch": {
+      "test_b": -2
+    },
+    "outcome": "recomputed",
+    "answer": "ㄱ",
+    "reason": "새 높이는 중점에서의 함숫값과 달라 ㄴ이 거짓이 된다."
+  },
+  "extra_mutations": [],
+  "alternatives": [
+    {
+      "id": "alt-COM-13-1",
+      "title": "적분값이 가장 작아지는 높이를 찾기",
+      "claim": "적분 구간 [0, 2]에서 임의의 상수 c에 대해 g(c)의 최솟값은 중점 높이 f(1)에서 달성되며, ㄷ의 f(x)=x²(x-4)에서 g(-3)=9/2가 유일한 최솟값이다.",
+      "scope": "model_to_answer",
+      "lean_theorems": [
+        "CSAT2027.RoundTwo.CommonA.q13_midpoint_equality_iff",
+        "CSAT2027.RoundTwo.CommonA.q13_c_all_heights",
+        "CSAT2027.RoundTwo.CommonA.q13_c_false"
+      ],
+      "sympy_check": "alt-COM-13-1"
+    }
+  ]
+}

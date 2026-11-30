@@ -1,0 +1,64 @@
+{
+  "item_id": "GEO-30",
+  "full_id": "CSAT-2027-MATH-GEO-30",
+  "module": "geometry_sequence",
+  "formal_class": "partial",
+  "primary_theorems": [
+    "CSATAudit.Geometry.point_coordinates30",
+    "CSATAudit.Geometry.center_and_radius30",
+    "CSATAudit.Geometry.intersection_plane30",
+    "CSATAudit.Geometry.circle_radius_squared30",
+    "CSATAudit.Geometry.circle_is_nondegenerate30",
+    "CSATAudit.Geometry.projected_area_coefficient30",
+    "CSATAudit.Geometry.reduced_fraction30",
+    "CSAT2027.StageTwoGeometry.common_circle_shortcut"
+  ],
+  "supporting_lemmas": [],
+  "formal_from": "기존 Lean은 두 좌표 거리식에서 $x=1,\\ y^2=24$를 얻고, 두 구 방정식의 차가 주는 교선 평면식, 교선 반지름의 제곱 $\\frac{104}{5}>0$, 주어진 정사영 계수 $\\frac{2}{3}$에 따른 넓이와 기약분수 계산을 확인한다.",
+  "formal_new": "새 common_circle_shortcut은 $0<R,\\ 0<r<2R$와 구 방정식을 뺀 식 $2Rt=2R^2-r^2$에서 $R^2-t^2=r^2(1-\\frac{r^2}{4R^2})>0$을 보인다. 따라서 새 삼각형 풀이에서 직접 얻은 식과 기존 교선 평면 방법의 식이 같은 범위에서 일치한다.",
+  "formal_gap": "공간 좌표의 선택, 평면에 접하는 구의 반지름 해석, 삼각형을 회전해 교선 전체를 얻는 과정, 평면 사이 각과 넓이 배율의 관계는 한국어 증명에 둔다. 계산 모형에서도 두 구 방정식을 만족하는 실제 교점 하나와 정사영 배율을 별도로 점검했다. 공간도형에서 정답까지 한 정리로 형식화한 것은 아니다.",
+  "model_limits": "코드는 구의 반지름, 절단 높이, 두 현의 길이를 원문에서 읽는다. $AB$가 지름인 경우만 계산한다. 좌우 두 배치와 교점 하나를 정확히 검산하고 두 다른 식으로 교선 반지름을 구한다. 모든 교점을 얻는 회전 논증과 정사영 넓이 법칙은 한국어 증명에서 확인한다.",
+  "model_inputs": {
+    "R": "3\\sqrt5",
+    "OH": "2\\sqrt5",
+    "AB": "10",
+    "BC": "2\\sqrt{10}"
+  },
+  "numeric_result": "223",
+  "anchor": {
+    "path": "radius_sq",
+    "expected": "104/5",
+    "wrong": "24"
+  },
+  "mutation": {
+    "patch": {
+      "BC": "5\\sqrt{2}"
+    },
+    "outcome": "recomputed",
+    "answer": "829",
+    "reason": "현이 달라지면 r=5, rho^2=775/36이 되어 새 답은 829이다."
+  },
+  "extra_mutations": [
+    {
+      "patch": {
+        "AB": "9"
+      },
+      "outcome": "unknown",
+      "reason": "AB=9는 절단원의 지름이 아니므로 지름 기준 좌표 모형 밖이다."
+    }
+  ],
+  "alternatives": [
+    {
+      "id": "alt-GEO-30-1",
+      "title": "교선의 평면을 구하고 원점까지의 거리 계산하기",
+      "claim": "두 구의 방정식 차에서 교선 평면 x + 2√6 y - 2√5 z = 33을 얻고, 원점에서 평면까지 거리의 제곱 d²=121/5로부터 ρ²=45-121/5=104/5 및 정사영 답 223을 계산한다.",
+      "scope": "partial",
+      "lean_theorems": [
+        "q30_plane_distance_squared",
+        "CSATAudit.Geometry.intersection_plane30",
+        "CSATAudit.Geometry.circle_radius_squared30"
+      ],
+      "sympy_check": "alt-GEO-30-1"
+    }
+  ]
+}

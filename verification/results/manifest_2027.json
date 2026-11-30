@@ -1,0 +1,4682 @@
+{
+  "schema_version": "1.0",
+  "exam_year": 2027,
+  "status": "passed",
+  "summary": {
+    "total_four_point_items": 19,
+    "model_to_answer_count": 10,
+    "partial_count": 9,
+    "alternatives_verified": 16,
+    "lean_status": "passed",
+    "lean_modules": 9,
+    "checked_items": [
+      "COM-09",
+      "COM-10",
+      "COM-11",
+      "COM-12",
+      "COM-13",
+      "COM-14",
+      "COM-15",
+      "COM-20",
+      "COM-21",
+      "COM-22",
+      "PROB-28",
+      "PROB-29",
+      "PROB-30",
+      "CALC-28",
+      "CALC-29",
+      "CALC-30",
+      "GEO-28",
+      "GEO-29",
+      "GEO-30"
+    ],
+    "rerun_items": [
+      "COM-09",
+      "COM-10",
+      "COM-11",
+      "COM-12",
+      "COM-13",
+      "COM-14",
+      "COM-15",
+      "COM-20",
+      "COM-21",
+      "COM-22",
+      "PROB-28",
+      "PROB-29",
+      "PROB-30",
+      "CALC-28",
+      "CALC-29",
+      "CALC-30",
+      "GEO-28",
+      "GEO-29",
+      "GEO-30"
+    ],
+    "skipped_unchanged_items": [],
+    "manifest_saved": true
+  },
+  "updated_at": "2026-11-30T09:10:12.212413+00:00",
+  "items": {
+    "COM-09": {
+      "item_id": "COM-09",
+      "full_id": "CSAT-2027-MATH-COM-09",
+      "formal_class": "model_to_answer",
+      "scope_summary": "Common.lean(환원 정리 4개): 이차식의 인수분해, [0,1]과 [1,2]의 부호, 세 끝값을 대입한 합을 확인했다.",
+      "formal_new": "CommonA.lean(적분 연결 `q09_distance_integral`): 주어진 속도의 절댓값 적분 $\\int_0^2|3t^2-18t+15|\\,dt=12$를 증명했다. 부정적분의 도함수, 두 구간의 부호, 적분 구간의 합을 모두 포함한다.",
+      "formal_gap": "수직선 운동의 ‘움직인 거리’를 $\\int|v|$로 나타내는 수학Ⅱ의 정의를 모형의 출발점으로 삼았다. 한국어 원문과 모형의 대조는 별도로 했다.",
+      "assumptions": "입력의 이차식 계수와 시작·끝 시각을 읽어 모든 실근 및 각 구간의 정적분을 정확히 구한다. 속도와 이동 거리의 물리적 의미는 사람이 정한 모형에 들어 있다.",
+      "exact_math_answer": "12",
+      "stored_answer_value": "$12$",
+      "official_choice_comparison": {
+        "odd": {
+          "computed_choice_or_value": [
+            4
+          ],
+          "official_answer": 4,
+          "status": "passed"
+        },
+        "even": {
+          "computed_choice_or_value": [
+            2
+          ],
+          "official_answer": 2,
+          "status": "passed"
+        }
+      },
+      "sympy_module": "verification/sympy/common_a.py",
+      "sympy_checks": [
+        {
+          "name": "절댓값 적분의 분할",
+          "ok": true,
+          "detail": "다항식의 전체 실근 목록으로 닫힌 시간 구간을 나눴다."
+        },
+        {
+          "name": "구간마다 구한 거리",
+          "ok": true,
+          "detail": "각 구간의 변위에 속도의 부호를 곱해 양의 길이를 더했다."
+        }
+      ],
+      "sympy_evidence": {
+        "real_roots": "['1', '5']",
+        "segments": "[['0', '1', '1', '7'], ['1', '2', '-1', '-5']]",
+        "displacement": "2",
+        "distance": "12"
+      },
+      "mutation_checks": [
+        {
+          "outcome": "recomputed",
+          "expected_outcome": "recomputed",
+          "reason": "시각 3에서 위치가 −9가 되어 두 번째 구간의 이동 거리가 16으로 늘어난다.",
+          "answer": "23"
+        }
+      ],
+      "primary_theorems": [
+        {
+          "name": "CSAT2027.Common.q09_factor",
+          "module": "Common",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "native": false
+        },
+        {
+          "name": "CSAT2027.Common.q09_nonneg",
+          "module": "Common",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "native": false
+        },
+        {
+          "name": "CSAT2027.Common.q09_nonpos",
+          "module": "Common",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "native": false
+        },
+        {
+          "name": "CSAT2027.Common.q09_endpoint_calculation",
+          "module": "Common",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "native": false
+        },
+        {
+          "name": "CSAT2027.RoundTwo.CommonA.q09_distance_integral",
+          "module": "CommonA",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "native": false
+        }
+      ],
+      "supporting_lemmas": [],
+      "alternatives_claims": [],
+      "fraction_checks": null,
+      "dependency_hash": "072d6fbaaa9e88fa1da6f6401920056f0d1f2e6467c4cfd78accc2fa6ed2181a",
+      "dependencies": {
+        "item_data_sha256": "7238ec3391decc2e27d247477cb886b5df94e9d3caf61e148148a5d778c949d3",
+        "params_sha256": "d2acde34b870bc985e4dc13e97b1b49507e87e23291fd0025009236ed55ebbf5",
+        "sympy_code": {
+          "runner.py": "4f9c43853a93e38d9c979609e847b5f154e159e73dd74d8c7429d5684f3789f6",
+          "common_a.py": "4004a1ef95831a4bf2ce0857a8ae87b0c6386f955aafb79a0cfa7911322468d2",
+          "alternatives.py": "62af4bfe1846a18d8d1c44ebcb374acfc88c24cde44b8a1a9ed5f673685fe25f"
+        },
+        "lean_modules": {
+          "Common": "ec7ae8467988a3362cb439984cb34221f9642eab96fa4e62e6af0e1fb38f966d",
+          "CommonA": "9a7cf4f7b1922f82cf0a24a1ba0e3cd6469b7383ba1d8afaf21862b90953d365"
+        }
+      },
+      "cli_verify_cmd": "uv run csat-math verify --year 2027 --item COM-09",
+      "status": "passed",
+      "verified_at": "2026-11-30T09:10:09.821349+00:00",
+      "integrity_sha256": "89c9632cc1bd79d9a8a8cb43aae20bc8fbee130c250445e37aaf354142389458"
+    },
+    "COM-10": {
+      "item_id": "COM-10",
+      "full_id": "CSAT-2027-MATH-COM-10",
+      "formal_class": "partial",
+      "scope_summary": "기존 정리는 양의 비례상수, $3:4$의 변 길이와 코사인법칙 식, 사인법칙에서 환원한 $\\overline{AB}^2=544/9$에서 $\\overline{BC}^2=32$와 양의 길이를 증명했다.",
+      "formal_new": "이번에는 새 Lean 정리를 추가하지 않았다. 원문에 적힌 변의 비, 코사인, 원 넓이에서 두 제곱식을 독립적으로 계산하고 삼각형 부등식과 원 조건을 정확한 값으로 다시 확인했다.",
+      "formal_gap": "평면의 세 점과 외접원에서 사인법칙·코사인법칙의 두 식을 얻는 과정과 삼각형의 기하학적 존재는 기존 Lean 정리의 가정 밖이다. 수학Ⅰ의 두 법칙으로 연결을 서술하고 계산으로 조건을 확인했다.",
+      "assumptions": "두 삼각법칙은 모형에 직접 옮겼고 원문에서 비, 코사인, 원 넓이의 계수를 읽는다. 각의 범위와 삼각형의 존재를 길이 부등식으로 점검한다.",
+      "exact_math_answer": "4*sqrt(2)",
+      "stored_answer_value": "$4\\sqrt2$",
+      "official_choice_comparison": {
+        "odd": {
+          "computed_choice_or_value": [
+            2
+          ],
+          "official_answer": 2,
+          "status": "passed"
+        },
+        "even": {
+          "computed_choice_or_value": [
+            2
+          ],
+          "official_answer": 2,
+          "status": "passed"
+        }
+      },
+      "sympy_module": "verification/sympy/common_a.py",
+      "sympy_checks": [
+        {
+          "name": "유일한 양의 길이",
+          "ok": true,
+          "detail": "양수인 비례상수에 대해 제곱근의 양의 값만 남긴다."
+        },
+        {
+          "name": "삼각형의 존재",
+          "ok": true,
+          "detail": "세 번째 변은 나머지 두 변의 길이 차보다 길고 합보다 짧다."
+        },
+        {
+          "name": "원래 두 조건 역대입",
+          "ok": true,
+          "detail": "재구성한 세 변에서 끼인각의 코사인과 외접원 반지름의 제곱을 각각 복원했다."
+        }
+      ],
+      "sympy_evidence": {
+        "fraction": "{'literal': '\\\\frac13', 'leading_sign': 1, 'numerator': 1, 'denominator': 3, 'value': '1/3'}",
+        "scale_sq": "17",
+        "circumradius_sq": "17",
+        "k_sq": "32/9",
+        "BC_sq": "32"
+      },
+      "mutation_checks": [
+        {
+          "outcome": "recomputed",
+          "expected_outcome": "recomputed",
+          "reason": "외접원 넓이를 두 배로 늘리면 닮은 삼각형의 각 변은 원래의 √2배가 된다.",
+          "answer": "8"
+        }
+      ],
+      "primary_theorems": [
+        {
+          "name": "CSAT2027.Common.q10_side_squared",
+          "module": "Common",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "native": false
+        },
+        {
+          "name": "CSAT2027.Common.q10_positive_length",
+          "module": "Common",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "native": false
+        }
+      ],
+      "supporting_lemmas": [],
+      "alternatives_claims": [],
+      "fraction_checks": {
+        "item": "COM-10",
+        "status": "passed",
+        "case_count": 31,
+        "cases": [
+          {
+            "case": "원본 조건",
+            "input_snippet": "$\\sin A:\\sin B=3:4$, $\\cos C=\\frac13$, 외접원의 넓이가 $17\\pi$",
+            "expected": {
+              "direct": "calculated",
+              "upper": "passed",
+              "leading_sign": 1,
+              "numerator": 1,
+              "denominator": 3,
+              "value": "1/3",
+              "BC_squared": "32",
+              "answer": "4*sqrt(2)"
+            },
+            "direct": {
+              "status": "calculated",
+              "fraction": {
+                "literal": "\\frac13",
+                "leading_sign": 1,
+                "numerator": 1,
+                "denominator": 3,
+                "value": "1/3"
+              },
+              "answer": "4*sqrt(2)",
+              "BC_squared": "32",
+              "answer_check": "passed"
+            },
+            "upper": {
+              "status": "passed",
+              "answer": "4*sqrt(2)",
+              "admission": "reviewed_original"
+            },
+            "match": "passed"
+          },
+          {
+            "case": "등록한 외접원 넓이 변경",
+            "input_snippet": "$\\sin A:\\sin B=3:4$, $\\cos C=\\frac13$, 외접원의 넓이가 $34\\pi$",
+            "expected": {
+              "direct": "calculated",
+              "upper": "passed",
+              "leading_sign": 1,
+              "numerator": 1,
+              "denominator": 3,
+              "value": "1/3",
+              "BC_squared": "64",
+              "answer": "8"
+            },
+            "direct": {
+              "status": "calculated",
+              "fraction": {
+                "literal": "\\frac13",
+                "leading_sign": 1,
+                "numerator": 1,
+                "denominator": 3,
+                "value": "1/3"
+              },
+              "answer": "8",
+              "BC_squared": "64",
+              "answer_check": "passed"
+            },
+            "upper": {
+              "status": "passed",
+              "answer": "8",
+              "admission": "registered_change"
+            },
+            "match": "passed"
+          },
+          {
+            "case": "분모 30 회귀 테스트",
+            "input_snippet": "$\\sin A:\\sin B=3:4$, $\\cos C=\\frac{1}{30}$, 외접원의 넓이가 $17\\pi$",
+            "expected": {
+              "direct": "calculated",
+              "upper": "unknown",
+              "leading_sign": 1,
+              "numerator": 1,
+              "denominator": 30,
+              "value": "1/30",
+              "BC_squared": "15283/605",
+              "answer": "sqrt(76415)/55"
+            },
+            "direct": {
+              "status": "calculated",
+              "fraction": {
+                "literal": "\\frac{1}{30}",
+                "leading_sign": 1,
+                "numerator": 1,
+                "denominator": 30,
+                "value": "1/30"
+              },
+              "answer": "sqrt(76415)/55",
+              "BC_squared": "15283/605",
+              "answer_check": "passed"
+            },
+            "upper": {
+              "status": "unknown",
+              "error": "대조한 조건과 지원하는 조건 변경 범위를 벗어남",
+              "admission": "unregistered"
+            },
+            "match": "passed"
+          },
+          {
+            "case": "\\frac{1}{3}",
+            "input_snippet": "$\\sin A:\\sin B=3:4$, $\\cos C=\\frac{1}{3}$, 외접원의 넓이가 $17\\pi$",
+            "expected": {
+              "direct": "calculated",
+              "upper": "unknown",
+              "leading_sign": 1,
+              "numerator": 1,
+              "denominator": 3,
+              "value": "1/3",
+              "BC_squared": "32"
+            },
+            "direct": {
+              "status": "calculated",
+              "fraction": {
+                "literal": "\\frac{1}{3}",
+                "leading_sign": 1,
+                "numerator": 1,
+                "denominator": 3,
+                "value": "1/3"
+              },
+              "answer": "4*sqrt(2)",
+              "BC_squared": "32",
+              "answer_check": "passed"
+            },
+            "upper": {
+              "status": "unknown",
+              "error": "대조한 조건과 지원하는 조건 변경 범위를 벗어남",
+              "admission": "unregistered"
+            },
+            "match": "passed"
+          },
+          {
+            "case": "\\frac{12}{35}",
+            "input_snippet": "$\\sin A:\\sin B=3:4$, $\\cos C=\\frac{12}{35}$, 외접원의 넓이가 $17\\pi$",
+            "expected": {
+              "direct": "calculated",
+              "upper": "unknown",
+              "leading_sign": 1,
+              "numerator": 12,
+              "denominator": 35,
+              "value": "12/35",
+              "BC_squared": "661572/20545"
+            },
+            "direct": {
+              "status": "calculated",
+              "fraction": {
+                "literal": "\\frac{12}{35}",
+                "leading_sign": 1,
+                "numerator": 12,
+                "denominator": 35,
+                "value": "12/35"
+              },
+              "answer": "6*sqrt(377555465)/20545",
+              "BC_squared": "661572/20545",
+              "answer_check": "passed"
+            },
+            "upper": {
+              "status": "unknown",
+              "error": "대조한 조건과 지원하는 조건 변경 범위를 벗어남",
+              "admission": "unregistered"
+            },
+            "match": "passed"
+          },
+          {
+            "case": "\\frac1{30}",
+            "input_snippet": "$\\sin A:\\sin B=3:4$, $\\cos C=\\frac1{30}$, 외접원의 넓이가 $17\\pi$",
+            "expected": {
+              "direct": "calculated",
+              "upper": "unknown",
+              "leading_sign": 1,
+              "numerator": 1,
+              "denominator": 30,
+              "value": "1/30",
+              "BC_squared": "15283/605"
+            },
+            "direct": {
+              "status": "calculated",
+              "fraction": {
+                "literal": "\\frac1{30}",
+                "leading_sign": 1,
+                "numerator": 1,
+                "denominator": 30,
+                "value": "1/30"
+              },
+              "answer": "sqrt(76415)/55",
+              "BC_squared": "15283/605",
+              "answer_check": "passed"
+            },
+            "upper": {
+              "status": "unknown",
+              "error": "대조한 조건과 지원하는 조건 변경 범위를 벗어남",
+              "admission": "unregistered"
+            },
+            "match": "passed"
+          },
+          {
+            "case": "\\frac{2}7",
+            "input_snippet": "$\\sin A:\\sin B=3:4$, $\\cos C=\\frac{2}7$, 외접원의 넓이가 $17\\pi$",
+            "expected": {
+              "direct": "calculated",
+              "upper": "unknown",
+              "leading_sign": 1,
+              "numerator": 2,
+              "denominator": 7,
+              "value": "2/7",
+              "BC_squared": "27540/889"
+            },
+            "direct": {
+              "status": "calculated",
+              "fraction": {
+                "literal": "\\frac{2}7",
+                "leading_sign": 1,
+                "numerator": 2,
+                "denominator": 7,
+                "value": "2/7"
+              },
+              "answer": "18*sqrt(75565)/889",
+              "BC_squared": "27540/889",
+              "answer_check": "passed"
+            },
+            "upper": {
+              "status": "unknown",
+              "error": "대조한 조건과 지원하는 조건 변경 범위를 벗어남",
+              "admission": "unregistered"
+            },
+            "match": "passed"
+          },
+          {
+            "case": " + \\frac { +10 } { 30 } ",
+            "input_snippet": "$\\sin A:\\sin B=3:4$, $\\cos C= + \\frac { +10 } { 30 } $, 외접원의 넓이가 $17\\pi$",
+            "expected": {
+              "direct": "calculated",
+              "upper": "unknown",
+              "leading_sign": 1,
+              "numerator": 10,
+              "denominator": 30,
+              "value": "1/3",
+              "BC_squared": "32"
+            },
+            "direct": {
+              "status": "calculated",
+              "fraction": {
+                "literal": " + \\frac { +10 } { 30 } ",
+                "leading_sign": 1,
+                "numerator": 10,
+                "denominator": 30,
+                "value": "1/3"
+              },
+              "answer": "4*sqrt(2)",
+              "BC_squared": "32",
+              "answer_check": "passed"
+            },
+            "upper": {
+              "status": "unknown",
+              "error": "대조한 조건과 지원하는 조건 변경 범위를 벗어남",
+              "admission": "unregistered"
+            },
+            "match": "passed"
+          },
+          {
+            "case": "\\frac\t1\t3",
+            "input_snippet": "$\\sin A:\\sin B=3:4$, $\\cos C=\\frac\t1\t3$, 외접원의 넓이가 $17\\pi$",
+            "expected": {
+              "direct": "calculated",
+              "upper": "unknown",
+              "leading_sign": 1,
+              "numerator": 1,
+              "denominator": 3,
+              "value": "1/3",
+              "BC_squared": "32"
+            },
+            "direct": {
+              "status": "calculated",
+              "fraction": {
+                "literal": "\\frac\t1\t3",
+                "leading_sign": 1,
+                "numerator": 1,
+                "denominator": 3,
+                "value": "1/3"
+              },
+              "answer": "4*sqrt(2)",
+              "BC_squared": "32",
+              "answer_check": "passed"
+            },
+            "upper": {
+              "status": "unknown",
+              "error": "대조한 조건과 지원하는 조건 변경 범위를 벗어남",
+              "admission": "unregistered"
+            },
+            "match": "passed"
+          },
+          {
+            "case": "-\\frac{-1}{30}",
+            "input_snippet": "$\\sin A:\\sin B=3:4$, $\\cos C=-\\frac{-1}{30}$, 외접원의 넓이가 $17\\pi$",
+            "expected": {
+              "direct": "calculated",
+              "upper": "unknown",
+              "leading_sign": -1,
+              "numerator": -1,
+              "denominator": 30,
+              "value": "1/30",
+              "BC_squared": "15283/605"
+            },
+            "direct": {
+              "status": "calculated",
+              "fraction": {
+                "literal": "-\\frac{-1}{30}",
+                "leading_sign": -1,
+                "numerator": -1,
+                "denominator": 30,
+                "value": "1/30"
+              },
+              "answer": "sqrt(76415)/55",
+              "BC_squared": "15283/605",
+              "answer_check": "passed"
+            },
+            "upper": {
+              "status": "unknown",
+              "error": "대조한 조건과 지원하는 조건 변경 범위를 벗어남",
+              "admission": "unregistered"
+            },
+            "match": "passed"
+          },
+          {
+            "case": "\\frac{-2}{-6}",
+            "input_snippet": "$\\sin A:\\sin B=3:4$, $\\cos C=\\frac{-2}{-6}$, 외접원의 넓이가 $17\\pi$",
+            "expected": {
+              "direct": "calculated",
+              "upper": "unknown",
+              "leading_sign": 1,
+              "numerator": -2,
+              "denominator": -6,
+              "value": "1/3",
+              "BC_squared": "32"
+            },
+            "direct": {
+              "status": "calculated",
+              "fraction": {
+                "literal": "\\frac{-2}{-6}",
+                "leading_sign": 1,
+                "numerator": -2,
+                "denominator": -6,
+                "value": "1/3"
+              },
+              "answer": "4*sqrt(2)",
+              "BC_squared": "32",
+              "answer_check": "passed"
+            },
+            "upper": {
+              "status": "unknown",
+              "error": "대조한 조건과 지원하는 조건 변경 범위를 벗어남",
+              "admission": "unregistered"
+            },
+            "match": "passed"
+          },
+          {
+            "case": "\\frac03",
+            "input_snippet": "$\\sin A:\\sin B=3:4$, $\\cos C=\\frac03$, 외접원의 넓이가 $17\\pi$",
+            "expected": {
+              "direct": "calculated",
+              "upper": "unknown",
+              "leading_sign": 1,
+              "numerator": 0,
+              "denominator": 3,
+              "value": "0",
+              "BC_squared": "612/25"
+            },
+            "direct": {
+              "status": "calculated",
+              "fraction": {
+                "literal": "\\frac03",
+                "leading_sign": 1,
+                "numerator": 0,
+                "denominator": 3,
+                "value": "0"
+              },
+              "answer": "6*sqrt(17)/5",
+              "BC_squared": "612/25",
+              "answer_check": "passed"
+            },
+            "upper": {
+              "status": "unknown",
+              "error": "대조한 조건과 지원하는 조건 변경 범위를 벗어남",
+              "admission": "unregistered"
+            },
+            "match": "passed"
+          },
+          {
+            "case": "-\\frac13",
+            "input_snippet": "$\\sin A:\\sin B=3:4$, $\\cos C=-\\frac13$, 외접원의 넓이가 $17\\pi$",
+            "expected": {
+              "direct": "outside_model",
+              "upper": "unknown",
+              "leading_sign": -1,
+              "numerator": 1,
+              "denominator": 3,
+              "value": "-1/3",
+              "reason_contains": "코사인"
+            },
+            "direct": {
+              "status": "outside_model",
+              "fraction": {
+                "literal": "-\\frac13",
+                "leading_sign": -1,
+                "numerator": 1,
+                "denominator": 3,
+                "value": "-1/3"
+              },
+              "reason": "이 모형에서 다루는 코사인 값은 0 이상 1 미만입니다. (입력값 -1/3)",
+              "answer_check": "not_run"
+            },
+            "upper": {
+              "status": "unknown",
+              "error": "대조한 조건과 지원하는 조건 변경 범위를 벗어남",
+              "admission": "unregistered"
+            },
+            "match": "passed"
+          },
+          {
+            "case": "\\frac{1}{-3}",
+            "input_snippet": "$\\sin A:\\sin B=3:4$, $\\cos C=\\frac{1}{-3}$, 외접원의 넓이가 $17\\pi$",
+            "expected": {
+              "direct": "outside_model",
+              "upper": "unknown",
+              "leading_sign": 1,
+              "numerator": 1,
+              "denominator": -3,
+              "value": "-1/3",
+              "reason_contains": "코사인"
+            },
+            "direct": {
+              "status": "outside_model",
+              "fraction": {
+                "literal": "\\frac{1}{-3}",
+                "leading_sign": 1,
+                "numerator": 1,
+                "denominator": -3,
+                "value": "-1/3"
+              },
+              "reason": "이 모형에서 다루는 코사인 값은 0 이상 1 미만입니다. (입력값 -1/3)",
+              "answer_check": "not_run"
+            },
+            "upper": {
+              "status": "unknown",
+              "error": "대조한 조건과 지원하는 조건 변경 범위를 벗어남",
+              "admission": "unregistered"
+            },
+            "match": "passed"
+          },
+          {
+            "case": "\\frac33",
+            "input_snippet": "$\\sin A:\\sin B=3:4$, $\\cos C=\\frac33$, 외접원의 넓이가 $17\\pi$",
+            "expected": {
+              "direct": "outside_model",
+              "upper": "unknown",
+              "leading_sign": 1,
+              "numerator": 3,
+              "denominator": 3,
+              "value": "1",
+              "reason_contains": "코사인"
+            },
+            "direct": {
+              "status": "outside_model",
+              "fraction": {
+                "literal": "\\frac33",
+                "leading_sign": 1,
+                "numerator": 3,
+                "denominator": 3,
+                "value": "1"
+              },
+              "reason": "이 모형에서 다루는 코사인 값은 0 이상 1 미만입니다. (입력값 1)",
+              "answer_check": "not_run"
+            },
+            "upper": {
+              "status": "unknown",
+              "error": "대조한 조건과 지원하는 조건 변경 범위를 벗어남",
+              "admission": "unregistered"
+            },
+            "match": "passed"
+          },
+          {
+            "case": "\\frac43",
+            "input_snippet": "$\\sin A:\\sin B=3:4$, $\\cos C=\\frac43$, 외접원의 넓이가 $17\\pi$",
+            "expected": {
+              "direct": "outside_model",
+              "upper": "unknown",
+              "leading_sign": 1,
+              "numerator": 4,
+              "denominator": 3,
+              "value": "4/3",
+              "reason_contains": "코사인"
+            },
+            "direct": {
+              "status": "outside_model",
+              "fraction": {
+                "literal": "\\frac43",
+                "leading_sign": 1,
+                "numerator": 4,
+                "denominator": 3,
+                "value": "4/3"
+              },
+              "reason": "이 모형에서 다루는 코사인 값은 0 이상 1 미만입니다. (입력값 4/3)",
+              "answer_check": "not_run"
+            },
+            "upper": {
+              "status": "unknown",
+              "error": "대조한 조건과 지원하는 조건 변경 범위를 벗어남",
+              "admission": "unregistered"
+            },
+            "match": "passed"
+          },
+          {
+            "case": "\\frac130",
+            "input_snippet": "$\\sin A:\\sin B=3:4$, $\\cos C=\\frac130$, 외접원의 넓이가 $17\\pi$",
+            "expected": {
+              "direct": "rejected",
+              "upper": "unknown",
+              "reason_contains": "전체를 읽을 수 없습니다"
+            },
+            "direct": {
+              "status": "rejected",
+              "reason": "분수 전체를 읽을 수 없습니다: '\\\\frac130'",
+              "answer_check": "not_run"
+            },
+            "upper": {
+              "status": "unknown",
+              "error": "대조한 조건과 지원하는 조건 변경 범위를 벗어남",
+              "admission": "unregistered"
+            },
+            "match": "passed"
+          },
+          {
+            "case": "\\frac{1}{3}0",
+            "input_snippet": "$\\sin A:\\sin B=3:4$, $\\cos C=\\frac{1}{3}0$, 외접원의 넓이가 $17\\pi$",
+            "expected": {
+              "direct": "rejected",
+              "upper": "unknown",
+              "reason_contains": "전체를 읽을 수 없습니다"
+            },
+            "direct": {
+              "status": "rejected",
+              "reason": "분수 전체를 읽을 수 없습니다: '\\\\frac{1}{3}0'",
+              "answer_check": "not_run"
+            },
+            "upper": {
+              "status": "unknown",
+              "error": "대조한 조건과 지원하는 조건 변경 범위를 벗어남",
+              "admission": "unregistered"
+            },
+            "match": "passed"
+          },
+          {
+            "case": "\\frac{1}{30}+0",
+            "input_snippet": "$\\sin A:\\sin B=3:4$, $\\cos C=\\frac{1}{30}+0$, 외접원의 넓이가 $17\\pi$",
+            "expected": {
+              "direct": "rejected",
+              "upper": "unknown",
+              "reason_contains": "전체를 읽을 수 없습니다"
+            },
+            "direct": {
+              "status": "rejected",
+              "reason": "분수 전체를 읽을 수 없습니다: '\\\\frac{1}{30}+0'",
+              "answer_check": "not_run"
+            },
+            "upper": {
+              "status": "unknown",
+              "error": "대조한 조건과 지원하는 조건 변경 범위를 벗어남",
+              "admission": "unregistered"
+            },
+            "match": "passed"
+          },
+          {
+            "case": "\\frac{1}{3",
+            "input_snippet": "$\\sin A:\\sin B=3:4$, $\\cos C=\\frac{1}{3$, 외접원의 넓이가 $17\\pi$",
+            "expected": {
+              "direct": "rejected",
+              "upper": "unknown",
+              "reason_contains": "전체를 읽을 수 없습니다"
+            },
+            "direct": {
+              "status": "rejected",
+              "reason": "분수 전체를 읽을 수 없습니다: '\\\\frac{1}{3'",
+              "answer_check": "not_run"
+            },
+            "upper": {
+              "status": "unknown",
+              "error": "대조한 조건과 지원하는 조건 변경 범위를 벗어남",
+              "admission": "unregistered"
+            },
+            "match": "passed"
+          },
+          {
+            "case": "\\frac1{3 0}",
+            "input_snippet": "$\\sin A:\\sin B=3:4$, $\\cos C=\\frac1{3 0}$, 외접원의 넓이가 $17\\pi$",
+            "expected": {
+              "direct": "rejected",
+              "upper": "unknown",
+              "reason_contains": "전체를 읽을 수 없습니다"
+            },
+            "direct": {
+              "status": "rejected",
+              "reason": "분수 전체를 읽을 수 없습니다: '\\\\frac1{3 0}'",
+              "answer_check": "not_run"
+            },
+            "upper": {
+              "status": "unknown",
+              "error": "대조한 조건과 지원하는 조건 변경 범위를 벗어남",
+              "admission": "unregistered"
+            },
+            "match": "passed"
+          },
+          {
+            "case": "\\frac{}{30}",
+            "input_snippet": "$\\sin A:\\sin B=3:4$, $\\cos C=\\frac{}{30}$, 외접원의 넓이가 $17\\pi$",
+            "expected": {
+              "direct": "rejected",
+              "upper": "unknown",
+              "reason_contains": "전체를 읽을 수 없습니다"
+            },
+            "direct": {
+              "status": "rejected",
+              "reason": "분수 전체를 읽을 수 없습니다: '\\\\frac{}{30}'",
+              "answer_check": "not_run"
+            },
+            "upper": {
+              "status": "unknown",
+              "error": "대조한 조건과 지원하는 조건 변경 범위를 벗어남",
+              "admission": "unregistered"
+            },
+            "match": "passed"
+          },
+          {
+            "case": "\\frac{- 1}{30}",
+            "input_snippet": "$\\sin A:\\sin B=3:4$, $\\cos C=\\frac{- 1}{30}$, 외접원의 넓이가 $17\\pi$",
+            "expected": {
+              "direct": "rejected",
+              "upper": "unknown",
+              "reason_contains": "전체를 읽을 수 없습니다"
+            },
+            "direct": {
+              "status": "rejected",
+              "reason": "분수 전체를 읽을 수 없습니다: '\\\\frac{- 1}{30}'",
+              "answer_check": "not_run"
+            },
+            "upper": {
+              "status": "unknown",
+              "error": "대조한 조건과 지원하는 조건 변경 범위를 벗어남",
+              "admission": "unregistered"
+            },
+            "match": "passed"
+          },
+          {
+            "case": "\\frac1-3",
+            "input_snippet": "$\\sin A:\\sin B=3:4$, $\\cos C=\\frac1-3$, 외접원의 넓이가 $17\\pi$",
+            "expected": {
+              "direct": "rejected",
+              "upper": "unknown",
+              "reason_contains": "전체를 읽을 수 없습니다"
+            },
+            "direct": {
+              "status": "rejected",
+              "reason": "분수 전체를 읽을 수 없습니다: '\\\\frac1-3'",
+              "answer_check": "not_run"
+            },
+            "upper": {
+              "status": "unknown",
+              "error": "대조한 조건과 지원하는 조건 변경 범위를 벗어남",
+              "admission": "unregistered"
+            },
+            "match": "passed"
+          },
+          {
+            "case": "\\frac{1.0}{3}",
+            "input_snippet": "$\\sin A:\\sin B=3:4$, $\\cos C=\\frac{1.0}{3}$, 외접원의 넓이가 $17\\pi$",
+            "expected": {
+              "direct": "rejected",
+              "upper": "unknown",
+              "reason_contains": "전체를 읽을 수 없습니다"
+            },
+            "direct": {
+              "status": "rejected",
+              "reason": "분수 전체를 읽을 수 없습니다: '\\\\frac{1.0}{3}'",
+              "answer_check": "not_run"
+            },
+            "upper": {
+              "status": "unknown",
+              "error": "대조한 조건과 지원하는 조건 변경 범위를 벗어남",
+              "admission": "unregistered"
+            },
+            "match": "passed"
+          },
+          {
+            "case": "\\frac{１}{３}",
+            "input_snippet": "$\\sin A:\\sin B=3:4$, $\\cos C=\\frac{１}{３}$, 외접원의 넓이가 $17\\pi$",
+            "expected": {
+              "direct": "rejected",
+              "upper": "unknown",
+              "reason_contains": "전체를 읽을 수 없습니다"
+            },
+            "direct": {
+              "status": "rejected",
+              "reason": "분수 전체를 읽을 수 없습니다: '\\\\frac{１}{３}'",
+              "answer_check": "not_run"
+            },
+            "upper": {
+              "status": "unknown",
+              "error": "대조한 조건과 지원하는 조건 변경 범위를 벗어남",
+              "admission": "unregistered"
+            },
+            "match": "passed"
+          },
+          {
+            "case": "1/30",
+            "input_snippet": "$\\sin A:\\sin B=3:4$, $\\cos C=1/30$, 외접원의 넓이가 $17\\pi$",
+            "expected": {
+              "direct": "rejected",
+              "upper": "unknown",
+              "reason_contains": "전체를 읽을 수 없습니다"
+            },
+            "direct": {
+              "status": "rejected",
+              "reason": "분수 전체를 읽을 수 없습니다: '1/30'",
+              "answer_check": "not_run"
+            },
+            "upper": {
+              "status": "unknown",
+              "error": "대조한 조건과 지원하는 조건 변경 범위를 벗어남",
+              "admission": "unregistered"
+            },
+            "match": "passed"
+          },
+          {
+            "case": "\\dfrac13",
+            "input_snippet": "$\\sin A:\\sin B=3:4$, $\\cos C=\\dfrac13$, 외접원의 넓이가 $17\\pi$",
+            "expected": {
+              "direct": "rejected",
+              "upper": "unknown",
+              "reason_contains": "전체를 읽을 수 없습니다"
+            },
+            "direct": {
+              "status": "rejected",
+              "reason": "분수 전체를 읽을 수 없습니다: '\\\\dfrac13'",
+              "answer_check": "not_run"
+            },
+            "upper": {
+              "status": "unknown",
+              "error": "대조한 조건과 지원하는 조건 변경 범위를 벗어남",
+              "admission": "unregistered"
+            },
+            "match": "passed"
+          },
+          {
+            "case": "분모 0",
+            "input_snippet": "$\\sin A:\\sin B=3:4$, $\\cos C=\\frac{1}{0}$, 외접원의 넓이가 $17\\pi$",
+            "expected": {
+              "direct": "rejected",
+              "upper": "unknown",
+              "reason_contains": "분모가 0"
+            },
+            "direct": {
+              "status": "rejected",
+              "reason": "분모가 0인 분수는 정의되지 않습니다.",
+              "answer_check": "not_run"
+            },
+            "upper": {
+              "status": "unknown",
+              "error": "대조한 조건과 지원하는 조건 변경 범위를 벗어남",
+              "admission": "unregistered"
+            },
+            "match": "passed"
+          },
+          {
+            "case": "닫는 수식 기호 누락",
+            "input_snippet": "$\\sin A:\\sin B=3:4$, $\\cos C=\\frac13, 외접원의 넓이가 $17\\pi$",
+            "expected": {
+              "direct": "rejected",
+              "upper": "unknown",
+              "reason_contains": "짝"
+            },
+            "direct": {
+              "status": "rejected",
+              "reason": "해당 조건은 한 곳에 있어야 하며 수식의 시작과 끝이 짝을 이루어야 합니다.",
+              "answer_check": "not_run"
+            },
+            "upper": {
+              "status": "unknown",
+              "error": "대조한 조건과 지원하는 조건 변경 범위를 벗어남",
+              "admission": "unregistered"
+            },
+            "match": "passed"
+          },
+          {
+            "case": "조건 중복",
+            "input_snippet": "$\\sin A:\\sin B=3:4$, $\\cos C=\\frac13$, 외접원의 넓이가 $17\\pi$ $\\cos C=\\frac13$",
+            "expected": {
+              "direct": "rejected",
+              "upper": "unknown",
+              "reason_contains": "한 곳"
+            },
+            "direct": {
+              "status": "rejected",
+              "reason": "해당 조건은 한 곳에 있어야 하며 수식의 시작과 끝이 짝을 이루어야 합니다.",
+              "answer_check": "not_run"
+            },
+            "upper": {
+              "status": "unknown",
+              "error": "대조한 조건과 지원하는 조건 변경 범위를 벗어남",
+              "admission": "unregistered"
+            },
+            "match": "passed"
+          }
+        ]
+      },
+      "dependency_hash": "565e4302d3afc10148c91472b442a51be734c3a3f086206276a5eb1fa3187061",
+      "dependencies": {
+        "item_data_sha256": "41425e9923d1506da230f55c1b54d9c36a7b74886c1f91e8d5a5da1dc8765922",
+        "params_sha256": "79a0eb7d0227b13a83e3e12e605ca057e9e8b55067add2c903df668f228d5241",
+        "sympy_code": {
+          "runner.py": "4f9c43853a93e38d9c979609e847b5f154e159e73dd74d8c7429d5684f3789f6",
+          "common_a.py": "4004a1ef95831a4bf2ce0857a8ae87b0c6386f955aafb79a0cfa7911322468d2",
+          "alternatives.py": "62af4bfe1846a18d8d1c44ebcb374acfc88c24cde44b8a1a9ed5f673685fe25f",
+          "fraction_checks.py": "896df802cf4f762cbc9b1ffae7eedc9a89a5232fb7ea8e66255587d85f4887a8"
+        },
+        "lean_modules": {
+          "Common": "ec7ae8467988a3362cb439984cb34221f9642eab96fa4e62e6af0e1fb38f966d"
+        }
+      },
+      "cli_verify_cmd": "uv run csat-math verify --year 2027 --item COM-10",
+      "status": "passed",
+      "verified_at": "2026-11-30T09:10:09.960515+00:00",
+      "integrity_sha256": "8cad419f6d65d5bea3b9681903df0f054dba7e41d9774993bf3e9e2f37285584"
+    },
+    "COM-11": {
+      "item_id": "COM-11",
+      "full_id": "CSAT-2027-MATH-COM-11",
+      "formal_class": "model_to_answer",
+      "scope_summary": "기존 대수 정리는 $f(1)=-4$, $2f(1)+f'(1)=7$이 이미 주어졌을 때 마지막 연산을 증명했다.",
+      "formal_new": "새 정리는 임의의 실수계수 다항식 $p$에 대해 $x=1$에서의 접선식 $p(1)+(x^2p(x))'|_{x=1}(x-1)=7x-11$이 모든 $x$에서 성립한다고 두었다. 접점의 값과 기울기를 그 항등식에서 얻고 다항식의 곱을 직접 미분해 $p'(1)=15$를 증명했다. 한 함수 예시에만 성립하는 검산과 구별된다.",
+      "formal_gap": "원문의 ‘접선의 방정식’을 미분계수로 쓴 접선식의 함수 항등식으로 옮겼다. 이 정의에 따른 모형부터 답까지의 연결은 모두 증명했다.",
+      "assumptions": "원문에서 곱하는 거듭제곱, 접선 기울기·절편, 접점과 미분계수의 입력을 읽는다. 기호함수의 일반 곱미분과 실제로 조건을 만족하는 일차다항식 한 예를 따로 검사한다.",
+      "exact_math_answer": "15",
+      "stored_answer_value": "$15$",
+      "official_choice_comparison": {
+        "odd": {
+          "computed_choice_or_value": [
+            5
+          ],
+          "official_answer": 5,
+          "status": "passed"
+        },
+        "even": {
+          "computed_choice_or_value": [
+            5
+          ],
+          "official_answer": 5,
+          "status": "passed"
+        }
+      },
+      "sympy_module": "verification/sympy/common_a.py",
+      "sympy_checks": [
+        {
+          "name": "임의 함수의 곱의 미분",
+          "ok": true,
+          "detail": "기호함수 f에 곱의 미분을 적용한 뒤 접점에서의 함숫값과 미분계수만 남겼다."
+        },
+        {
+          "name": "가정을 만족하는 다항식 존재",
+          "ok": true,
+          "detail": "구성한 일차다항식에서 곡선과 접선의 차가 (x−1)²으로 나누어진다."
+        }
+      ],
+      "sympy_evidence": {
+        "contact_value": "-4",
+        "product_slope": "slope + 2*value",
+        "slope_coefficient": "1",
+        "witness": "15*x - 19"
+      },
+      "mutation_checks": [
+        {
+          "outcome": "recomputed",
+          "expected_outcome": "recomputed",
+          "reason": "접선의 기울기와 접점의 높이가 함께 바뀐다.",
+          "answer": "14"
+        }
+      ],
+      "primary_theorems": [
+        {
+          "name": "CSAT2027.Common.q11_tangent_algebra",
+          "module": "Common",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "native": false
+        },
+        {
+          "name": "CSAT2027.RoundTwo.CommonA.q11_tangent_polynomial",
+          "module": "CommonA",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "native": false
+        }
+      ],
+      "supporting_lemmas": [],
+      "alternatives_claims": [],
+      "fraction_checks": null,
+      "dependency_hash": "dbc5d1a5769d090145fa20f364b14c69d6d00ecb93fcbf5d2c27a0c47c81a773",
+      "dependencies": {
+        "item_data_sha256": "cf29d2e1099d087333526ebacf572b09d5a0c4401a9137465af94b25379cc87e",
+        "params_sha256": "bf4b47e87efafea57ce9bc81e810dd2b157b147553381faad2a84c54cfa27420",
+        "sympy_code": {
+          "runner.py": "4f9c43853a93e38d9c979609e847b5f154e159e73dd74d8c7429d5684f3789f6",
+          "common_a.py": "4004a1ef95831a4bf2ce0857a8ae87b0c6386f955aafb79a0cfa7911322468d2",
+          "alternatives.py": "62af4bfe1846a18d8d1c44ebcb374acfc88c24cde44b8a1a9ed5f673685fe25f"
+        },
+        "lean_modules": {
+          "Common": "ec7ae8467988a3362cb439984cb34221f9642eab96fa4e62e6af0e1fb38f966d",
+          "CommonA": "9a7cf4f7b1922f82cf0a24a1ba0e3cd6469b7383ba1d8afaf21862b90953d365"
+        }
+      },
+      "cli_verify_cmd": "uv run csat-math verify --year 2027 --item COM-11",
+      "status": "passed",
+      "verified_at": "2026-11-30T09:10:09.982605+00:00",
+      "integrity_sha256": "b0f517c7efed94f7a9c911cf1f8bdc20140f39815865600e5cb48c9d965116bf"
+    },
+    "COM-12": {
+      "item_id": "COM-12",
+      "full_id": "CSAT-2027-MATH-COM-12",
+      "formal_class": "model_to_answer",
+      "scope_summary": "첫째항과 공차로 나타낸 수열에서 절댓값과 부분합 조건을 그대로 가정한다.",
+      "formal_new": "기존 부분합 모형 정리와 부호 계산을 이번 입력에 다시 연결했다.",
+      "formal_gap": "수열을 일반항과 부분합으로 옮긴 대응은 원문과 대조했다.",
+      "assumptions": "해당 등차수열 문형의 첨자와 부분합의 차를 읽는다.",
+      "exact_math_answer": "72",
+      "stored_answer_value": "$72$",
+      "official_choice_comparison": {
+        "odd": {
+          "computed_choice_or_value": [
+            3
+          ],
+          "official_answer": 3,
+          "status": "passed"
+        },
+        "even": {
+          "computed_choice_or_value": [
+            3
+          ],
+          "official_answer": 3,
+          "status": "passed"
+        }
+      },
+      "sympy_module": "verification/sympy/probability.py",
+      "sympy_checks": [
+        {
+          "name": "branch_equivalence",
+          "ok": true,
+          "detail": "두 풀이 경로의 첫째항과 공차가 일치한다."
+        }
+      ],
+      "sympy_evidence": {
+        "answer": "72",
+        "center": "-3",
+        "diff": "-6",
+        "first": "27",
+        "mirror_value": "3",
+        "last": "9",
+        "unique_pair": "['27', '-6']",
+        "mirror_index": "5",
+        "mid_index": "6",
+        "branch_equivalence": "True",
+        "parameters": "{'left': 3, 'right': 8, 'early': 3, 'late': 8, 'gap': 15, 'target': 4}"
+      },
+      "mutation_checks": [
+        {
+          "outcome": "recomputed",
+          "expected_outcome": "recomputed",
+          "reason": "다섯 항의 합이 달라져 공차와 첫 네 항의 합이 달라진다.",
+          "answer": "96"
+        }
+      ],
+      "primary_theorems": [
+        {
+          "name": "CSAT2027.Common.q12_sum_three",
+          "module": "Common",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "native": false
+        },
+        {
+          "name": "CSAT2027.Common.q12_sum_four",
+          "module": "Common",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "native": false
+        },
+        {
+          "name": "CSAT2027.Common.q12_sum_eight",
+          "module": "Common",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "native": false
+        },
+        {
+          "name": "CSAT2027.Common.q12_parameters",
+          "module": "Common",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "native": false
+        },
+        {
+          "name": "CSAT2027.Common.q12_original_model",
+          "module": "Common",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "native": false
+        },
+        {
+          "name": "CSAT2027.Common.q12_solution_exists",
+          "module": "Common",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "native": false
+        }
+      ],
+      "supporting_lemmas": [],
+      "alternatives_claims": [],
+      "fraction_checks": null,
+      "dependency_hash": "05cdefda37060abca2c4ec2748ae67e47570aafe83eb7ee6213f4d97cd09a27e",
+      "dependencies": {
+        "item_data_sha256": "9ed31410c61605bda43ab822f931ec9d232a1fd2f73b67b3245fface6725a412",
+        "params_sha256": "3f9eebbc9f074b9b447cbf628e2847e264ced1052caeb429f7281109d2d23d1c",
+        "sympy_code": {
+          "runner.py": "4f9c43853a93e38d9c979609e847b5f154e159e73dd74d8c7429d5684f3789f6",
+          "probability.py": "dd304efee54a463c86abb4ab8c561fe1c7e6cd127098165a15ef55d2f668a3cc",
+          "alternatives.py": "62af4bfe1846a18d8d1c44ebcb374acfc88c24cde44b8a1a9ed5f673685fe25f"
+        },
+        "lean_modules": {
+          "Common": "ec7ae8467988a3362cb439984cb34221f9642eab96fa4e62e6af0e1fb38f966d"
+        }
+      },
+      "cli_verify_cmd": "uv run csat-math verify --year 2027 --item COM-12",
+      "status": "passed",
+      "verified_at": "2026-11-30T09:10:09.997988+00:00",
+      "integrity_sha256": "e6fd893cfca318c357a56b3212dd0e37534d33335876699ec2b30c22c596f3d9"
+    },
+    "COM-13": {
+      "item_id": "COM-13",
+      "full_id": "CSAT-2027-MATH-COM-13",
+      "formal_class": "model_to_answer",
+      "scope_summary": "기존 정리는 ㄷ의 삼차식이 $-3$의 양쪽에 놓이는 부호와 원시함수의 끝값으로 얻는 $9/2$를 증명했다. 절댓값 적분 자체나 ㄷ의 모든 높이는 진술에 없었다.",
+      "formal_new": "ㄱ의 절댓값 적분값과 ㄴ의 적분 등식을 각각 증명했다. 좌우 구간에서 함수가 중점 높이의 위·아래에 놓이는 연속함수에 대하여, 두 부호 있는 적분의 차와 실제 절댓값 적분이 같은 높이는 중점 높이뿐임을 증명했다. 이를 ㄷ의 삼차식에 적용해 $\\alpha=-3$과 원래 엄격한 부등식 명제의 거짓을 증명했다.",
+      "formal_gap": "보기별 적분식과 마지막 진술의 참·거짓은 모형에서 모두 증명했다. 임의 구간 $[a,b]$에 대한 지도 메모의 일반화에서 Lean이 다루는 구간은 $[0,2]$이다.",
+      "assumptions": "원문에서 세 다항식의 계수, 기준 높이·적분 구간·보기의 결론을 읽어 절댓값을 분할 적분한다. ㄷ의 모든 높이에 대해서는 기준 높이에서 얻은 수치 하나로 추정하지 않고 연속성에 대한 일반 증명을 함께 사용한다.",
+      "exact_math_answer": "ㄱ, ㄴ",
+      "stored_answer_value": "ㄱ, ㄴ",
+      "official_choice_comparison": {
+        "odd": {
+          "computed_choice_or_value": [
+            2
+          ],
+          "official_answer": 2,
+          "status": "passed"
+        },
+        "even": {
+          "computed_choice_or_value": [
+            2
+          ],
+          "official_answer": 2,
+          "status": "passed"
+        }
+      },
+      "sympy_module": "verification/sympy/common_a.py",
+      "sympy_checks": [
+        {
+          "name": "실근에 따른 절댓값 분할",
+          "ok": true,
+          "detail": "각 다항식에서 높이를 빼고 모든 실근으로 적분 구간을 나눴다."
+        },
+        {
+          "name": "ㄷ의 실제 등호 반례",
+          "ok": true,
+          "detail": "도함수의 실근과 부호로 감소성을 확인하고 중점 높이의 절댓값 적분을 직접 계산했다."
+        }
+      ],
+      "sympy_evidence": {
+        "a_integral": "1",
+        "b_integral": "2",
+        "b_signed": "2",
+        "c_minimum": "9/2",
+        "only_height": "-3",
+        "critical_points": "['0', '8/3']",
+        "truth": "[True, True, False]"
+      },
+      "mutation_checks": [
+        {
+          "outcome": "recomputed",
+          "expected_outcome": "recomputed",
+          "reason": "새 높이는 중점에서의 함숫값과 달라 ㄴ이 거짓이 된다.",
+          "answer": "ㄱ"
+        }
+      ],
+      "primary_theorems": [
+        {
+          "name": "CSAT2027.Common.q13_c_left_sign",
+          "module": "Common",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "native": false
+        },
+        {
+          "name": "CSAT2027.Common.q13_c_right_sign",
+          "module": "Common",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "native": false
+        },
+        {
+          "name": "CSAT2027.Common.q13_c_endpoint_counterexample_data",
+          "module": "Common",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "native": false
+        },
+        {
+          "name": "CSAT2027.RoundTwo.CommonA.q13_midpoint_equality_iff",
+          "module": "CommonA",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "native": false
+        },
+        {
+          "name": "CSAT2027.RoundTwo.CommonA.q13_a_value",
+          "module": "CommonA",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "native": false
+        },
+        {
+          "name": "CSAT2027.RoundTwo.CommonA.q13_b_value",
+          "module": "CommonA",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "native": false
+        },
+        {
+          "name": "CSAT2027.RoundTwo.CommonA.q13_c_all_heights",
+          "module": "CommonA",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "native": false
+        },
+        {
+          "name": "CSAT2027.RoundTwo.CommonA.q13_c_false",
+          "module": "CommonA",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "native": false
+        }
+      ],
+      "supporting_lemmas": [],
+      "alternatives_claims": [
+        {
+          "id": "alt-COM-13-1",
+          "title": "적분값이 가장 작아지는 높이를 찾기",
+          "claim": "적분 구간 [0, 2]에서 임의의 상수 c에 대해 g(c)의 최솟값은 중점 높이 f(1)에서 달성되며, ㄷ의 f(x)=x²(x-4)에서 g(-3)=9/2가 유일한 최솟값이다.",
+          "scope": "model_to_answer",
+          "lean_theorems": [
+            "CSAT2027.RoundTwo.CommonA.q13_midpoint_equality_iff",
+            "CSAT2027.RoundTwo.CommonA.q13_c_all_heights",
+            "CSAT2027.RoundTwo.CommonA.q13_c_false"
+          ],
+          "sympy_check": {
+            "claim_verified": true,
+            "min_height": "-3",
+            "min_integral": "9/2",
+            "base_answer": "ㄱ, ㄴ"
+          },
+          "status": "passed"
+        }
+      ],
+      "fraction_checks": null,
+      "dependency_hash": "e6f6bb2f0f38e997281f548363a12e3f3df573824b29fe9a7f8ad02bd731b3f0",
+      "dependencies": {
+        "item_data_sha256": "807bb554bc2e146f4aa50b322d4b73c6ea22529c87854528927a37fc3f053724",
+        "params_sha256": "ee971edd00d317ae106a58d22824e0f0c8c249b1db3dd26f8208672e28f555ed",
+        "sympy_code": {
+          "runner.py": "4f9c43853a93e38d9c979609e847b5f154e159e73dd74d8c7429d5684f3789f6",
+          "common_a.py": "4004a1ef95831a4bf2ce0857a8ae87b0c6386f955aafb79a0cfa7911322468d2",
+          "alternatives.py": "62af4bfe1846a18d8d1c44ebcb374acfc88c24cde44b8a1a9ed5f673685fe25f"
+        },
+        "lean_modules": {
+          "Common": "ec7ae8467988a3362cb439984cb34221f9642eab96fa4e62e6af0e1fb38f966d",
+          "CommonA": "9a7cf4f7b1922f82cf0a24a1ba0e3cd6469b7383ba1d8afaf21862b90953d365"
+        }
+      },
+      "cli_verify_cmd": "uv run csat-math verify --year 2027 --item COM-13",
+      "status": "passed",
+      "verified_at": "2026-11-30T09:10:10.831545+00:00",
+      "integrity_sha256": "50f2c71e15441b498249c8f1bc8fa9812f42582bc93e8c5b59153bdbe507297d"
+    },
+    "COM-14": {
+      "item_id": "COM-14",
+      "full_id": "CSAT-2027-MATH-COM-14",
+      "formal_class": "partial",
+      "scope_summary": "기존 정리는 첫 교점 좌표와 둘째 직선·무게중심에서 얻은 두 일차식에서 $R$을 구한다. 이어 정수 지수식 $a^6=r+2$를 가정하면 답이 $7/2$임을 보인다.",
+      "formal_new": "추가 Lean 정리는 없다. 원문 수치에서 평행이동과 직선·무게중심의 식을 다시 구성했다. 계산에서 밑의 범위, 정의역, 실제 두 교점, 세 꼭짓점이 한 직선에 있지 않음을 함께 확인했다.",
+      "formal_gap": "$g$가 증가하므로 음의 기울기의 각 직선과 많아야 한 번 만난다는 사실, 로그식과 거듭제곱식의 동치, 두 점이 실제 교점이라는 사실은 기존 Lean 증명의 시작점 앞에 있다. 본문의 증가성 설명과 정확한 값의 역대입으로 보완했다.",
+      "assumptions": "좌표·평행이동량·세 직선의 계수와 지수를 읽는다. 첫 교점이 평행이동한 점이 되는지 검사하고, 둘째 점과 밑을 구한 뒤 원래 식을 확인한다. 밑이 1보다 작은 경우의 교점 개수는 지원하지 않는다.",
+      "exact_math_answer": "7/2",
+      "stored_answer_value": "$\\frac72$",
+      "official_choice_comparison": {
+        "odd": {
+          "computed_choice_or_value": [
+            4
+          ],
+          "official_answer": 4,
+          "status": "passed"
+        },
+        "even": {
+          "computed_choice_or_value": [
+            4
+          ],
+          "official_answer": 4,
+          "status": "passed"
+        }
+      },
+      "sympy_module": "verification/sympy/common_a.py",
+      "sympy_checks": [
+        {
+          "name": "교점과 정의역",
+          "ok": true,
+          "detail": "첫 교점의 로그 진수는 1이고 두 번째 교점은 구한 양의 밑의 거듭제곱식에 들어맞는다."
+        },
+        {
+          "name": "실제 삼각형과 무게중심",
+          "ok": true,
+          "detail": "세 점이 일직선에 놓이지 않고 좌표 평균이 주어진 직선 위에 있다."
+        }
+      ],
+      "sympy_evidence": {
+        "fraction": "{'literal': '-\\\\frac16', 'leading_sign': -1, 'numerator': 1, 'denominator': 6, 'value': '-1/6'}",
+        "Q": "['-1', '2']",
+        "R": "['3/2', '8']",
+        "log_argument": "7/2",
+        "log_exponent": "6",
+        "base": "2**(5/6)*7**(1/6)/2",
+        "twice_oriented_area": "-77/2"
+      },
+      "mutation_checks": [
+        {
+          "outcome": "unknown",
+          "expected_outcome": "unknown",
+          "reason": "두 그래프의 반대 증감으로 교점 유일성을 보였으므로 바뀐 범위는 같은 모형으로 판정하지 않는다.",
+          "answer": null
+        }
+      ],
+      "primary_theorems": [
+        {
+          "name": "CSAT2027.Common.q14_centroid_algebra",
+          "module": "Common",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "native": false
+        },
+        {
+          "name": "CSAT2027.Common.q14_power_algebra",
+          "module": "Common",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "native": false
+        }
+      ],
+      "supporting_lemmas": [],
+      "alternatives_claims": [
+        {
+          "id": "alt-COM-14-1",
+          "title": "밑에 관계없이 정해지는 교점과 일차식 이용하기",
+          "claim": "밑 a에 관계없이 진수가 1인 점 P(5,1)과 Q(3,2)의 선형 관계와 무게중심 조건으로 R(3/2, 8) 및 a^6=7/2를 도출한다.",
+          "scope": "partial",
+          "lean_theorems": [
+            "CSAT2027.Common.q14_centroid_algebra",
+            "CSAT2027.Common.q14_power_algebra"
+          ],
+          "sympy_check": {
+            "claim_verified": true,
+            "Q": [
+              "-1",
+              "2"
+            ],
+            "R": [
+              "3/2",
+              "8"
+            ],
+            "a_pow_6": "7/2"
+          },
+          "status": "passed"
+        }
+      ],
+      "fraction_checks": {
+        "item": "COM-14",
+        "status": "passed",
+        "case_count": 22,
+        "cases": [
+          {
+            "case": "원본 조건",
+            "input_snippet": "$(a>1)$, $f(x)=\\log_a(x-4)+1$, $g(x)=\\log_a(x+2)+2$, 위의 점 P$(5,1)$, 기울기가 $-\\frac16$, 직선 $y=-2x+11$, 무게중심이 직선 $y=2x$, $a^6$의 값",
+            "expected": {
+              "direct": "calculated",
+              "upper": "passed",
+              "leading_sign": -1,
+              "numerator": 1,
+              "denominator": 6,
+              "value": "-1/6",
+              "answer": "7/2"
+            },
+            "direct": {
+              "status": "calculated",
+              "fraction": {
+                "literal": "-\\frac16",
+                "leading_sign": -1,
+                "numerator": 1,
+                "denominator": 6,
+                "value": "-1/6"
+              },
+              "answer": "7/2",
+              "answer_check": "passed"
+            },
+            "upper": {
+              "status": "passed",
+              "answer": "7/2",
+              "admission": "reviewed_original"
+            },
+            "match": "passed"
+          },
+          {
+            "case": "등록한 로그의 밑 변경",
+            "input_snippet": "$(0<a<1)$, $f(x)=\\log_a(x-4)+1$, $g(x)=\\log_a(x+2)+2$, 위의 점 P$(5,1)$, 기울기가 $-\\frac16$, 직선 $y=-2x+11$, 무게중심이 직선 $y=2x$, $a^6$의 값",
+            "expected": {
+              "direct": "rejected",
+              "upper": "unknown",
+              "reason_contains": "밑 조건"
+            },
+            "direct": {
+              "status": "rejected",
+              "reason": "단조 증가와 교점 유일성을 보장하는 밑 조건이 없습니다.",
+              "answer_check": "not_run"
+            },
+            "upper": {
+              "status": "unknown",
+              "error": "단조 증가와 교점 유일성을 보장하는 밑 조건이 없습니다.",
+              "admission": "registered_change"
+            },
+            "match": "passed"
+          },
+          {
+            "case": "\\frac{-1}{6}",
+            "input_snippet": "$(a>1)$, $f(x)=\\log_a(x-4)+1$, $g(x)=\\log_a(x+2)+2$, 위의 점 P$(5,1)$, 기울기가 $\\frac{-1}{6}$, 직선 $y=-2x+11$, 무게중심이 직선 $y=2x$, $a^6$의 값",
+            "expected": {
+              "direct": "calculated",
+              "upper": "unknown",
+              "leading_sign": 1,
+              "numerator": -1,
+              "denominator": 6,
+              "value": "-1/6",
+              "answer": "7/2"
+            },
+            "direct": {
+              "status": "calculated",
+              "fraction": {
+                "literal": "\\frac{-1}{6}",
+                "leading_sign": 1,
+                "numerator": -1,
+                "denominator": 6,
+                "value": "-1/6"
+              },
+              "answer": "7/2",
+              "answer_check": "passed"
+            },
+            "upper": {
+              "status": "unknown",
+              "error": "대조한 조건과 지원하는 조건 변경 범위를 벗어남",
+              "admission": "unregistered"
+            },
+            "match": "passed"
+          },
+          {
+            "case": "+\\frac{1}{-6}",
+            "input_snippet": "$(a>1)$, $f(x)=\\log_a(x-4)+1$, $g(x)=\\log_a(x+2)+2$, 위의 점 P$(5,1)$, 기울기가 $+\\frac{1}{-6}$, 직선 $y=-2x+11$, 무게중심이 직선 $y=2x$, $a^6$의 값",
+            "expected": {
+              "direct": "calculated",
+              "upper": "unknown",
+              "leading_sign": 1,
+              "numerator": 1,
+              "denominator": -6,
+              "value": "-1/6",
+              "answer": "7/2"
+            },
+            "direct": {
+              "status": "calculated",
+              "fraction": {
+                "literal": "+\\frac{1}{-6}",
+                "leading_sign": 1,
+                "numerator": 1,
+                "denominator": -6,
+                "value": "-1/6"
+              },
+              "answer": "7/2",
+              "answer_check": "passed"
+            },
+            "upper": {
+              "status": "unknown",
+              "error": "대조한 조건과 지원하는 조건 변경 범위를 벗어남",
+              "admission": "unregistered"
+            },
+            "match": "passed"
+          },
+          {
+            "case": " - \\frac {10} {60} ",
+            "input_snippet": "$(a>1)$, $f(x)=\\log_a(x-4)+1$, $g(x)=\\log_a(x+2)+2$, 위의 점 P$(5,1)$, 기울기가 $ - \\frac {10} {60} $, 직선 $y=-2x+11$, 무게중심이 직선 $y=2x$, $a^6$의 값",
+            "expected": {
+              "direct": "calculated",
+              "upper": "unknown",
+              "leading_sign": -1,
+              "numerator": 10,
+              "denominator": 60,
+              "value": "-1/6",
+              "answer": "7/2"
+            },
+            "direct": {
+              "status": "calculated",
+              "fraction": {
+                "literal": " - \\frac {10} {60} ",
+                "leading_sign": -1,
+                "numerator": 10,
+                "denominator": 60,
+                "value": "-1/6"
+              },
+              "answer": "7/2",
+              "answer_check": "passed"
+            },
+            "upper": {
+              "status": "unknown",
+              "error": "대조한 조건과 지원하는 조건 변경 범위를 벗어남",
+              "admission": "unregistered"
+            },
+            "match": "passed"
+          },
+          {
+            "case": "-\\frac{1}{60}",
+            "input_snippet": "$(a>1)$, $f(x)=\\log_a(x-4)+1$, $g(x)=\\log_a(x+2)+2$, 위의 점 P$(5,1)$, 기울기가 $-\\frac{1}{60}$, 직선 $y=-2x+11$, 무게중심이 직선 $y=2x$, $a^6$의 값",
+            "expected": {
+              "direct": "outside_model",
+              "upper": "unknown",
+              "leading_sign": -1,
+              "numerator": 1,
+              "denominator": 60,
+              "value": "-1/60",
+              "reason_contains": "기울기"
+            },
+            "direct": {
+              "status": "outside_model",
+              "fraction": {
+                "literal": "-\\frac{1}{60}",
+                "leading_sign": -1,
+                "numerator": 1,
+                "denominator": 60,
+                "value": "-1/60"
+              },
+              "reason": "평행이동으로 얻은 두 점을 잇는 직선의 기울기가 조건과 다릅니다. (입력값 -1/60)",
+              "answer_check": "not_run"
+            },
+            "upper": {
+              "status": "unknown",
+              "error": "대조한 조건과 지원하는 조건 변경 범위를 벗어남",
+              "admission": "unregistered"
+            },
+            "match": "passed"
+          },
+          {
+            "case": "+\\frac16",
+            "input_snippet": "$(a>1)$, $f(x)=\\log_a(x-4)+1$, $g(x)=\\log_a(x+2)+2$, 위의 점 P$(5,1)$, 기울기가 $+\\frac16$, 직선 $y=-2x+11$, 무게중심이 직선 $y=2x$, $a^6$의 값",
+            "expected": {
+              "direct": "outside_model",
+              "upper": "unknown",
+              "leading_sign": 1,
+              "numerator": 1,
+              "denominator": 6,
+              "value": "1/6",
+              "reason_contains": "기울기"
+            },
+            "direct": {
+              "status": "outside_model",
+              "fraction": {
+                "literal": "+\\frac16",
+                "leading_sign": 1,
+                "numerator": 1,
+                "denominator": 6,
+                "value": "1/6"
+              },
+              "reason": "평행이동으로 얻은 두 점을 잇는 직선의 기울기가 조건과 다릅니다. (입력값 1/6)",
+              "answer_check": "not_run"
+            },
+            "upper": {
+              "status": "unknown",
+              "error": "대조한 조건과 지원하는 조건 변경 범위를 벗어남",
+              "admission": "unregistered"
+            },
+            "match": "passed"
+          },
+          {
+            "case": "\\frac130",
+            "input_snippet": "$(a>1)$, $f(x)=\\log_a(x-4)+1$, $g(x)=\\log_a(x+2)+2$, 위의 점 P$(5,1)$, 기울기가 $\\frac130$, 직선 $y=-2x+11$, 무게중심이 직선 $y=2x$, $a^6$의 값",
+            "expected": {
+              "direct": "rejected",
+              "upper": "unknown",
+              "reason_contains": "전체를 읽을 수 없습니다"
+            },
+            "direct": {
+              "status": "rejected",
+              "reason": "분수 전체를 읽을 수 없습니다: '\\\\frac130'",
+              "answer_check": "not_run"
+            },
+            "upper": {
+              "status": "unknown",
+              "error": "대조한 조건과 지원하는 조건 변경 범위를 벗어남",
+              "admission": "unregistered"
+            },
+            "match": "passed"
+          },
+          {
+            "case": "\\frac{1}{3}0",
+            "input_snippet": "$(a>1)$, $f(x)=\\log_a(x-4)+1$, $g(x)=\\log_a(x+2)+2$, 위의 점 P$(5,1)$, 기울기가 $\\frac{1}{3}0$, 직선 $y=-2x+11$, 무게중심이 직선 $y=2x$, $a^6$의 값",
+            "expected": {
+              "direct": "rejected",
+              "upper": "unknown",
+              "reason_contains": "전체를 읽을 수 없습니다"
+            },
+            "direct": {
+              "status": "rejected",
+              "reason": "분수 전체를 읽을 수 없습니다: '\\\\frac{1}{3}0'",
+              "answer_check": "not_run"
+            },
+            "upper": {
+              "status": "unknown",
+              "error": "대조한 조건과 지원하는 조건 변경 범위를 벗어남",
+              "admission": "unregistered"
+            },
+            "match": "passed"
+          },
+          {
+            "case": "\\frac{1}{30}+0",
+            "input_snippet": "$(a>1)$, $f(x)=\\log_a(x-4)+1$, $g(x)=\\log_a(x+2)+2$, 위의 점 P$(5,1)$, 기울기가 $\\frac{1}{30}+0$, 직선 $y=-2x+11$, 무게중심이 직선 $y=2x$, $a^6$의 값",
+            "expected": {
+              "direct": "rejected",
+              "upper": "unknown",
+              "reason_contains": "전체를 읽을 수 없습니다"
+            },
+            "direct": {
+              "status": "rejected",
+              "reason": "분수 전체를 읽을 수 없습니다: '\\\\frac{1}{30}+0'",
+              "answer_check": "not_run"
+            },
+            "upper": {
+              "status": "unknown",
+              "error": "대조한 조건과 지원하는 조건 변경 범위를 벗어남",
+              "admission": "unregistered"
+            },
+            "match": "passed"
+          },
+          {
+            "case": "\\frac{1}{3",
+            "input_snippet": "$(a>1)$, $f(x)=\\log_a(x-4)+1$, $g(x)=\\log_a(x+2)+2$, 위의 점 P$(5,1)$, 기울기가 $\\frac{1}{3$, 직선 $y=-2x+11$, 무게중심이 직선 $y=2x$, $a^6$의 값",
+            "expected": {
+              "direct": "rejected",
+              "upper": "unknown",
+              "reason_contains": "전체를 읽을 수 없습니다"
+            },
+            "direct": {
+              "status": "rejected",
+              "reason": "분수 전체를 읽을 수 없습니다: '\\\\frac{1}{3'",
+              "answer_check": "not_run"
+            },
+            "upper": {
+              "status": "unknown",
+              "error": "대조한 조건과 지원하는 조건 변경 범위를 벗어남",
+              "admission": "unregistered"
+            },
+            "match": "passed"
+          },
+          {
+            "case": "\\frac1{3 0}",
+            "input_snippet": "$(a>1)$, $f(x)=\\log_a(x-4)+1$, $g(x)=\\log_a(x+2)+2$, 위의 점 P$(5,1)$, 기울기가 $\\frac1{3 0}$, 직선 $y=-2x+11$, 무게중심이 직선 $y=2x$, $a^6$의 값",
+            "expected": {
+              "direct": "rejected",
+              "upper": "unknown",
+              "reason_contains": "전체를 읽을 수 없습니다"
+            },
+            "direct": {
+              "status": "rejected",
+              "reason": "분수 전체를 읽을 수 없습니다: '\\\\frac1{3 0}'",
+              "answer_check": "not_run"
+            },
+            "upper": {
+              "status": "unknown",
+              "error": "대조한 조건과 지원하는 조건 변경 범위를 벗어남",
+              "admission": "unregistered"
+            },
+            "match": "passed"
+          },
+          {
+            "case": "\\frac{}{30}",
+            "input_snippet": "$(a>1)$, $f(x)=\\log_a(x-4)+1$, $g(x)=\\log_a(x+2)+2$, 위의 점 P$(5,1)$, 기울기가 $\\frac{}{30}$, 직선 $y=-2x+11$, 무게중심이 직선 $y=2x$, $a^6$의 값",
+            "expected": {
+              "direct": "rejected",
+              "upper": "unknown",
+              "reason_contains": "전체를 읽을 수 없습니다"
+            },
+            "direct": {
+              "status": "rejected",
+              "reason": "분수 전체를 읽을 수 없습니다: '\\\\frac{}{30}'",
+              "answer_check": "not_run"
+            },
+            "upper": {
+              "status": "unknown",
+              "error": "대조한 조건과 지원하는 조건 변경 범위를 벗어남",
+              "admission": "unregistered"
+            },
+            "match": "passed"
+          },
+          {
+            "case": "\\frac{- 1}{30}",
+            "input_snippet": "$(a>1)$, $f(x)=\\log_a(x-4)+1$, $g(x)=\\log_a(x+2)+2$, 위의 점 P$(5,1)$, 기울기가 $\\frac{- 1}{30}$, 직선 $y=-2x+11$, 무게중심이 직선 $y=2x$, $a^6$의 값",
+            "expected": {
+              "direct": "rejected",
+              "upper": "unknown",
+              "reason_contains": "전체를 읽을 수 없습니다"
+            },
+            "direct": {
+              "status": "rejected",
+              "reason": "분수 전체를 읽을 수 없습니다: '\\\\frac{- 1}{30}'",
+              "answer_check": "not_run"
+            },
+            "upper": {
+              "status": "unknown",
+              "error": "대조한 조건과 지원하는 조건 변경 범위를 벗어남",
+              "admission": "unregistered"
+            },
+            "match": "passed"
+          },
+          {
+            "case": "\\frac1-3",
+            "input_snippet": "$(a>1)$, $f(x)=\\log_a(x-4)+1$, $g(x)=\\log_a(x+2)+2$, 위의 점 P$(5,1)$, 기울기가 $\\frac1-3$, 직선 $y=-2x+11$, 무게중심이 직선 $y=2x$, $a^6$의 값",
+            "expected": {
+              "direct": "rejected",
+              "upper": "unknown",
+              "reason_contains": "전체를 읽을 수 없습니다"
+            },
+            "direct": {
+              "status": "rejected",
+              "reason": "분수 전체를 읽을 수 없습니다: '\\\\frac1-3'",
+              "answer_check": "not_run"
+            },
+            "upper": {
+              "status": "unknown",
+              "error": "대조한 조건과 지원하는 조건 변경 범위를 벗어남",
+              "admission": "unregistered"
+            },
+            "match": "passed"
+          },
+          {
+            "case": "\\frac{1.0}{3}",
+            "input_snippet": "$(a>1)$, $f(x)=\\log_a(x-4)+1$, $g(x)=\\log_a(x+2)+2$, 위의 점 P$(5,1)$, 기울기가 $\\frac{1.0}{3}$, 직선 $y=-2x+11$, 무게중심이 직선 $y=2x$, $a^6$의 값",
+            "expected": {
+              "direct": "rejected",
+              "upper": "unknown",
+              "reason_contains": "전체를 읽을 수 없습니다"
+            },
+            "direct": {
+              "status": "rejected",
+              "reason": "분수 전체를 읽을 수 없습니다: '\\\\frac{1.0}{3}'",
+              "answer_check": "not_run"
+            },
+            "upper": {
+              "status": "unknown",
+              "error": "대조한 조건과 지원하는 조건 변경 범위를 벗어남",
+              "admission": "unregistered"
+            },
+            "match": "passed"
+          },
+          {
+            "case": "\\frac{１}{３}",
+            "input_snippet": "$(a>1)$, $f(x)=\\log_a(x-4)+1$, $g(x)=\\log_a(x+2)+2$, 위의 점 P$(5,1)$, 기울기가 $\\frac{１}{３}$, 직선 $y=-2x+11$, 무게중심이 직선 $y=2x$, $a^6$의 값",
+            "expected": {
+              "direct": "rejected",
+              "upper": "unknown",
+              "reason_contains": "전체를 읽을 수 없습니다"
+            },
+            "direct": {
+              "status": "rejected",
+              "reason": "분수 전체를 읽을 수 없습니다: '\\\\frac{１}{３}'",
+              "answer_check": "not_run"
+            },
+            "upper": {
+              "status": "unknown",
+              "error": "대조한 조건과 지원하는 조건 변경 범위를 벗어남",
+              "admission": "unregistered"
+            },
+            "match": "passed"
+          },
+          {
+            "case": "1/30",
+            "input_snippet": "$(a>1)$, $f(x)=\\log_a(x-4)+1$, $g(x)=\\log_a(x+2)+2$, 위의 점 P$(5,1)$, 기울기가 $1/30$, 직선 $y=-2x+11$, 무게중심이 직선 $y=2x$, $a^6$의 값",
+            "expected": {
+              "direct": "rejected",
+              "upper": "unknown",
+              "reason_contains": "전체를 읽을 수 없습니다"
+            },
+            "direct": {
+              "status": "rejected",
+              "reason": "분수 전체를 읽을 수 없습니다: '1/30'",
+              "answer_check": "not_run"
+            },
+            "upper": {
+              "status": "unknown",
+              "error": "대조한 조건과 지원하는 조건 변경 범위를 벗어남",
+              "admission": "unregistered"
+            },
+            "match": "passed"
+          },
+          {
+            "case": "\\dfrac13",
+            "input_snippet": "$(a>1)$, $f(x)=\\log_a(x-4)+1$, $g(x)=\\log_a(x+2)+2$, 위의 점 P$(5,1)$, 기울기가 $\\dfrac13$, 직선 $y=-2x+11$, 무게중심이 직선 $y=2x$, $a^6$의 값",
+            "expected": {
+              "direct": "rejected",
+              "upper": "unknown",
+              "reason_contains": "전체를 읽을 수 없습니다"
+            },
+            "direct": {
+              "status": "rejected",
+              "reason": "분수 전체를 읽을 수 없습니다: '\\\\dfrac13'",
+              "answer_check": "not_run"
+            },
+            "upper": {
+              "status": "unknown",
+              "error": "대조한 조건과 지원하는 조건 변경 범위를 벗어남",
+              "admission": "unregistered"
+            },
+            "match": "passed"
+          },
+          {
+            "case": "분모 0",
+            "input_snippet": "$(a>1)$, $f(x)=\\log_a(x-4)+1$, $g(x)=\\log_a(x+2)+2$, 위의 점 P$(5,1)$, 기울기가 $\\frac{1}{0}$, 직선 $y=-2x+11$, 무게중심이 직선 $y=2x$, $a^6$의 값",
+            "expected": {
+              "direct": "rejected",
+              "upper": "unknown",
+              "reason_contains": "분모가 0"
+            },
+            "direct": {
+              "status": "rejected",
+              "reason": "분모가 0인 분수는 정의되지 않습니다.",
+              "answer_check": "not_run"
+            },
+            "upper": {
+              "status": "unknown",
+              "error": "대조한 조건과 지원하는 조건 변경 범위를 벗어남",
+              "admission": "unregistered"
+            },
+            "match": "passed"
+          },
+          {
+            "case": "닫는 수식 기호 누락",
+            "input_snippet": "$(a>1)$, $f(x)=\\log_a(x-4)+1$, $g(x)=\\log_a(x+2)+2$, 위의 점 P$(5,1)$, 기울기가 $-\\frac16, 직선 $y=-2x+11$, 무게중심이 직선 $y=2x$, $a^6$의 값",
+            "expected": {
+              "direct": "rejected",
+              "upper": "unknown",
+              "reason_contains": "짝"
+            },
+            "direct": {
+              "status": "rejected",
+              "reason": "해당 조건은 한 곳에 있어야 하며 수식의 시작과 끝이 짝을 이루어야 합니다.",
+              "answer_check": "not_run"
+            },
+            "upper": {
+              "status": "unknown",
+              "error": "대조한 조건과 지원하는 조건 변경 범위를 벗어남",
+              "admission": "unregistered"
+            },
+            "match": "passed"
+          },
+          {
+            "case": "조건 중복",
+            "input_snippet": "$(a>1)$, $f(x)=\\log_a(x-4)+1$, $g(x)=\\log_a(x+2)+2$, 위의 점 P$(5,1)$, 기울기가 $-\\frac16$, 직선 $y=-2x+11$, 무게중심이 직선 $y=2x$, $a^6$의 값 기울기가 $-\\frac16$",
+            "expected": {
+              "direct": "rejected",
+              "upper": "unknown",
+              "reason_contains": "한 곳"
+            },
+            "direct": {
+              "status": "rejected",
+              "reason": "해당 조건은 한 곳에 있어야 하며 수식의 시작과 끝이 짝을 이루어야 합니다.",
+              "answer_check": "not_run"
+            },
+            "upper": {
+              "status": "unknown",
+              "error": "대조한 조건과 지원하는 조건 변경 범위를 벗어남",
+              "admission": "unregistered"
+            },
+            "match": "passed"
+          }
+        ]
+      },
+      "dependency_hash": "87f16b042815d01cd38a9adafd649bba5376b08175f43311ed643c1970147f12",
+      "dependencies": {
+        "item_data_sha256": "522e3b8039605f57e5e1505b0ef1fb7d6b9202259a4dc25cb9e9c23f686b7a41",
+        "params_sha256": "8ed0665e24fe7a62823df2025d4330982d77241e4f95d5e57910b6d581fe1c17",
+        "sympy_code": {
+          "runner.py": "4f9c43853a93e38d9c979609e847b5f154e159e73dd74d8c7429d5684f3789f6",
+          "common_a.py": "4004a1ef95831a4bf2ce0857a8ae87b0c6386f955aafb79a0cfa7911322468d2",
+          "alternatives.py": "62af4bfe1846a18d8d1c44ebcb374acfc88c24cde44b8a1a9ed5f673685fe25f",
+          "fraction_checks.py": "896df802cf4f762cbc9b1ffae7eedc9a89a5232fb7ea8e66255587d85f4887a8"
+        },
+        "lean_modules": {
+          "Common": "ec7ae8467988a3362cb439984cb34221f9642eab96fa4e62e6af0e1fb38f966d"
+        }
+      },
+      "cli_verify_cmd": "uv run csat-math verify --year 2027 --item COM-14",
+      "status": "passed",
+      "verified_at": "2026-11-30T09:10:10.883290+00:00",
+      "integrity_sha256": "d15c2384a6eda1d53cacdaaf359284b77f3bf52ba46c4b003b2ef49b877cd4de"
+    },
+    "COM-15": {
+      "item_id": "COM-15",
+      "full_id": "CSAT-2027-MATH-COM-15",
+      "formal_class": "partial",
+      "scope_summary": "기존 정리는 삼차식 인수분해, 우측 부호표로 이미 정의된 함수의 제곱 합성식, $g(0),g(1),g(4)$와 마지막 수치 계산을 확인했다.",
+      "formal_new": "추가 Lean 정리는 없다. 원문의 다항식에서 실근과 중복도를 구하고, 각 근에서 처음으로 영이 아닌 도함수의 부호로 오른쪽 부호를 계산했다. 양의 근에서 좌우 극한이 다른지 확인하고 제곱근을 모두 정렬해 $a_3$와 $g(a_3)$를 얻었다.",
+      "formal_gap": "원문에 적힌 정확한 우극한이 구간별 부호표가 되는 과정, $g(x^2)$가 불연속인 점이 정확히 네 점이라는 연속성의 필요충분조건은 기존 Lean 정리의 가정 앞 또는 진술 밖이다. 한국어 해설의 구간 분류와 계산 모형에서 따로 확인했다.",
+      "assumptions": "원문의 삼차식 계수와 앞의 일차인수, 최종 첨자를 읽는다. 다항식의 유한한 근, 양의 근의 부호 전환과 앞 인수의 영점을 다룬다. 임의 실함수의 한쪽 극한을 자동 판정하는 방식은 아니다.",
+      "exact_math_answer": "8",
+      "stored_answer_value": "$8$",
+      "official_choice_comparison": {
+        "odd": {
+          "computed_choice_or_value": [
+            3
+          ],
+          "official_answer": 3,
+          "status": "passed"
+        },
+        "even": {
+          "computed_choice_or_value": [
+            3
+          ],
+          "official_answer": 3,
+          "status": "passed"
+        }
+      },
+      "sympy_module": "verification/sympy/common_a.py",
+      "sympy_checks": [
+        {
+          "name": "우극한으로 정한 경계값",
+          "ok": true,
+          "detail": "각 실근에서 처음으로 0이 아닌 도함수의 부호가 바로 오른쪽의 부호를 준다."
+        },
+        {
+          "name": "제곱 합성의 경계와 순번",
+          "ok": true,
+          "detail": "양의 근 양옆의 극한 차이와 두 제곱근을 조사했다. 0에서는 양쪽 모두 원함수의 우극한을 본다."
+        }
+      ],
+      "sympy_evidence": {
+        "boundary_values": "{'1': ['-4', '4'], '4': ['-2', '2']}",
+        "g_at_zero": "-6",
+        "jump_points": "['-2', '-1', '1', '2']",
+        "ordered_input": "1",
+        "g_at_requested_input": "4"
+      },
+      "mutation_checks": [
+        {
+          "outcome": "recomputed",
+          "expected_outcome": "recomputed",
+          "reason": "근 1과 4에서 앞 인수가 0이 아니어서 불연속점 수는 같고 g(1)이 4에서 8로 바뀐다.",
+          "answer": "12"
+        }
+      ],
+      "primary_theorems": [
+        {
+          "name": "CSAT2027.Common.q15_factor",
+          "module": "Common",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "native": false
+        },
+        {
+          "name": "CSAT2027.Common.q15_composite_formula",
+          "module": "Common",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "native": false
+        },
+        {
+          "name": "CSAT2027.Common.q15_values",
+          "module": "Common",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "native": false
+        }
+      ],
+      "supporting_lemmas": [],
+      "alternatives_claims": [
+        {
+          "id": "alt-COM-15-1",
+          "title": "합성한 다항식의 근에서 부호 변화 조사하기",
+          "claim": "합성 다항식 f(x²)=x²(x²-1)(x²-4)의 단순근 ±1, ±2에서 부호가 바뀌므로 불연속점은 4개이며 세 번째 불연속점 x=1에서 g(1)=4, 합 8을 얻는다.",
+          "scope": "partial",
+          "lean_theorems": [
+            "CSAT2027.Common.q15_factor",
+            "CSAT2027.Common.q15_composite_formula",
+            "CSAT2027.Common.q15_values"
+          ],
+          "sympy_check": {
+            "claim_verified": true,
+            "discontinuities": [
+              "-2",
+              "-1",
+              "1",
+              "2"
+            ],
+            "answer": "8"
+          },
+          "status": "passed"
+        }
+      ],
+      "fraction_checks": null,
+      "dependency_hash": "1c03179e24477c81f1b0fc82468786da384086d840f4bce019dfc3d20960bfb6",
+      "dependencies": {
+        "item_data_sha256": "836fb7f56428388f29e9b4480390b6ca9fb307dc355852ad22905fb195ce2619",
+        "params_sha256": "dcbbf3e52d7d71a5d051c396332fba77bf314d346f9aed81caab5c572ca7ce47",
+        "sympy_code": {
+          "runner.py": "4f9c43853a93e38d9c979609e847b5f154e159e73dd74d8c7429d5684f3789f6",
+          "common_a.py": "4004a1ef95831a4bf2ce0857a8ae87b0c6386f955aafb79a0cfa7911322468d2",
+          "alternatives.py": "62af4bfe1846a18d8d1c44ebcb374acfc88c24cde44b8a1a9ed5f673685fe25f"
+        },
+        "lean_modules": {
+          "Common": "ec7ae8467988a3362cb439984cb34221f9642eab96fa4e62e6af0e1fb38f966d"
+        }
+      },
+      "cli_verify_cmd": "uv run csat-math verify --year 2027 --item COM-15",
+      "status": "passed",
+      "verified_at": "2026-11-30T09:10:10.894912+00:00",
+      "integrity_sha256": "f37923cad64733292c30d53f08db5fb5140d27727f10e3cd22cdea3060dd5106"
+    },
+    "COM-20": {
+      "item_id": "COM-20",
+      "full_id": "CSAT-2027-MATH-COM-20",
+      "formal_class": "model_to_answer",
+      "scope_summary": "기존 Lean 정리는 $\\frac{\\sin t}{t}$의 엄밀한 감소, 중점 관계를 가정한 포물선의 할선 기울기, 이차방정식의 왼쪽 근과 마지막 계산을 따로 다뤘다. 두 점이 원문의 직선 조건을 만족할 때 중점 관계가 따라오는 연결은 그 정리들의 가정에 들어 있었다.",
+      "formal_new": "새 정리 centered_sine_pair는 구간·사인함숫값·교차곱 조건으로부터 $x_1+x_2=2b,\\ y_1+y_2=0$을 보인다. sine_parabola_from_intersections는 여기에 포물선 함숫값, 기울기의 합, $OA$ 기울기의 정의 조건을 넣어 $p=-2,\\ x_1=\\frac{b}{6},\\ a=\\frac{10b}{3}$을 도출한다. 이 결론과 기존 마지막 산술 정리를 연결하면 $169$이다.",
+      "formal_gap": "기울기가 정의된다는 원문에서 $x_1\\ne0$을 읽는 일은 전사에 속한다. 형식 증명은 실제 교점들의 좌표에 관한 조건문이다. 모든 $b>1$에 대해 교점이 실제로 존재한다는 역방향과 단위원 현을 이용한 보충 증명은 한국어 증명 및 별도 계산으로 대조했다.",
+      "assumptions": "코드는 지문에서 기울기의 합, 포물선 계수, 채우기 과정에 제시된 이차식, 마지막 식의 계수와 $h$의 입력값을 읽는다. 중점 정당화는 Lean과 한국어 증명에 두고, 계산 모형은 중점 이후의 두 좌표를 두 함수에 독립적으로 대입한다.",
+      "exact_math_answer": "169",
+      "stored_answer_value": "169",
+      "official_choice_comparison": {
+        "odd": {
+          "computed_choice_or_value": [
+            169
+          ],
+          "official_answer": 169,
+          "status": "passed"
+        },
+        "even": {
+          "computed_choice_or_value": [
+            169
+          ],
+          "official_answer": 169,
+          "status": "passed"
+        }
+      },
+      "sympy_module": "verification/sympy/geometry_sequence.py",
+      "sympy_checks": [
+        {
+          "name": "domain_and_slope",
+          "ok": true,
+          "detail": "0 < d=5/6 < 1, a/b=10/3"
+        },
+        {
+          "name": "duplicated_fill_in_conditions",
+          "ok": true,
+          "detail": "q=1/6, other root=11/6; select q<1"
+        },
+        {
+          "name": "original_curve_and_collinearity_witness",
+          "ok": true,
+          "detail": "A=(b/6,5*b/3), B=(11*b/6,-5*b/3), c=11*b**2/36 + 2*b"
+        }
+      ],
+      "sympy_evidence": {
+        "normalized_d": "5/6",
+        "secant_slope": "-2",
+        "first_abscissa_ratio": "1/6",
+        "amplitude_ratio": "10/3",
+        "parabola_constant": "11*b**2/36 + 2*b",
+        "slope_sum": "100/11",
+        "h_input": "9"
+      },
+      "mutation_checks": [
+        {
+          "outcome": "recomputed",
+          "expected_outcome": "recomputed",
+          "reason": "마지막에 구하는 값만 h(6)=20으로 바꾼다.",
+          "answer": "109"
+        },
+        {
+          "outcome": "failed",
+          "expected_outcome": "failed",
+          "reason": "중점·기울기 합에서 구한 q=1/6이 바뀐 이차식 조건을 만족하지 않는다.",
+          "answer": "169"
+        }
+      ],
+      "primary_theorems": [
+        {
+          "name": "CSAT2027.Common.q20_sine_ratio_strictAnti",
+          "module": "Common",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "native": false
+        },
+        {
+          "name": "CSAT2027.Common.q20_sine_ratio_injective",
+          "module": "Common",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "native": false
+        },
+        {
+          "name": "CSAT2027.Common.q20_secant_algebra",
+          "module": "Common",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "native": false
+        },
+        {
+          "name": "CSAT2027.Common.q20_quadratic_branch",
+          "module": "Common",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "native": false
+        },
+        {
+          "name": "CSAT2027.Common.q20_final_arithmetic",
+          "module": "Common",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "native": false
+        },
+        {
+          "name": "CSAT2027.Common.q20_additional_intersection_sign_data",
+          "module": "Common",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "native": false
+        },
+        {
+          "name": "CSAT2027.StageTwoGeometry.centered_sine_pair",
+          "module": "GeometrySequence",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "native": false
+        },
+        {
+          "name": "CSAT2027.StageTwoGeometry.sine_parabola_from_intersections",
+          "module": "GeometrySequence",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "native": false
+        }
+      ],
+      "supporting_lemmas": [],
+      "alternatives_claims": [
+        {
+          "id": "alt-COM-20-1",
+          "title": "미적분으로 두 교점의 점대칭 보이기",
+          "claim": "도함수 f'(x)와 변곡점 대칭 또는 할선 기울기 식으로부터 두 교점의 중점이 (b, 0)임을 보여 d=5/6, 6(p+q+h(9))=169를 얻는다.",
+          "scope": "model_to_answer",
+          "lean_theorems": [
+            "CSAT2027.StageTwoGeometry.centered_sine_pair",
+            "CSAT2027.StageTwoGeometry.sine_parabola_from_intersections"
+          ],
+          "sympy_check": {
+            "claim_verified": true,
+            "d": "5/6",
+            "a_over_b": "10/3",
+            "answer": "169"
+          },
+          "status": "passed"
+        }
+      ],
+      "fraction_checks": null,
+      "dependency_hash": "ab2472d7258022b7f7c495c790d5f654c0d57f3f202fb945914e8de8dc6857ec",
+      "dependencies": {
+        "item_data_sha256": "a702c918fc81a04a75c19291dc3e12b0e24fd39912fd66ddbf075f853a4abc2d",
+        "params_sha256": "9d838d3fd7f3355f33569559c9f489fe3f0e26d0decf634a741d27a3fd48a192",
+        "sympy_code": {
+          "runner.py": "4f9c43853a93e38d9c979609e847b5f154e159e73dd74d8c7429d5684f3789f6",
+          "geometry_sequence.py": "801b1419d1eb0d21ccac02dcf9ec8edcc3488aca8c5a5ee25a5f620f105ce70c",
+          "alternatives.py": "62af4bfe1846a18d8d1c44ebcb374acfc88c24cde44b8a1a9ed5f673685fe25f"
+        },
+        "lean_modules": {
+          "Common": "ec7ae8467988a3362cb439984cb34221f9642eab96fa4e62e6af0e1fb38f966d",
+          "GeometrySequence": "a4b4fc84dd6ece0d675b08990182106df801ca11a175ef47f31227aa351dc05d"
+        }
+      },
+      "cli_verify_cmd": "uv run csat-math verify --year 2027 --item COM-20",
+      "status": "passed",
+      "verified_at": "2026-11-30T09:10:10.958342+00:00",
+      "integrity_sha256": "3f6c8b203fb583375189d7233e7c65129a215679643d3f1cf669374d525c73d6"
+    },
+    "COM-21": {
+      "item_id": "COM-21",
+      "full_id": "CSAT-2027-MATH-COM-21",
+      "formal_class": "partial",
+      "scope_summary": "기존 Lean은 $f(x)=(x-c)^3-3d^2(x-c)+h$와 $d>0$에서 시작한다. $M<0$인 경우 hmaxloc는 $c-d=-1$, hroot는 $f(2)=0$, hjump는 $-9d^2(h+2d^3)=36$을 가정한다. 이 가정에서 $c=-1/3,d=2/3,h=-259/27,f(5)=135$를 증명하며 반대쪽 개형에서는 양의 위치를 배제한다.",
+      "formal_new": "표준화한 삼차함수 $S(z)=z^3-3z$의 두 반직선에서 최댓값과 최솟값이 어디에서 달성되는지 순서와 등호를 함께 증명했다. 왼쪽 최댓값은 $-1\\le z\\le2$이면 $2$, 구간 밖이면 $S(z)$이다. 오른쪽 최솟값은 홀함수의 성질로 구한다. 중심형에서 $x=c+dz$를 대입해 $h+d^3S(z)$를 얻는 항등식과 공통 방정식의 양의 해 $d=2/3$도 별도 정리로 작성했다.",
+      "formal_gap": "최고차항의 계수가 1인 삼차함수에서 이 중심형을 택하는 과정, 양의 가로·세로 배율로 두 반직선의 극값 정리를 원함수에 적용하는 과정, 조각별 식에서 모든 도함수 영점과 경계의 좌우 미분계수를 구하는 과정은 하나의 Lean 정리로 연결되지 않았다. 따라서 hmaxloc·hroot·hjump는 기존 매개변수 정리의 가정으로 남는다. 위 한국어 해설은 각각을 (나)의 영점 집합과 (가)의 한쪽 미분계수에서 유도한다.",
+      "assumptions": "양의 미분계수 차가 생기는 두 개형과 각 도함수 영점 집합은 사람이 표에서 유도했다. 계산기는 원문의 최솟값·최댓값·미분계수 차로 $d$의 모든 허용 실근을 구하고 두 개형의 다항식, 극점, 영점, 경계의 기울기 차, $a>0$, 목표 함숫값을 정확히 대조한다. 임의의 한국어 최댓값 정의를 기호로 바꾸는 기능은 없다.",
+      "exact_math_answer": "135",
+      "stored_answer_value": "135",
+      "official_choice_comparison": {
+        "odd": {
+          "computed_choice_or_value": [
+            135
+          ],
+          "official_answer": 135,
+          "status": "passed"
+        },
+        "even": {
+          "computed_choice_or_value": [
+            135
+          ],
+          "official_answer": 135,
+          "status": "passed"
+        }
+      },
+      "sympy_module": "verification/sympy/advanced.py",
+      "sympy_checks": [
+        {
+          "name": "stationary_set_and_outer_zero",
+          "ok": true,
+          "detail": "critical points -1, 1/3; root 2; switch 1"
+        },
+        {
+          "name": "jump_at_switch",
+          "ok": true,
+          "detail": "left derivative minus right derivative = 36"
+        },
+        {
+          "name": "stationary_set_and_outer_zero",
+          "ok": true,
+          "detail": "critical points 2/3, 2; root -1; switch 0"
+        },
+        {
+          "name": "jump_at_switch",
+          "ok": true,
+          "detail": "left derivative minus right derivative = 36"
+        }
+      ],
+      "sympy_evidence": {
+        "half_gap": "2/3",
+        "equation": "-9*(3*d - 2)**2*(3*d + 1)",
+        "all_candidates": "[{'half_gap': '2/3', 'switch': '1', 'function': 'x**3 + x**2 - x - 10', 'at_target': '135', 'admissible': 'True'}, {'half_gap': '2/3', 'switch': '0', 'function': 'x**3 - 4*x**2 + 4*x + 9', 'at_target': '54', 'admissible': 'False'}]"
+      },
+      "mutation_checks": [
+        {
+          "outcome": "unknown",
+          "expected_outcome": "unknown",
+          "reason": "두 개형의 양의 미분계수 차 최댓값 36을 넘어 허용되는 삼차함수가 없다.",
+          "answer": null
+        }
+      ],
+      "primary_theorems": [
+        {
+          "name": "CSAT2027.Common.q21_negative_maximum_parameters",
+          "module": "Common",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "native": false
+        },
+        {
+          "name": "CSAT2027.Common.q21_excludes_positive_minimum",
+          "module": "Common",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "native": false
+        },
+        {
+          "name": "CSAT2027.Common.q21_remaining_branch_value",
+          "module": "Common",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "native": false
+        },
+        {
+          "name": "CSAT2027.Common.q21_reflected_candidate_data",
+          "module": "Common",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "native": false
+        },
+        {
+          "name": "CSAT2027.Common.q21_candidate_factorizations",
+          "module": "Common",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "native": false
+        },
+        {
+          "name": "RoundTwoAdvanced.q21_normalized_halfline_extrema",
+          "module": "Advanced",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "native": false
+        },
+        {
+          "name": "RoundTwoAdvanced.q21_center_coordinates",
+          "module": "Advanced",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "native": false
+        },
+        {
+          "name": "RoundTwoAdvanced.q21_shared_half_gap",
+          "module": "Advanced",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "native": false
+        }
+      ],
+      "supporting_lemmas": [],
+      "alternatives_claims": [
+        {
+          "id": "alt-COM-21-1",
+          "title": "극댓값·극솟값의 부호를 대칭으로 바꿔 한 경우만 계산하기",
+          "claim": "극댓값·극솟값의 부호 대칭 변환으로 두 개형을 비교하면 a>0 조건이 극소>0 개형만 허용하며 f(5)=135가 유일하게 결정된다.",
+          "scope": "partial",
+          "lean_theorems": [
+            "RoundTwoAdvanced.q21_normalized_halfline_extrema",
+            "CSAT2027.Common.q21_excludes_positive_minimum",
+            "CSAT2027.Common.q21_negative_maximum_parameters"
+          ],
+          "sympy_check": {
+            "claim_verified": true,
+            "switch": "1",
+            "answer": "135"
+          },
+          "status": "passed"
+        }
+      ],
+      "fraction_checks": null,
+      "dependency_hash": "fdd581e5303d9c2f5f9dd27e2a04612a6569b02fc02fa11d4443867f0ef70b77",
+      "dependencies": {
+        "item_data_sha256": "4f8ff152c9d5be7b9c185805b73e218a1b4d65322099c868d2da51ed3fe2ec17",
+        "params_sha256": "4fe7dcf87e20ffc2dc058bab30391d539488865cb3652b261435616de8ac9d0c",
+        "sympy_code": {
+          "runner.py": "4f9c43853a93e38d9c979609e847b5f154e159e73dd74d8c7429d5684f3789f6",
+          "advanced.py": "a0b6d1db970e04947c99e0e20f1872f7d16c6951fe05f18e4d04ad22f1596368",
+          "alternatives.py": "62af4bfe1846a18d8d1c44ebcb374acfc88c24cde44b8a1a9ed5f673685fe25f"
+        },
+        "lean_modules": {
+          "Common": "ec7ae8467988a3362cb439984cb34221f9642eab96fa4e62e6af0e1fb38f966d",
+          "Advanced": "569541acf144aacd9d95c03dc385bd7cbc757f9560c768617411753c2813e19c"
+        }
+      },
+      "cli_verify_cmd": "uv run csat-math verify --year 2027 --item COM-21",
+      "status": "passed",
+      "verified_at": "2026-11-30T09:10:10.993112+00:00",
+      "integrity_sha256": "41f832e3eb9311e38eb1f61f8a84ee6e46cf95aa95ffbe81c63de61d41fbf2b4"
+    },
+    "COM-22": {
+      "item_id": "COM-22",
+      "full_id": "CSAT-2027-MATH-COM-22",
+      "formal_class": "model_to_answer",
+      "scope_summary": "기존 q22_original_model은 $n\\ge1$인 모든 항의 양수성, 두 전진 주기, 실제 가중합·20항 합·35항 로그합을 가정하고 실제 40항의 역수 합이 $98$임을 보인다. 주기를 세 항으로 줄이는 정리, 각 합의 항별 횟수 및 로그곱 정리를 연결한다. q22_positive_initial_values_exist는 합이 $\\frac{7}{2}$이고 곱이 $2$인 두 양수가 존재함도 증명한다.",
+      "formal_new": "이번 문항에는 기존 원문 모형의 정리를 재사용했다. 별도로 원문 첨자와 합의 상한을 읽어 두 초기 순서를 모두 구성하고, 어느 순서에서도 모든 주어진 합과 목표식이 맞는지 정확한 수로 대조했다.",
+      "formal_gap": "원문 조건을 만족하는 임의의 수열에서 정답까지는 기존 정리의 범위에 들어간다. 초기값의 존재 정리는 두 양수에 관한 정리다. 두 순서를 주기 수열로 연장해 원문의 모든 등식을 만족한다는 역방향은 실제 두 수열의 구성과 합 계산으로 점검했다.",
+      "assumptions": "코드는 두 전진 간격과 가중합의 세 첨자·계수, 각 합의 상한, 로그의 밑과 목표값을 읽는다. 세 항의 주기와 $x,y$에 대한 대칭성을 이용하는 모형이다. 이 전제가 깨지거나 두 초기 순서에서 답이 다르면 값을 한 개 골라 반환하지 않는다.",
+      "exact_math_answer": "98",
+      "stored_answer_value": "98",
+      "official_choice_comparison": {
+        "odd": {
+          "computed_choice_or_value": [
+            98
+          ],
+          "official_answer": 98,
+          "status": "passed"
+        },
+        "even": {
+          "computed_choice_or_value": [
+            98
+          ],
+          "official_answer": 98,
+          "status": "passed"
+        }
+      },
+      "sympy_module": "verification/sympy/geometry_sequence.py",
+      "sympy_checks": [
+        {
+          "name": "existence_both_orders",
+          "ok": true,
+          "detail": "x,y=sqrt(17)/4 + 7/4,7/4 - sqrt(17)/4; z=1/4; periods 6,9 are multiples of 3"
+        },
+        {
+          "name": "positive_log_and_root_choice",
+          "ok": true,
+          "detail": "log counts=(12, 12, 11), xy=2"
+        },
+        {
+          "name": "last_terms_and_symmetry",
+          "ok": true,
+          "detail": "counts of xy,yz,zx at 40: (14, 13, 13)"
+        },
+        {
+          "name": "order_sensitive_boundary",
+          "ok": true,
+          "detail": "at 3m+2 the two admissible values are sqrt(17)/2 + 203/2, 203/2 - sqrt(17)/2"
+        }
+      ],
+      "sympy_evidence": {
+        "xy": "2",
+        "pair_sum": "7/2",
+        "z": "1/4",
+        "initial_orders": "[(sqrt(17)/4 + 7/4, 7/4 - sqrt(17)/4, 1/4), (7/4 - sqrt(17)/4, sqrt(17)/4 + 7/4, 1/4)]",
+        "sum_counts": "(7, 7, 6)",
+        "log_counts": "(12, 12, 11)",
+        "reciprocal_counts": "(14, 13, 13)",
+        "boundary_order_values": "[sqrt(17)/2 + 203/2, 203/2 - sqrt(17)/2]"
+      },
+      "mutation_checks": [
+        {
+          "outcome": "recomputed",
+          "expected_outcome": "recomputed",
+          "reason": "42개는 세 이웃곱이 정확히 14번씩 반복되어 새 합은 105이다.",
+          "answer": "105"
+        },
+        {
+          "outcome": "unknown",
+          "expected_outcome": "unknown",
+          "reason": "41항 합은 두 허용 수열 순서의 값이 서로 달라 유일한 답을 정할 수 없다.",
+          "answer": null
+        }
+      ],
+      "primary_theorems": [
+        {
+          "name": "CSAT2027.Common.q22_original_model",
+          "module": "Common",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "native": false
+        },
+        {
+          "name": "CSAT2027.Common.q22_period_three",
+          "module": "Common",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "native": false
+        },
+        {
+          "name": "CSAT2027.Common.q22_triplet_formula",
+          "module": "Common",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "native": false
+        },
+        {
+          "name": "CSAT2027.Common.q22_sum_twenty",
+          "module": "Common",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "native": false
+        },
+        {
+          "name": "CSAT2027.Common.q22_recip_sum_forty",
+          "module": "Common",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "native": false
+        },
+        {
+          "name": "CSAT2027.Common.q22_positive_initial_values_exist",
+          "module": "Common",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "native": false
+        }
+      ],
+      "supporting_lemmas": [
+        {
+          "name": "CSAT2027.Common.q22_log_sum_thirty_five",
+          "module": "Common",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "native": false
+        }
+      ],
+      "alternatives_claims": [
+        {
+          "id": "alt-COM-22-1",
+          "title": "이웃한 두 항의 곱의 역수 구하기",
+          "claim": "이웃한 두 항 곱의 역수 b_n=1/(a_n a_{n+1})도 주기 3을 가지므로 40항 합은 13주기(15/2) + 첫 항의 역수곱(1/2) = 98로 계산된다.",
+          "scope": "model_to_answer",
+          "lean_theorems": [
+            "CSAT2027.Common.q22_original_model",
+            "CSAT2027.Common.q22_recip_sum_forty"
+          ],
+          "sympy_check": {
+            "claim_verified": true,
+            "period_sum": "15/2",
+            "total": "98"
+          },
+          "status": "passed"
+        }
+      ],
+      "fraction_checks": null,
+      "dependency_hash": "b0854d9dd3d061032046e2def52ca9ce11d05a8a7c07851c8202313555b32dd6",
+      "dependencies": {
+        "item_data_sha256": "c5eaed996bb5371ec76adce3074f1d1438d37152e2514138b3a4da69ffbe0a21",
+        "params_sha256": "febc5bbb663c2dde65422a8a30b92c21531d56a1259d221a4afebb1508b06b18",
+        "sympy_code": {
+          "runner.py": "4f9c43853a93e38d9c979609e847b5f154e159e73dd74d8c7429d5684f3789f6",
+          "geometry_sequence.py": "801b1419d1eb0d21ccac02dcf9ec8edcc3488aca8c5a5ee25a5f620f105ce70c",
+          "alternatives.py": "62af4bfe1846a18d8d1c44ebcb374acfc88c24cde44b8a1a9ed5f673685fe25f"
+        },
+        "lean_modules": {
+          "Common": "ec7ae8467988a3362cb439984cb34221f9642eab96fa4e62e6af0e1fb38f966d"
+        }
+      },
+      "cli_verify_cmd": "uv run csat-math verify --year 2027 --item COM-22",
+      "status": "passed",
+      "verified_at": "2026-11-30T09:10:11.214228+00:00",
+      "integrity_sha256": "8fe8bbef71385a5cc7f1a1588cff46fc56355c52446907053ada17d43dad0031"
+    },
+    "PROB-28": {
+      "item_id": "PROB-28",
+      "full_id": "CSAT-2027-MATH-PROB-28",
+      "formal_class": "model_to_answer",
+      "scope_summary": "기존 정리는 생성한 5,040개가 서로 다르고 그중 이웃 조건을 만족하는 배열이 800개임을 계산한다.",
+      "formal_new": "새 정리는 값별 카드 수가 맞는 임의의 배열이 생성 목록에 반드시 들어 있음을 첫 카드에 대한 귀납으로 보인다. 원래 배열과 채택 목록의 양방향 대응을 확인한다.",
+      "formal_gap": "원문의 카드 네 값과 유한 표지의 대응은 반쪽, 1, 2, 4 순서로 검토했다.",
+      "assumptions": "같은 값에 서로 다른 이름을 붙이지 않고 다음에 붙일 수 있는 값과 남은 장수로 센다.",
+      "exact_math_answer": "800",
+      "stored_answer_value": "800",
+      "official_choice_comparison": {
+        "odd": {
+          "computed_choice_or_value": [
+            3
+          ],
+          "official_answer": 3,
+          "status": "passed"
+        },
+        "even": {
+          "computed_choice_or_value": [
+            3
+          ],
+          "official_answer": 3,
+          "status": "passed"
+        }
+      },
+      "sympy_module": "verification/sympy/probability.py",
+      "sympy_checks": [
+        {
+          "name": "전체 값 배열과 다항계수",
+          "ok": true,
+          "detail": "(2, 3, 3, 1)"
+        },
+        {
+          "name": "논리합의 두 방향과 동일한 반쪽 카드",
+          "ok": true,
+          "detail": "[('1/2', '1'), ('1', '1/2')]"
+        },
+        {
+          "name": "틈별 합과 앞 카드별 전수 계산",
+          "ok": true,
+          "detail": "{1: 100, 2: 100}"
+        }
+      ],
+      "sympy_evidence": {
+        "total": "5040",
+        "valid": "800",
+        "cases": "{1: 100, 2: 100}",
+        "neutral": "4",
+        "counts": "(2, 3, 3, 1)",
+        "forbidden": "[('1/2', '1'), ('1', '1/2')]"
+      },
+      "mutation_checks": [
+        {
+          "outcome": "recomputed",
+          "expected_outcome": "recomputed",
+          "reason": "반쪽 카드를 한 장 줄이고 1을 한 장 늘려 다중집합을 다시 센다.",
+          "answer": "700"
+        }
+      ],
+      "primary_theorems": [
+        {
+          "name": "CSATAudit.Probability.adjacency_truth_table28",
+          "module": "Probability",
+          "axioms": [
+            "propext"
+          ],
+          "native": false
+        },
+        {
+          "name": "CSATAudit.Probability.generated_count28",
+          "module": "Probability",
+          "axioms": [
+            "propext",
+            "Lean.ofReduceBool"
+          ],
+          "native": true
+        },
+        {
+          "name": "CSATAudit.Probability.generated_words_have_original_counts28",
+          "module": "Probability",
+          "axioms": [
+            "propext",
+            "Lean.ofReduceBool"
+          ],
+          "native": true
+        },
+        {
+          "name": "CSATAudit.Probability.generated_words_are_distinct28",
+          "module": "Probability",
+          "axioms": [
+            "propext",
+            "Lean.ofReduceBool"
+          ],
+          "native": true
+        },
+        {
+          "name": "CSATAudit.Probability.accepted_count28",
+          "module": "Probability",
+          "axioms": [
+            "propext",
+            "Lean.ofReduceBool"
+          ],
+          "native": true
+        },
+        {
+          "name": "CSATAudit.Probability.gap_count_arithmetic28",
+          "module": "Probability",
+          "axioms": [],
+          "native": false
+        },
+        {
+          "name": "RoundTwo.Cards.generated_from_own_counts",
+          "module": "CardCompleteness",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "native": false
+        },
+        {
+          "name": "RoundTwo.Cards.complete_for_original_counts",
+          "module": "CardCompleteness",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "native": false
+        },
+        {
+          "name": "RoundTwo.Cards.accepted_exactly_the_question",
+          "module": "CardCompleteness",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Lean.ofReduceBool",
+            "Quot.sound"
+          ],
+          "native": true
+        }
+      ],
+      "supporting_lemmas": [],
+      "alternatives_claims": [
+        {
+          "id": "alt-PROB-28-1",
+          "title": "1을 기준으로 틈을 세기",
+          "claim": "1 세 장과 2, 4 배치에서 틈 5곳에 1/2 두 장을 1개 그룹 또는 2개 그룹으로 나누어 배치하면 (C(5,1)+C(5,2)×2)×... = 800이 된다.",
+          "scope": "model_to_answer",
+          "lean_theorems": [
+            "CSATAudit.Probability.gap_count_arithmetic28",
+            "CSATAudit.Probability.accepted_count28",
+            "RoundTwo.Cards.complete_for_original_counts"
+          ],
+          "sympy_check": {
+            "claim_verified": true,
+            "gap_count_sum": 800
+          },
+          "status": "passed"
+        }
+      ],
+      "fraction_checks": null,
+      "dependency_hash": "2f40f913812553ed657082863f811ee9c37c913338fd79a8ad963326779f5be9",
+      "dependencies": {
+        "item_data_sha256": "81f44635363ee6d6dc3a5047dc34fefd1d006ba7976d75dd3f69857deda6e0b0",
+        "params_sha256": "5b924a9c4fe1e2eb6e6fd9c50f34ba07fa3e14d2a080a0c3ef58ebd41e8404f5",
+        "sympy_code": {
+          "runner.py": "4f9c43853a93e38d9c979609e847b5f154e159e73dd74d8c7429d5684f3789f6",
+          "probability.py": "dd304efee54a463c86abb4ab8c561fe1c7e6cd127098165a15ef55d2f668a3cc",
+          "alternatives.py": "62af4bfe1846a18d8d1c44ebcb374acfc88c24cde44b8a1a9ed5f673685fe25f"
+        },
+        "lean_modules": {
+          "Probability": "4d45fb39dfa586cebffca0a0d865064a5ef26ea229f0742437e26782066397f6",
+          "CardCompleteness": "757532094150cefc876ba87de5b1663ddc80e3fbc85a7e1bed4bae454212e9b3"
+        }
+      },
+      "cli_verify_cmd": "uv run csat-math verify --year 2027 --item PROB-28",
+      "status": "passed",
+      "verified_at": "2026-11-30T09:10:11.222437+00:00",
+      "integrity_sha256": "121bcfc7bb57e87c39e05c5c855369ab050c671c804f415cc40226428ef3a0c7"
+    },
+    "PROB-29": {
+      "item_id": "PROB-29",
+      "full_id": "CSAT-2027-MATH-PROB-29",
+      "formal_class": "model_to_answer",
+      "scope_summary": "대칭 확률표와 분산 조건을 부등식·유한합으로 나타낸 모형에서 상한과 이를 달성하는 분포를 확인한다.",
+      "formal_new": "기존 정리의 정의와 이번 분산 식을 대조했다. 별해의 가중치 정리는 정확한 대수 계산으로 확인했다.",
+      "formal_gap": "표에 적힌 여섯 확률을 유한합으로 옮긴 대응은 한국어로 확인한다.",
+      "assumptions": "대칭인 여섯 점의 표와 양수 k를 대상으로 한다.",
+      "exact_math_answer": "41",
+      "stored_answer_value": "41",
+      "official_choice_comparison": {
+        "odd": {
+          "computed_choice_or_value": [
+            41
+          ],
+          "official_answer": 41,
+          "status": "passed"
+        },
+        "even": {
+          "computed_choice_or_value": [
+            41
+          ],
+          "official_answer": 41,
+          "status": "passed"
+        }
+      },
+      "sympy_module": "verification/sympy/probability.py",
+      "sympy_checks": [
+        {
+          "name": "bound_attained",
+          "ok": true,
+          "detail": "이차식 완전제곱의 꼭짓점에서 최댓값을 달성한다."
+        }
+      ],
+      "sympy_evidence": {
+        "answer": "41",
+        "k_sq": "10/31",
+        "a": "3/10",
+        "b": "11/100",
+        "weights_sum": "1",
+        "bound_attained": "True",
+        "parameters": "{'outer': 3, 'middle': 2, 'bound': 1}"
+      },
+      "mutation_checks": [
+        {
+          "outcome": "recomputed",
+          "expected_outcome": "recomputed",
+          "reason": "양 끝의 두 값을 ±4k로 바꾸어 상한을 다시 구한다.",
+          "answer": "37"
+        }
+      ],
+      "primary_theorems": [
+        {
+          "name": "CSATAudit.Probability.mean_zero29",
+          "module": "Probability",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "native": false
+        },
+        {
+          "name": "CSATAudit.Probability.second_moment_formula29",
+          "module": "Probability",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "native": false
+        },
+        {
+          "name": "CSATAudit.Probability.variance_eq_one29",
+          "module": "Probability",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "native": false
+        },
+        {
+          "name": "CSATAudit.Probability.complete_square29",
+          "module": "Probability",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "native": false
+        },
+        {
+          "name": "CSATAudit.Probability.upper_bound29",
+          "module": "Probability",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "native": false
+        },
+        {
+          "name": "CSATAudit.Probability.upper_bound_attained29",
+          "module": "Probability",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "native": false
+        },
+        {
+          "name": "CSATAudit.Probability.reduced_fraction29",
+          "module": "Probability",
+          "axioms": [
+            "propext"
+          ],
+          "native": false
+        }
+      ],
+      "supporting_lemmas": [],
+      "alternatives_claims": [
+        {
+          "id": "alt-PROB-29-1",
+          "title": "가운데 값을 빼서 기댓값 구하기",
+          "claim": "X²의 세 값 k², 4k², 9k²에서 가운데 값 4k²를 빼면 E(X²)=4k²+(-3k²)·2a+5k²·2a²=k²(10a²-6a+4)=1이 되어 b 소거 없이 최댓값 10/31을 얻는다.",
+          "scope": "model_to_answer",
+          "lean_theorems": [
+            "CSATAudit.Probability.second_moment_formula29",
+            "CSATAudit.Probability.variance_eq_one29",
+            "CSATAudit.Probability.upper_bound29"
+          ],
+          "sympy_check": {
+            "claim_verified": true,
+            "a_opt": "3/10",
+            "k_sq_max": "10/31",
+            "answer": 41
+          },
+          "status": "passed"
+        }
+      ],
+      "fraction_checks": null,
+      "dependency_hash": "d7441aa4bde89db28193d7fa04ec68fe27711337b6a38f6a8c5e959cbcf105c4",
+      "dependencies": {
+        "item_data_sha256": "2ba9928e973cc12631edbf6fce527594f73c4f52fc98a5d2d55cc80d8727ed51",
+        "params_sha256": "fbec68eacc6d1bfe96329a0925ea8cf7118947ea349915a362c5a59881c971b5",
+        "sympy_code": {
+          "runner.py": "4f9c43853a93e38d9c979609e847b5f154e159e73dd74d8c7429d5684f3789f6",
+          "probability.py": "dd304efee54a463c86abb4ab8c561fe1c7e6cd127098165a15ef55d2f668a3cc",
+          "alternatives.py": "62af4bfe1846a18d8d1c44ebcb374acfc88c24cde44b8a1a9ed5f673685fe25f"
+        },
+        "lean_modules": {
+          "Probability": "4d45fb39dfa586cebffca0a0d865064a5ef26ea229f0742437e26782066397f6"
+        }
+      },
+      "cli_verify_cmd": "uv run csat-math verify --year 2027 --item PROB-29",
+      "status": "passed",
+      "verified_at": "2026-11-30T09:10:11.231559+00:00",
+      "integrity_sha256": "e3058c2dbe38bcacf09ee23cd7fc9d839bb427bf74d0835d5b491467f5b7ea68"
+    },
+    "PROB-30": {
+      "item_id": "PROB-30",
+      "full_id": "CSAT-2027-MATH-PROB-30",
+      "formal_class": "model_to_answer",
+      "scope_summary": "세 장의 부분집합과 세 시행의 곱표본공간에서 두 사건과 분자의 6 포함 여부를 판정한다.",
+      "formal_new": "기존 전수 계수 정리를 재사용하고 독립적인 20개 교차표에서 8,000개 결과와 비교했다.",
+      "formal_gap": "복원 추출을 등확률인 순서 있는 세 시행으로 옮기는 근거는 한국어로 설명한다.",
+      "assumptions": "한 시행에서는 비복원으로, 시행 사이에는 복원하여 센다.",
+      "exact_math_answer": "15",
+      "stored_answer_value": "15",
+      "official_choice_comparison": {
+        "odd": {
+          "computed_choice_or_value": [
+            15
+          ],
+          "official_answer": 15,
+          "status": "passed"
+        },
+        "even": {
+          "computed_choice_or_value": [
+            15
+          ],
+          "official_answer": 15,
+          "status": "passed"
+        }
+      },
+      "sympy_module": "verification/sympy/probability.py",
+      "sympy_checks": [
+        {
+          "name": "set_bijection",
+          "ok": true,
+          "detail": "조합 표본공간 전단사"
+        },
+        {
+          "name": "independent_counts",
+          "ok": true,
+          "detail": "생성함수 다항식 계수 일치"
+        },
+        {
+          "name": "분자와 분모에 쓰는 교차표",
+          "ok": true,
+          "detail": "Counter({(False, True, True): 6, (False, True, False): 4, (True, True, True): 4, (True, False, False): 2, (False, False, False): 2, (True, True, False): 2})"
+        }
+      ],
+      "sympy_evidence": {
+        "answer": "15",
+        "den": "2808",
+        "num": "432",
+        "prob": "2/13",
+        "groups": "[[4, 2], [6, 2], [10, 4]]",
+        "freq": "[2, 12, 6]",
+        "marked_freq": "[0, 6, 4]",
+        "universe": "8000",
+        "single": "20",
+        "set_bijection": "True",
+        "independent_counts": "True",
+        "joint_table": "[{'A': False, 'B': False, 'contribution': 0, 'contains_marked': False, 'count': 2}, {'A': False, 'B': True, 'contribution': 1, 'contains_marked': False, 'count': 4}, {'A': False, 'B': True, 'contribution': 1, 'contains_marked': True, 'count': 6}, {'A': True, 'B': False, 'contribution': 1, 'contains_marked': False, 'count': 2}, {'A': True, 'B': True, 'contribution': 2, 'contains_marked': False, 'count': 2}, {'A': True, 'B': True, 'contribution': 2, 'contains_marked': True, 'count': 4}]",
+        "parameters": "{'low': 1, 'high': 6, 'size': 6, 'pick': 3, 'mod': 3, 'cut': 5, 'repeat': 3, 'target': 4, 'marked': 6}"
+      },
+      "mutation_checks": [
+        {
+          "outcome": "recomputed",
+          "expected_outcome": "recomputed",
+          "reason": "기여도 합 5에 맞는 추출을 다시 센다.",
+          "answer": "11"
+        }
+      ],
+      "primary_theorems": [
+        {
+          "name": "CSATAudit.Probability.number_of_draws30",
+          "module": "Probability",
+          "axioms": [],
+          "native": false
+        },
+        {
+          "name": "CSATAudit.Probability.draws_are_distinct30",
+          "module": "Probability",
+          "axioms": [],
+          "native": false
+        },
+        {
+          "name": "CSATAudit.Probability.generated_draws_are_valid30",
+          "module": "Probability",
+          "axioms": [],
+          "native": false
+        },
+        {
+          "name": "CSATAudit.Probability.sorted_draw_completeness30",
+          "module": "Probability",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ],
+          "native": false
+        },
+        {
+          "name": "CSATAudit.Probability.sample_space_count30",
+          "module": "Probability",
+          "axioms": [
+            "Lean.ofReduceBool"
+          ],
+          "native": true
+        },
+        {
+          "name": "CSATAudit.Probability.denominator_count30",
+          "module": "Probability",
+          "axioms": [
+            "Lean.ofReduceBool"
+          ],
+          "native": true
+        },
+        {
+          "name": "CSATAudit.Probability.numerator_count30",
+          "module": "Probability",
+          "axioms": [
+            "Lean.ofReduceBool"
+          ],
+          "native": true
+        },
+        {
+          "name": "CSATAudit.Probability.conditional_ratio30",
+          "module": "Probability",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Lean.ofReduceBool",
+            "Quot.sound"
+          ],
+          "native": true
+        },
+        {
+          "name": "CSATAudit.Probability.reduced_fraction30",
+          "module": "Probability",
+          "axioms": [
+            "propext"
+          ],
+          "native": false
+        }
+      ],
+      "supporting_lemmas": [],
+      "alternatives_claims": [
+        {
+          "id": "alt-PROB-30-1",
+          "title": "다항식의 지수에 사건 발생 횟수를 기록하기",
+          "claim": "생성다항식 P(t)=4+12t+4t² 및 6이 포함된 경우 Q(t)=2t+7t²+t³의 세제곱 [t⁴] 계수 비율 1680/2808 = 7/8로 p+q=15를 얻는다.",
+          "scope": "model_to_answer",
+          "lean_theorems": [
+            "CSATAudit.Probability.sample_space_count30",
+            "CSATAudit.Probability.denominator_count30",
+            "CSATAudit.Probability.numerator_count30",
+            "CSATAudit.Probability.conditional_ratio30"
+          ],
+          "sympy_check": {
+            "claim_verified": true,
+            "P(t)": "6*t**2 + 12*t + 2",
+            "Q(t)": "4*t**2 + 6*t",
+            "prob": "2/13",
+            "answer": 15
+          },
+          "status": "passed"
+        }
+      ],
+      "fraction_checks": null,
+      "dependency_hash": "2ae963b45f4a2cfb15e8839f54919b080e44a38159cc13b443d205f598c7b766",
+      "dependencies": {
+        "item_data_sha256": "ec6b720a9bd4f365c1368bf50a900659eaa5be6e4a323e1b81e7d300db87e8d8",
+        "params_sha256": "2ccd04a2399d389b42790fbf4cd7e3cf99a1cf6e7b1dec484b8dfb71ffc981f9",
+        "sympy_code": {
+          "runner.py": "4f9c43853a93e38d9c979609e847b5f154e159e73dd74d8c7429d5684f3789f6",
+          "probability.py": "dd304efee54a463c86abb4ab8c561fe1c7e6cd127098165a15ef55d2f668a3cc",
+          "alternatives.py": "62af4bfe1846a18d8d1c44ebcb374acfc88c24cde44b8a1a9ed5f673685fe25f"
+        },
+        "lean_modules": {
+          "Probability": "4d45fb39dfa586cebffca0a0d865064a5ef26ea229f0742437e26782066397f6"
+        }
+      },
+      "cli_verify_cmd": "uv run csat-math verify --year 2027 --item PROB-30",
+      "status": "passed",
+      "verified_at": "2026-11-30T09:10:11.254158+00:00",
+      "integrity_sha256": "b2ef9928bbd0eb0a6ee27ba5649bcbde104745b847c0c4b35323c3635ce80dfa"
+    },
+    "CALC-28": {
+      "item_id": "CALC-28",
+      "full_id": "CSAT-2027-MATH-CALC-28",
+      "formal_class": "partial",
+      "scope_summary": "기존 Lean 정리는 $E>1,\\ b>0$이고 $a/(bE)=1/b,\\ k=2/b,\\ ak/E^2=1$이라고 가정한다. 이 식에서 $a=E,\\ b=2/E,\\ k=E$와 최종 유리식의 값을 도출한다. 여기서 $E$는 $e$에 대응한다.",
+      "formal_new": "이 문항에 새 Lean 정리는 추가하지 않았다. 계산기는 직접 구한 도함수의 부호를 결정하는 일차식 $1-u$, 양 끝에서의 극한, $f'$의 최솟값, $f(1/b)=k$와 $f(k)=k+1$을 기호 계산으로 대조했다.",
+      "formal_gap": "양의 해의 개수를 세는 원문의 조건에서 최댓값에 닿는다는 사실, 역함수의 양수 범위와 역함수의 미분 공식을 기존 Lean 정리의 세 대수식까지 잇는 증명은 아직 형식화하지 않았다. 풀이 본문에서 도함수의 부호와 양 끝의 극한으로 이 과정을 확인할 수 있다.",
+      "assumptions": "계산기는 원문의 양의 해 개수, $a$의 상한, 높이, $f(k)-k$와 미분값의 입력을 읽고 $ue^{-u}$의 최대 위치부터 매개변수를 계산한다. 모든 실수에 대한 역함수 관계와 중간값 정리에 따른 교점 개수 분류는 사람이 전사한 논리다. 해 개수가 하나가 아니거나 역함수 입력이 바뀌면 이 모형으로 답을 내지 않는다.",
+      "exact_math_answer": "(-2 + E)*(1 + E)/(2*(-1 + E))",
+      "stored_answer_value": "$\\frac{(e+1)(e-2)}{2(e-1)}$",
+      "official_choice_comparison": {
+        "odd": {
+          "computed_choice_or_value": [
+            4
+          ],
+          "official_answer": 4,
+          "status": "passed"
+        },
+        "even": {
+          "computed_choice_or_value": [
+            4
+          ],
+          "official_answer": 4,
+          "status": "passed"
+        }
+      },
+      "sympy_module": "verification/sympy/advanced.py",
+      "sympy_checks": [
+        {
+          "name": "single_peak_and_open_ends",
+          "ok": true,
+          "detail": "u=1, maximum=exp(-1)"
+        },
+        {
+          "name": "global_derivative_bound",
+          "ok": true,
+          "detail": "global minimum of f' is 1 - exp(-1)"
+        },
+        {
+          "name": "input_output_and_derivative",
+          "ok": true,
+          "detail": "f(contact/b)=E; f(k)=k+1; f'(k)=1 - exp(-1)"
+        }
+      ],
+      "sympy_evidence": {
+        "contact_u": "1",
+        "a": "E",
+        "b": "2*exp(-1)",
+        "k": "E",
+        "fprime_at_k": "1 - exp(-1)"
+      },
+      "mutation_checks": [
+        {
+          "outcome": "unknown",
+          "expected_outcome": "unknown",
+          "reason": "양의 해가 하나일 때 a=e인데 상한 a<e가 이를 제외한다.",
+          "answer": null
+        }
+      ],
+      "primary_theorems": [
+        {
+          "name": "ExamCalculus.q28_parameters_from_contact",
+          "module": "Calculus",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "native": false
+        },
+        {
+          "name": "ExamCalculus.q28_rational_value",
+          "module": "Calculus",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "native": false
+        }
+      ],
+      "supporting_lemmas": [],
+      "alternatives_claims": [
+        {
+          "id": "alt-CALC-28-1",
+          "title": "곡선과 기울기 1인 직선의 접점으로 보기",
+          "claim": "y=x-g(x)의 역함수 관계에서 직선 y=x+1/b와 곡선 y=f(x)가 u=bt=1에서 접할 때 a=e, b=e^{-1}/1 또는 관계식을 얻고 (e+1)(e-2)/(2(e-1))을 계산한다.",
+          "scope": "partial",
+          "lean_theorems": [
+            "ExamCalculus.q28_parameters_from_contact",
+            "ExamCalculus.q28_rational_value"
+          ],
+          "sympy_check": {
+            "claim_verified": true,
+            "a": "E",
+            "b": "2*exp(-1)",
+            "answer": "(-exp(2) + 2 + E)/(2 - 2*E)"
+          },
+          "status": "passed"
+        }
+      ],
+      "fraction_checks": null,
+      "dependency_hash": "bcb32907412f8787153c4466c2e2972ea3731ba1a32b7aa9e93d510ae18241b1",
+      "dependencies": {
+        "item_data_sha256": "bd46e4906b80babc9d594001c6e0ee93edd97f7d695cec5430f6bd5fce2ad838",
+        "params_sha256": "2e1ca0de891178e47b470fd18f93836e39e8d07a704ffd614aa993baeb88834c",
+        "sympy_code": {
+          "runner.py": "4f9c43853a93e38d9c979609e847b5f154e159e73dd74d8c7429d5684f3789f6",
+          "advanced.py": "a0b6d1db970e04947c99e0e20f1872f7d16c6951fe05f18e4d04ad22f1596368",
+          "alternatives.py": "62af4bfe1846a18d8d1c44ebcb374acfc88c24cde44b8a1a9ed5f673685fe25f"
+        },
+        "lean_modules": {
+          "Calculus": "be58834a4de2db2f6035444d9fcc52d3ee9106631a778cc5e9394c2146ed6890"
+        }
+      },
+      "cli_verify_cmd": "uv run csat-math verify --year 2027 --item CALC-28",
+      "status": "passed",
+      "verified_at": "2026-11-30T09:10:11.623110+00:00",
+      "integrity_sha256": "646838439a6d7668514ae03c1cc2cc2632da0f31ed63a30d8fcafff46670efa9"
+    },
+    "CALC-29": {
+      "item_id": "CALC-29",
+      "full_id": "CSAT-2027-MATH-CALC-29",
+      "formal_class": "model_to_answer",
+      "scope_summary": "기존 Lean은 원문의 유리식과 $0,1$ 지시함수를 직접 정의한다. 모든 자연수 $k\\ge1$, $n\\ge19$에서 $b_n$은 $k=5,7$이면 1, 나머지이면 0임을 증명한다. 이어 꼬리 부분합이 $N$ 또는 $0$임과 그 부분합이 위로 유계가 아닌 조건을 보인다. 일부 $n$만 계산해 패턴을 추측한 결론보다 강하다.",
+      "formal_new": "기존의 모든 꼬리항 분류를 원문 수열 자체에 적용하고, 실수 급수에서 처음 18항을 더하거나 빼도 수렴 여부가 같다는 정리와 상수급수의 수렴 조건을 이었다. 그 결과 모든 자연수 $k\\ge1$에 대하여 $\\sum_{n=1}^\\infty b_n$이 수렴하지 않는 조건이 정확히 $k=5$ 또는 $k=7$임을 mathlib의 실수 급수 수렴 명제(Summable)로 증명했다. 기존 정리에서 두 정수의 합이 $12$임도 확인된다.",
+      "formal_gap": "첨자 $n=1$부터의 원문 수열 모형에서 실수 급수의 발산 조건, 두 정수의 합까지 연결했다. 합의 시작과 엄밀한 부등호가 시험지에 적힌 대로라는 전사 확인은 원문 그림을 읽고 대조한 결과다. 시험지 이미지를 Lean이 읽은 것은 아니다.",
+      "assumptions": "계산기는 원문의 여덟 계수를 추출한다. 양수인 보정항과 $2k-15$를 이용해 $k\\ge8$ 전체를 먼저 묶고, 나머지는 밑의 비, 극한과 접근 방향을 정확한 수로 판정한다. $n=100,101$의 값은 별도 참고값이다. 모든 $k,n$에 대한 증명은 원문 계수의 Lean 정리에서 제공되며, 계수가 바뀐 경우에는 계산기에서 새로 분류한 결과만 사용한다.",
+      "exact_math_answer": "12",
+      "stored_answer_value": "$12$",
+      "official_choice_comparison": {
+        "odd": {
+          "computed_choice_or_value": [
+            12
+          ],
+          "official_answer": 12,
+          "status": "passed"
+        },
+        "even": {
+          "computed_choice_or_value": [
+            12
+          ],
+          "official_answer": 12,
+          "status": "passed"
+        }
+      },
+      "sympy_module": "verification/sympy/advanced.py",
+      "sympy_checks": [
+        {
+          "name": "infinite_tail_in_k",
+          "ok": true,
+          "detail": "k >= 8: a_n > 1 for all n"
+        },
+        {
+          "name": "partition_of_all_natural_k",
+          "ok": true,
+          "detail": "classified 1..7 and all larger k analytically"
+        }
+      ],
+      "sympy_evidence": {
+        "divergent_k": "5,7",
+        "classification": "[[1, '1/2', '-13', 'above', 0], [2, '16/19', '-11', 'above', 0], [3, '1', '-3', 'below', 0], [4, '32/31', 'oo', 'diverges to +infinity', 0], [5, '1', '1', 'below', 1], [6, '16/17', '-3', 'above', 0], [7, '7/8', '-1', 'above', 1]]",
+        "all_larger_from": "8",
+        "sample_only_n100": "[[1, 0], [2, 0], [3, 0], [4, 0], [5, 1], [6, 0], [7, 1], [8, 0]]"
+      },
+      "mutation_checks": [
+        {
+          "outcome": "recomputed",
+          "expected_outcome": "recomputed",
+          "reason": "k=5에서 극한이 2로 변하여 k=7에서만 발산한다.",
+          "answer": "7"
+        }
+      ],
+      "primary_theorems": [
+        {
+          "name": "ExamCalculus.q29_tail_classification",
+          "module": "Calculus",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "native": false
+        },
+        {
+          "name": "ExamCalculus.q29_tail_sum",
+          "module": "Calculus",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "native": false
+        },
+        {
+          "name": "ExamCalculus.q29_unbounded_tail_iff",
+          "module": "Calculus",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "native": false
+        },
+        {
+          "name": "RoundTwoAdvanced.q29_full_series_from_tail",
+          "module": "Advanced",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "native": false
+        },
+        {
+          "name": "RoundTwoAdvanced.q29_full_series_original",
+          "module": "Advanced",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "native": false
+        },
+        {
+          "name": "ExamCalculus.q29_answer_sum",
+          "module": "Calculus",
+          "axioms": [
+            "propext"
+          ],
+          "native": false
+        }
+      ],
+      "supporting_lemmas": [],
+      "alternatives_claims": [
+        {
+          "id": "alt-CALC-29-1",
+          "title": "두 인수의 부호로 경우 나누기",
+          "claim": "두 인수 (a_n-1)과 (a_{n+1}+1)의 부호가 교대로 달라지는 자연수 k는 극한이 [-1, 1] 경계에 걸리는 k=5, 7뿐이며 합은 12이다.",
+          "scope": "model_to_answer",
+          "lean_theorems": [
+            "RoundTwoAdvanced.q29_full_series_from_tail",
+            "RoundTwoAdvanced.q29_full_series_original"
+          ],
+          "sympy_check": {
+            "claim_verified": true,
+            "hits": [
+              5,
+              7
+            ],
+            "answer": 12
+          },
+          "status": "passed"
+        }
+      ],
+      "fraction_checks": null,
+      "dependency_hash": "439b539aa9f25502e103122aebf22f30a0d3d3535752f8c7145884e55dcbb803",
+      "dependencies": {
+        "item_data_sha256": "11270316c972194a2cfa820530c4384126e08911283ff56d46dddd7de7e58c08",
+        "params_sha256": "d49c48c40710e891c7cfef141b2370ba5614e3b667512bfdaaf30787c1d202b1",
+        "sympy_code": {
+          "runner.py": "4f9c43853a93e38d9c979609e847b5f154e159e73dd74d8c7429d5684f3789f6",
+          "advanced.py": "a0b6d1db970e04947c99e0e20f1872f7d16c6951fe05f18e4d04ad22f1596368",
+          "alternatives.py": "62af4bfe1846a18d8d1c44ebcb374acfc88c24cde44b8a1a9ed5f673685fe25f"
+        },
+        "lean_modules": {
+          "Calculus": "be58834a4de2db2f6035444d9fcc52d3ee9106631a778cc5e9394c2146ed6890",
+          "Advanced": "569541acf144aacd9d95c03dc385bd7cbc757f9560c768617411753c2813e19c"
+        }
+      },
+      "cli_verify_cmd": "uv run csat-math verify --year 2027 --item CALC-29",
+      "status": "passed",
+      "verified_at": "2026-11-30T09:10:11.628728+00:00",
+      "integrity_sha256": "bf5c4ef9e35a28094c390948855f3bfc3a4041df05fa8bdb51608626d0e40743"
+    },
+    "CALC-30": {
+      "item_id": "CALC-30",
+      "full_id": "CSAT-2027-MATH-CALC-30",
+      "formal_class": "partial",
+      "scope_summary": "기존 Lean은 네 구간에서 $q$의 적분이 같은 양수 $A$이고, 가운데 가중 적분의 양의 크기 $L,R$에 대하여 $L<R$이며, $s_3=-s_2$라고 가정한다. 두 부등식의 환원식에서 네 부호를 결정하고, 치환 후 원시함수의 끝점 산술값 $5/18$을 이용해 목표식 $75$를 도출한다. 별도 정리는 한 가지 전역 함수 예에서 $\\pi/2$의 접합이 미분가능함을 보인다.",
+      "formal_new": "이 문항에서 새 Lean 정리를 추가하지 않았다. 계산기는 원문에서 근호 속 계수와 두 부등호 및 최종 배수를 읽고 영점에서의 두 극한, 반사 대칭, 원시함수의 도함수와 끝점 차를 정확히 구한다. 네 구간의 가능한 16개 부호 조합에서 접합 조건과 적분 조건을 동시에 만족하는 조합을 찾았다.",
+      "formal_gap": "원문의 임의 함수 $f$가 각 열린구간에서 반드시 일정한 부호를 갖는다는 명제, 미분가능성에서 부호 연결을 얻는 과정, $L<R$을 이끄는 가중 적분 비교, 적분의 치환과 목표식 환원은 하나의 Lean 증명으로 이어지지 않았다. 접합점 하나의 형식 증명으로 가능한 모든 함수의 전역 미분가능성을 대신하지 않는다.",
+      "assumptions": "대칭점에서의 가중치 차이 $2(t-\\pi)<0$와 양의 구간 적분의 비교는 해설에서 증명하고 그 결과를 부호 판정식에 옮겼다. 계산기는 $q$의 양의 부분에서 필요한 극한, 대칭 항등식과 정적분 수치, 네 부호 조합을 확인한다. 한국어 부등식의 임의 변형에서 새로운 적분 비교를 자동 유도하지 않는다.",
+      "exact_math_answer": "75",
+      "stored_answer_value": "$75$",
+      "official_choice_comparison": {
+        "odd": {
+          "computed_choice_or_value": [
+            75
+          ],
+          "official_answer": 75,
+          "status": "passed"
+        },
+        "even": {
+          "computed_choice_or_value": [
+            75
+          ],
+          "official_answer": 75,
+          "status": "passed"
+        }
+      },
+      "sympy_module": "verification/sympy/advanced.py",
+      "sympy_checks": [
+        {
+          "name": "orders_at_the_join_points",
+          "ok": true,
+          "detail": "linear coefficient 1, quadratic coefficient 3/2"
+        },
+        {
+          "name": "weighted_reflection",
+          "ok": true,
+          "detail": "|sin| has equal magnitudes at t and 2π−t; their weights differ by 2(t−π)<0"
+        },
+        {
+          "name": "quarter_antiderivative",
+          "ok": true,
+          "detail": "exact quarter moment 5/18"
+        }
+      ],
+      "sympy_evidence": {
+        "quarter_moment": "5/18",
+        "arc_signs": "[1, -1, 1, 1]",
+        "target_multiplier_of_quarter": "3"
+      },
+      "mutation_checks": [
+        {
+          "outcome": "recomputed",
+          "expected_outcome": "recomputed",
+          "reason": "가중 적분의 부호가 바뀌어 둘째·셋째 구간의 부호가 뒤집힌다.",
+          "answer": "25"
+        }
+      ],
+      "primary_theorems": [
+        {
+          "name": "ExamCalculus.q30_sign_selection",
+          "module": "Calculus",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "native": false
+        },
+        {
+          "name": "ExamCalculus.q30_moment_arithmetic",
+          "module": "Calculus",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "native": false
+        },
+        {
+          "name": "ExamCalculus.q30_value_after_moment_reduction",
+          "module": "Calculus",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "native": false
+        },
+        {
+          "name": "q30_glued_join",
+          "module": "TwoAlternatives",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "native": false
+        }
+      ],
+      "supporting_lemmas": [],
+      "alternatives_claims": [
+        {
+          "id": "alt-CALC-30-1",
+          "title": "π의 양쪽을 짝지어 적분의 부호 구하기",
+          "claim": "x=π 대칭을 이용해 ∫_0^{2π} x f(x) dx = ∫_0^π (2π-2x) f(x) dx 형태로 부호를 판정하고, 0≤x≤π에서 구한 구간별 부호 (1,-1,1,1)로 90α=75를 계산한다.",
+          "scope": "partial",
+          "lean_theorems": [
+            "q30_glued_join",
+            "ExamCalculus.q30_sign_selection",
+            "ExamCalculus.q30_moment_arithmetic",
+            "ExamCalculus.q30_value_after_moment_reduction"
+          ],
+          "sympy_check": {
+            "claim_verified": true,
+            "quarter": "5/18",
+            "answer": "75"
+          },
+          "status": "passed"
+        }
+      ],
+      "fraction_checks": null,
+      "dependency_hash": "9ce40e287086c6e406d70aec68842815a72175fc20a16936998ec1b61ee84ae2",
+      "dependencies": {
+        "item_data_sha256": "e21d7b1965ef94f5c9da18d55a6e3b476d6ba65164c27ea509adc8a2ae6c0f97",
+        "params_sha256": "8f998d0d20c3013395b4e6fcaa8224acb74630427de530495df04ae49fc9eb21",
+        "sympy_code": {
+          "runner.py": "4f9c43853a93e38d9c979609e847b5f154e159e73dd74d8c7429d5684f3789f6",
+          "advanced.py": "a0b6d1db970e04947c99e0e20f1872f7d16c6951fe05f18e4d04ad22f1596368",
+          "alternatives.py": "62af4bfe1846a18d8d1c44ebcb374acfc88c24cde44b8a1a9ed5f673685fe25f"
+        },
+        "lean_modules": {
+          "Calculus": "be58834a4de2db2f6035444d9fcc52d3ee9106631a778cc5e9394c2146ed6890",
+          "TwoAlternatives": "7b670805f3ec78f68c6f36924c942b09d8c5a281e16c0dbb0d032a24d9cd7587"
+        }
+      },
+      "cli_verify_cmd": "uv run csat-math verify --year 2027 --item CALC-30",
+      "status": "passed",
+      "verified_at": "2026-11-30T09:10:11.829128+00:00",
+      "integrity_sha256": "c69cc969125ce9a670ad70cb0c69722b11908f55546698a329e7515132bc5871"
+    },
+    "GEO-28": {
+      "item_id": "GEO-28",
+      "full_id": "CSAT-2027-MATH-GEO-28",
+      "formal_class": "partial",
+      "scope_summary": "기존 정리는 좌표화한 벡터·선분 제약에서 상하한과 달성점을 다룬다.",
+      "formal_new": "이번에는 영역의 세 꼭짓점을 선분 매개변수와 대조했다.",
+      "formal_gap": "원문의 길이 조건에서 좌표축을 골라 $O,B,A$를 위 좌표에 놓는 등거리변환은 Lean 밖에서 정당화했다.",
+      "assumptions": "반평면·두 선분의 교집합과 수선의 발이 선분 위에 있는지 따로 검사한다.",
+      "exact_math_answer": "196/5",
+      "stored_answer_value": "$\\frac{196}5$",
+      "official_choice_comparison": {
+        "odd": {
+          "computed_choice_or_value": [
+            4
+          ],
+          "official_answer": 4,
+          "status": "passed"
+        },
+        "even": {
+          "computed_choice_or_value": [
+            4
+          ],
+          "official_answer": 4,
+          "status": "passed"
+        }
+      },
+      "sympy_module": "verification/sympy/probability.py",
+      "sympy_checks": [
+        {
+          "name": "min_attained",
+          "ok": true,
+          "detail": "수선의 발이 가능 영역 내부에서 최솟값을 달성"
+        },
+        {
+          "name": "max_attained",
+          "ok": true,
+          "detail": "꼭짓점 (2*side, 2*side)에서 최댓값을 달성"
+        }
+      ],
+      "sympy_evidence": {
+        "answer": "196/5",
+        "maximum": "24",
+        "minimum": "76/5",
+        "level": "10",
+        "foot_x": "14/5",
+        "foot_y": "18/5",
+        "s": "9/10",
+        "t": "2/5",
+        "distance_sq": "81/5",
+        "vertices": "[['2', '4'], ['4', '4'], ['10/3', '10/3']]",
+        "min_attained": "True",
+        "max_attained": "True",
+        "parameters": "{'hyp': 2, 'rad': 2, 'side': 2, 'scale': 2, 'weight': 2, 'cut': 16}"
+      },
+      "mutation_checks": [
+        {
+          "outcome": "failed",
+          "expected_outcome": "failed",
+          "reason": "수선의 발이 가능 영역 밖이므로 기존 min_attained 검사가 실패한다.",
+          "answer": "181/4"
+        }
+      ],
+      "primary_theorems": [
+        {
+          "name": "CSATAudit.Geometry.parameter_region28",
+          "module": "Geometry",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "native": false
+        },
+        {
+          "name": "CSATAudit.Geometry.inner_product_condition28",
+          "module": "Geometry",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "native": false
+        },
+        {
+          "name": "CSATAudit.Geometry.objective_identity28",
+          "module": "Geometry",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "native": false
+        },
+        {
+          "name": "CSATAudit.Geometry.minimum_bound28",
+          "module": "Geometry",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "native": false
+        },
+        {
+          "name": "CSATAudit.Geometry.maximum_bound28",
+          "module": "Geometry",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "native": false
+        },
+        {
+          "name": "CSATAudit.Geometry.minimum_attained28",
+          "module": "Geometry",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "native": false
+        },
+        {
+          "name": "CSATAudit.Geometry.maximum_attained28",
+          "module": "Geometry",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "native": false
+        },
+        {
+          "name": "CSATAudit.Geometry.global_minimum28",
+          "module": "Geometry",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "native": false
+        },
+        {
+          "name": "CSATAudit.Geometry.global_maximum28",
+          "module": "Geometry",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "native": false
+        },
+        {
+          "name": "CSATAudit.Geometry.answer28",
+          "module": "Geometry",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "native": false
+        }
+      ],
+      "supporting_lemmas": [],
+      "alternatives_claims": [
+        {
+          "id": "alt-GEO-28-1",
+          "title": "두 제곱항으로 최솟값 증명하기",
+          "claim": "제곱항 항등식 5((x-1)²+y²) = ((x-1)+2y)² + (2(x-1)-y)²에서 선형 제약 (x-1)+2y ≥ 9로부터 최솟값 76/5 및 등호 조건을 직접 증명한다.",
+          "scope": "partial",
+          "lean_theorems": [
+            "CSATAudit.Geometry.minimum_bound28",
+            "CSATAudit.Geometry.minimum_attained28",
+            "CSATAudit.Geometry.global_minimum28",
+            "CSATAudit.Geometry.answer28"
+          ],
+          "sympy_check": {
+            "claim_verified": true,
+            "min": "76/5",
+            "max": "24",
+            "answer": "196/5"
+          },
+          "status": "passed"
+        }
+      ],
+      "fraction_checks": null,
+      "dependency_hash": "80d8461fcf02d6b8683f5e13b99b5fe2bcd047e73952ddaf0981f3346e325db6",
+      "dependencies": {
+        "item_data_sha256": "bb944488c50484a1c21ba1edd1d634f9c9f845bddb023094516f4a657e084b85",
+        "params_sha256": "747b9686958aad06d8a122d837f6411867e7b939d85cf86f03d28636723e7574",
+        "sympy_code": {
+          "runner.py": "4f9c43853a93e38d9c979609e847b5f154e159e73dd74d8c7429d5684f3789f6",
+          "probability.py": "dd304efee54a463c86abb4ab8c561fe1c7e6cd127098165a15ef55d2f668a3cc",
+          "alternatives.py": "62af4bfe1846a18d8d1c44ebcb374acfc88c24cde44b8a1a9ed5f673685fe25f"
+        },
+        "lean_modules": {
+          "Geometry": "0d5e4ef994bea63b993109dc76335712ecb3f3a9e7f4debdad4d4f109a9a9e29"
+        }
+      },
+      "cli_verify_cmd": "uv run csat-math verify --year 2027 --item GEO-28",
+      "status": "passed",
+      "verified_at": "2026-11-30T09:10:11.893468+00:00",
+      "integrity_sha256": "2d3e88dacc7b8583f047b144ddd394da2b3ab988e3caccfadb1ada71f554431d"
+    },
+    "GEO-29": {
+      "item_id": "GEO-29",
+      "full_id": "CSAT-2027-MATH-GEO-29",
+      "formal_class": "partial",
+      "scope_summary": "기존 Lean은 꼭짓점 조건을 $4(s-|s-t|)=t$로 옮긴 뒤 $\\frac{t}{s}=\\frac{8}{5}$임을 증명한다. 원문의 거리 조건에서 이미 정리한 점근선 거리 $\\frac{15p}{8}$을 가정해 $p=8$과 둘레 $45$도 증명한다. 또 $p=8$인 좌표 값들이 관련 식을 만족함을 확인한다.",
+      "formal_new": "새 focal_asymptote_perimeter는 $B=(0,0),\\ A=(s,0),\\ F=(x,y),\\ y<0,\\ s>0$과 $BF=\\frac{8s}{5},\\ AF=s$의 제곱식에서 $x=\\frac{32s}{25},\\ y=-\\frac{24s}{25}$를 보인다. 따라서 $3x+4y=0$이고, 둘레 $2s+\\frac{8s}{5}$는 기울기가 양수인 점근선 $4x-3y-2s=0$까지의 거리의 세 배이다.",
+      "formal_gap": "준선에서 $AB=AF$를 얻는 포물선의 정의, 쌍곡선의 두 꼭짓점과 $BC=c-a$의 대응, 새 좌표에서 $H=(\\frac{s}{2},0)$이며 기울기가 양수인 점근선의 식이 $4x-3y-2s=0$이라는 기하학적 연결은 한국어로 증명했다. 이들 도형 정의를 Lean 하나의 원문 모형에 모두 옮기지는 않았다.",
+      "assumptions": "코드는 꼭짓점 거리의 배수, 점근선까지의 거리, $AF$의 상한을 원문에서 읽는다. 삼각형을 $AB=1$로 맞추어 거리비를 구한 뒤 원래 크기를 복원하고 실제 포물선 좌표를 검산한다. 준선·초점·꼭짓점의 의미는 문항별로 옮긴 기하 모형에 포함한다.",
+      "exact_math_answer": "45",
+      "stored_answer_value": "$45$",
+      "official_choice_comparison": {
+        "odd": {
+          "computed_choice_or_value": [
+            45
+          ],
+          "official_answer": 45,
+          "status": "passed"
+        },
+        "even": {
+          "computed_choice_or_value": [
+            45
+          ],
+          "official_answer": 45,
+          "status": "passed"
+        }
+      },
+      "sympy_module": "verification/sympy/geometry_sequence.py",
+      "sympy_checks": [
+        {
+          "name": "focal_ratio_and_vertex",
+          "ok": true,
+          "detail": "BF/AF=8/5, BC/AF=1/5"
+        },
+        {
+          "name": "original_parabola_and_focus_witness",
+          "ok": true,
+          "detail": "p=8; A=(9/2,12), B=(-8,12), F=(8,0)"
+        },
+        {
+          "name": "positive_asymptote_distance",
+          "ok": true,
+          "detail": "slope=4/3, distance/AF=6/5"
+        },
+        {
+          "name": "perpendicular_shortcut",
+          "ok": true,
+          "detail": "BF slope=-3/4, positive asymptote slope=4/3"
+        }
+      ],
+      "sympy_evidence": {
+        "slope_asymptote": "4/3",
+        "bf_over_af": "8/5",
+        "distance_over_af": "6/5",
+        "actual_af": "25/2",
+        "focal_parameter": "8",
+        "bf_perpendicular_to_asymptote": "True"
+      },
+      "mutation_checks": [
+        {
+          "outcome": "recomputed",
+          "expected_outcome": "recomputed",
+          "reason": "둘레가 주어진 거리의 3배이므로 3×12=36이다.",
+          "answer": "36"
+        },
+        {
+          "outcome": "recomputed",
+          "expected_outcome": "recomputed",
+          "reason": "BF/AF=3/2에서는 BF와 점근선이 수직이 아니며 점과 직선 사이 거리 공식으로 둘레를 재계산한다.",
+          "answer": "840/(3*sqrt(7) + 5*sqrt(3))"
+        }
+      ],
+      "primary_theorems": [
+        {
+          "name": "CSATAudit.Geometry.focal_ratio29",
+          "module": "Geometry",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "native": false
+        },
+        {
+          "name": "CSATAudit.Geometry.parameter29",
+          "module": "Geometry",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "native": false
+        },
+        {
+          "name": "CSATAudit.Geometry.extra_condition_is_redundant29",
+          "module": "Geometry",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "native": false
+        },
+        {
+          "name": "CSATAudit.Geometry.scale_and_perimeter29",
+          "module": "Geometry",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "native": false
+        },
+        {
+          "name": "CSATAudit.Geometry.numerical_witness29",
+          "module": "Geometry",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "native": false
+        },
+        {
+          "name": "CSAT2027.StageTwoGeometry.focal_asymptote_perimeter",
+          "module": "GeometrySequence",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "native": false
+        }
+      ],
+      "supporting_lemmas": [],
+      "alternatives_claims": [
+        {
+          "id": "alt-GEO-29-1",
+          "title": "주어진 범위로 거리 차의 부호부터 정하기",
+          "claim": "주어진 범위 AF < 2p로부터 t=BF > s=AF를 먼저 확정해 거리 차의 부호를 결정한 뒤 2a=(t-s)와 점근선 거리로 삼각형 둘레 45를 구한다.",
+          "scope": "partial",
+          "lean_theorems": [
+            "CSATAudit.Geometry.focal_ratio29",
+            "CSATAudit.Geometry.parameter29",
+            "CSATAudit.Geometry.scale_and_perimeter29"
+          ],
+          "sympy_check": {
+            "claim_verified": true,
+            "t_over_s": "8/5",
+            "perimeter": "45"
+          },
+          "status": "passed"
+        },
+        {
+          "id": "alt-GEO-29-2",
+          "title": "두 직선의 수직 관계로 둘레 구하기",
+          "claim": "이등변삼각형 ABF의 변의 비 5:5:8에서 직선 BF와 점근선 l이 수직임을 보여 수선의 발과 둘레 45를 직접 계산한다.",
+          "scope": "partial",
+          "lean_theorems": [
+            "CSAT2027.StageTwoGeometry.focal_asymptote_perimeter"
+          ],
+          "sympy_check": {
+            "claim_verified": true,
+            "slope_bf": "-3/4",
+            "slope_asym": "4/3",
+            "perimeter": "45"
+          },
+          "status": "passed"
+        }
+      ],
+      "fraction_checks": null,
+      "dependency_hash": "00cf0b906ab05557ffc5f246e0c6f39d412d45ab0dc67279cda142f530e4eb2d",
+      "dependencies": {
+        "item_data_sha256": "a78e3b7c96a21a3364435c3bc4da8fba12aff1f37d2a94f07f542a020f58febf",
+        "params_sha256": "0616e9bd8e37d6c3d8c4e593db0bdbdf7ef0d1a28723f5637017cbbe6b874c7c",
+        "sympy_code": {
+          "runner.py": "4f9c43853a93e38d9c979609e847b5f154e159e73dd74d8c7429d5684f3789f6",
+          "geometry_sequence.py": "801b1419d1eb0d21ccac02dcf9ec8edcc3488aca8c5a5ee25a5f620f105ce70c",
+          "alternatives.py": "62af4bfe1846a18d8d1c44ebcb374acfc88c24cde44b8a1a9ed5f673685fe25f"
+        },
+        "lean_modules": {
+          "Geometry": "0d5e4ef994bea63b993109dc76335712ecb3f3a9e7f4debdad4d4f109a9a9e29",
+          "GeometrySequence": "a4b4fc84dd6ece0d675b08990182106df801ca11a175ef47f31227aa351dc05d"
+        }
+      },
+      "cli_verify_cmd": "uv run csat-math verify --year 2027 --item GEO-29",
+      "status": "passed",
+      "verified_at": "2026-11-30T09:10:12.114965+00:00",
+      "integrity_sha256": "f66cd05db5203cabb5f1af596d8c57d9fd3c66e7e5da7582f43ec976245aabd8"
+    },
+    "GEO-30": {
+      "item_id": "GEO-30",
+      "full_id": "CSAT-2027-MATH-GEO-30",
+      "formal_class": "partial",
+      "scope_summary": "기존 Lean은 두 좌표 거리식에서 $x=1,\\ y^2=24$를 얻고, 두 구 방정식의 차가 주는 교선 평면식, 교선 반지름의 제곱 $\\frac{104}{5}>0$, 주어진 정사영 계수 $\\frac{2}{3}$에 따른 넓이와 기약분수 계산을 확인한다.",
+      "formal_new": "새 common_circle_shortcut은 $0<R,\\ 0<r<2R$와 구 방정식을 뺀 식 $2Rt=2R^2-r^2$에서 $R^2-t^2=r^2(1-\\frac{r^2}{4R^2})>0$을 보인다. 따라서 새 삼각형 풀이에서 직접 얻은 식과 기존 교선 평면 방법의 식이 같은 범위에서 일치한다.",
+      "formal_gap": "공간 좌표의 선택, 평면에 접하는 구의 반지름 해석, 삼각형을 회전해 교선 전체를 얻는 과정, 평면 사이 각과 넓이 배율의 관계는 한국어 증명에 둔다. 계산 모형에서도 두 구 방정식을 만족하는 실제 교점 하나와 정사영 배율을 별도로 점검했다. 공간도형에서 정답까지 한 정리로 형식화한 것은 아니다.",
+      "assumptions": "코드는 구의 반지름, 절단 높이, 두 현의 길이를 원문에서 읽는다. $AB$가 지름인 경우만 계산한다. 좌우 두 배치와 교점 하나를 정확히 검산하고 두 다른 식으로 교선 반지름을 구한다. 모든 교점을 얻는 회전 논증과 정사영 넓이 법칙은 한국어 증명에서 확인한다.",
+      "exact_math_answer": "223",
+      "stored_answer_value": "$223$",
+      "official_choice_comparison": {
+        "odd": {
+          "computed_choice_or_value": [
+            223
+          ],
+          "official_answer": 223,
+          "status": "passed"
+        },
+        "even": {
+          "computed_choice_or_value": [
+            223
+          ],
+          "official_answer": 223,
+          "status": "passed"
+        }
+      },
+      "sympy_module": "verification/sympy/geometry_sequence.py",
+      "sympy_checks": [
+        {
+          "name": "two_reflected_configurations",
+          "ok": true,
+          "detail": "C=(1,±2*sqrt(6),2*sqrt(5)), D=(1,±2*sqrt(6),-2*sqrt(5)); tangent radius=2*sqrt(6)"
+        },
+        {
+          "name": "nondegenerate_circle_and_witness",
+          "ok": true,
+          "detail": "center-axis coordinate t=11*sqrt(5)/5, rho²=104/5; explicit point X=K+rho E"
+        },
+        {
+          "name": "independent_axial_radius",
+          "ok": true,
+          "detail": "R²-t²=104/5"
+        },
+        {
+          "name": "projection_and_reduced_fraction",
+          "ok": true,
+          "detail": "|cos(theta)|=2/3, A/pi=208/15, gcd=1"
+        }
+      ],
+      "sympy_evidence": {
+        "radius_sq": "104/5",
+        "tangent_radius_sq": "24",
+        "projected_area_over_pi": "208/15",
+        "cosine": "2/3",
+        "axis_coordinate": "11*sqrt(5)/5",
+        "center_D": "(1, 2*sqrt(6), -2*sqrt(5))",
+        "positive_point_on_both_spheres": "(11/15 + 8*sqrt(195)/25, -2*sqrt(130)/25 + 22*sqrt(6)/15, -22*sqrt(5)/15)"
+      },
+      "mutation_checks": [
+        {
+          "outcome": "recomputed",
+          "expected_outcome": "recomputed",
+          "reason": "현이 달라지면 r=5, rho^2=775/36이 되어 새 답은 829이다.",
+          "answer": "829"
+        },
+        {
+          "outcome": "unknown",
+          "expected_outcome": "unknown",
+          "reason": "AB=9는 절단원의 지름이 아니므로 지름 기준 좌표 모형 밖이다.",
+          "answer": null
+        }
+      ],
+      "primary_theorems": [
+        {
+          "name": "CSATAudit.Geometry.point_coordinates30",
+          "module": "Geometry",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "native": false
+        },
+        {
+          "name": "CSATAudit.Geometry.center_and_radius30",
+          "module": "Geometry",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "native": false
+        },
+        {
+          "name": "CSATAudit.Geometry.intersection_plane30",
+          "module": "Geometry",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "native": false
+        },
+        {
+          "name": "CSATAudit.Geometry.circle_radius_squared30",
+          "module": "Geometry",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "native": false
+        },
+        {
+          "name": "CSATAudit.Geometry.circle_is_nondegenerate30",
+          "module": "Geometry",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "native": false
+        },
+        {
+          "name": "CSATAudit.Geometry.projected_area_coefficient30",
+          "module": "Geometry",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "native": false
+        },
+        {
+          "name": "CSATAudit.Geometry.reduced_fraction30",
+          "module": "Geometry",
+          "axioms": [
+            "propext"
+          ],
+          "native": false
+        },
+        {
+          "name": "CSAT2027.StageTwoGeometry.common_circle_shortcut",
+          "module": "GeometrySequence",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "native": false
+        }
+      ],
+      "supporting_lemmas": [],
+      "alternatives_claims": [
+        {
+          "id": "alt-GEO-30-1",
+          "title": "교선의 평면을 구하고 원점까지의 거리 계산하기",
+          "claim": "두 구의 방정식 차에서 교선 평면 x + 2√6 y - 2√5 z = 33을 얻고, 원점에서 평면까지 거리의 제곱 d²=121/5로부터 ρ²=45-121/5=104/5 및 정사영 답 223을 계산한다.",
+          "scope": "partial",
+          "lean_theorems": [
+            "q30_plane_distance_squared",
+            "CSATAudit.Geometry.intersection_plane30",
+            "CSATAudit.Geometry.circle_radius_squared30"
+          ],
+          "sympy_check": {
+            "claim_verified": true,
+            "d_sq": "121/5",
+            "rho_sq": "104/5",
+            "area_over_pi": "208/15",
+            "answer": 223
+          },
+          "status": "passed"
+        }
+      ],
+      "fraction_checks": null,
+      "dependency_hash": "cc1ef21e5a0f40ccf17b5d01ac916065ea75319c88f1f27486343edb3d9cb99d",
+      "dependencies": {
+        "item_data_sha256": "9d094e8fcb35a1e0b49f7f133244f1b76d138dd1270593b8167dd9a65f60d1ac",
+        "params_sha256": "ee1785309829279456e13b56c858862a78b39ed7a356534f20b32d6ba4293810",
+        "sympy_code": {
+          "runner.py": "4f9c43853a93e38d9c979609e847b5f154e159e73dd74d8c7429d5684f3789f6",
+          "geometry_sequence.py": "801b1419d1eb0d21ccac02dcf9ec8edcc3488aca8c5a5ee25a5f620f105ce70c",
+          "alternatives.py": "62af4bfe1846a18d8d1c44ebcb374acfc88c24cde44b8a1a9ed5f673685fe25f"
+        },
+        "lean_modules": {
+          "Geometry": "0d5e4ef994bea63b993109dc76335712ecb3f3a9e7f4debdad4d4f109a9a9e29",
+          "GeometrySequence": "a4b4fc84dd6ece0d675b08990182106df801ca11a175ef47f31227aa351dc05d",
+          "TwoAlternatives": "7b670805f3ec78f68c6f36924c942b09d8c5a281e16c0dbb0d032a24d9cd7587"
+        }
+      },
+      "cli_verify_cmd": "uv run csat-math verify --year 2027 --item GEO-30",
+      "status": "passed",
+      "verified_at": "2026-11-30T09:10:12.212253+00:00",
+      "integrity_sha256": "5639c7f3d91df5d19eb69bffc9a045388a1d14ff4a1d6aea8edc9593eb3ab39b"
+    }
+  },
+  "alternatives_claims": [
+    {
+      "id": "alt-COM-13-1",
+      "title": "적분값이 가장 작아지는 높이를 찾기",
+      "claim": "적분 구간 [0, 2]에서 임의의 상수 c에 대해 g(c)의 최솟값은 중점 높이 f(1)에서 달성되며, ㄷ의 f(x)=x²(x-4)에서 g(-3)=9/2가 유일한 최솟값이다.",
+      "scope": "model_to_answer",
+      "lean_theorems": [
+        "CSAT2027.RoundTwo.CommonA.q13_midpoint_equality_iff",
+        "CSAT2027.RoundTwo.CommonA.q13_c_all_heights",
+        "CSAT2027.RoundTwo.CommonA.q13_c_false"
+      ],
+      "sympy_check": {
+        "claim_verified": true,
+        "min_height": "-3",
+        "min_integral": "9/2",
+        "base_answer": "ㄱ, ㄴ"
+      },
+      "status": "passed",
+      "item_id": "COM-13"
+    },
+    {
+      "id": "alt-COM-14-1",
+      "title": "밑에 관계없이 정해지는 교점과 일차식 이용하기",
+      "claim": "밑 a에 관계없이 진수가 1인 점 P(5,1)과 Q(3,2)의 선형 관계와 무게중심 조건으로 R(3/2, 8) 및 a^6=7/2를 도출한다.",
+      "scope": "partial",
+      "lean_theorems": [
+        "CSAT2027.Common.q14_centroid_algebra",
+        "CSAT2027.Common.q14_power_algebra"
+      ],
+      "sympy_check": {
+        "claim_verified": true,
+        "Q": [
+          "-1",
+          "2"
+        ],
+        "R": [
+          "3/2",
+          "8"
+        ],
+        "a_pow_6": "7/2"
+      },
+      "status": "passed",
+      "item_id": "COM-14"
+    },
+    {
+      "id": "alt-COM-15-1",
+      "title": "합성한 다항식의 근에서 부호 변화 조사하기",
+      "claim": "합성 다항식 f(x²)=x²(x²-1)(x²-4)의 단순근 ±1, ±2에서 부호가 바뀌므로 불연속점은 4개이며 세 번째 불연속점 x=1에서 g(1)=4, 합 8을 얻는다.",
+      "scope": "partial",
+      "lean_theorems": [
+        "CSAT2027.Common.q15_factor",
+        "CSAT2027.Common.q15_composite_formula",
+        "CSAT2027.Common.q15_values"
+      ],
+      "sympy_check": {
+        "claim_verified": true,
+        "discontinuities": [
+          "-2",
+          "-1",
+          "1",
+          "2"
+        ],
+        "answer": "8"
+      },
+      "status": "passed",
+      "item_id": "COM-15"
+    },
+    {
+      "id": "alt-COM-20-1",
+      "title": "미적분으로 두 교점의 점대칭 보이기",
+      "claim": "도함수 f'(x)와 변곡점 대칭 또는 할선 기울기 식으로부터 두 교점의 중점이 (b, 0)임을 보여 d=5/6, 6(p+q+h(9))=169를 얻는다.",
+      "scope": "model_to_answer",
+      "lean_theorems": [
+        "CSAT2027.StageTwoGeometry.centered_sine_pair",
+        "CSAT2027.StageTwoGeometry.sine_parabola_from_intersections"
+      ],
+      "sympy_check": {
+        "claim_verified": true,
+        "d": "5/6",
+        "a_over_b": "10/3",
+        "answer": "169"
+      },
+      "status": "passed",
+      "item_id": "COM-20"
+    },
+    {
+      "id": "alt-COM-21-1",
+      "title": "극댓값·극솟값의 부호를 대칭으로 바꿔 한 경우만 계산하기",
+      "claim": "극댓값·극솟값의 부호 대칭 변환으로 두 개형을 비교하면 a>0 조건이 극소>0 개형만 허용하며 f(5)=135가 유일하게 결정된다.",
+      "scope": "partial",
+      "lean_theorems": [
+        "RoundTwoAdvanced.q21_normalized_halfline_extrema",
+        "CSAT2027.Common.q21_excludes_positive_minimum",
+        "CSAT2027.Common.q21_negative_maximum_parameters"
+      ],
+      "sympy_check": {
+        "claim_verified": true,
+        "switch": "1",
+        "answer": "135"
+      },
+      "status": "passed",
+      "item_id": "COM-21"
+    },
+    {
+      "id": "alt-COM-22-1",
+      "title": "이웃한 두 항의 곱의 역수 구하기",
+      "claim": "이웃한 두 항 곱의 역수 b_n=1/(a_n a_{n+1})도 주기 3을 가지므로 40항 합은 13주기(15/2) + 첫 항의 역수곱(1/2) = 98로 계산된다.",
+      "scope": "model_to_answer",
+      "lean_theorems": [
+        "CSAT2027.Common.q22_original_model",
+        "CSAT2027.Common.q22_recip_sum_forty"
+      ],
+      "sympy_check": {
+        "claim_verified": true,
+        "period_sum": "15/2",
+        "total": "98"
+      },
+      "status": "passed",
+      "item_id": "COM-22"
+    },
+    {
+      "id": "alt-PROB-28-1",
+      "title": "1을 기준으로 틈을 세기",
+      "claim": "1 세 장과 2, 4 배치에서 틈 5곳에 1/2 두 장을 1개 그룹 또는 2개 그룹으로 나누어 배치하면 (C(5,1)+C(5,2)×2)×... = 800이 된다.",
+      "scope": "model_to_answer",
+      "lean_theorems": [
+        "CSATAudit.Probability.gap_count_arithmetic28",
+        "CSATAudit.Probability.accepted_count28",
+        "RoundTwo.Cards.complete_for_original_counts"
+      ],
+      "sympy_check": {
+        "claim_verified": true,
+        "gap_count_sum": 800
+      },
+      "status": "passed",
+      "item_id": "PROB-28"
+    },
+    {
+      "id": "alt-PROB-29-1",
+      "title": "가운데 값을 빼서 기댓값 구하기",
+      "claim": "X²의 세 값 k², 4k², 9k²에서 가운데 값 4k²를 빼면 E(X²)=4k²+(-3k²)·2a+5k²·2a²=k²(10a²-6a+4)=1이 되어 b 소거 없이 최댓값 10/31을 얻는다.",
+      "scope": "model_to_answer",
+      "lean_theorems": [
+        "CSATAudit.Probability.second_moment_formula29",
+        "CSATAudit.Probability.variance_eq_one29",
+        "CSATAudit.Probability.upper_bound29"
+      ],
+      "sympy_check": {
+        "claim_verified": true,
+        "a_opt": "3/10",
+        "k_sq_max": "10/31",
+        "answer": 41
+      },
+      "status": "passed",
+      "item_id": "PROB-29"
+    },
+    {
+      "id": "alt-PROB-30-1",
+      "title": "다항식의 지수에 사건 발생 횟수를 기록하기",
+      "claim": "생성다항식 P(t)=4+12t+4t² 및 6이 포함된 경우 Q(t)=2t+7t²+t³의 세제곱 [t⁴] 계수 비율 1680/2808 = 7/8로 p+q=15를 얻는다.",
+      "scope": "model_to_answer",
+      "lean_theorems": [
+        "CSATAudit.Probability.sample_space_count30",
+        "CSATAudit.Probability.denominator_count30",
+        "CSATAudit.Probability.numerator_count30",
+        "CSATAudit.Probability.conditional_ratio30"
+      ],
+      "sympy_check": {
+        "claim_verified": true,
+        "P(t)": "6*t**2 + 12*t + 2",
+        "Q(t)": "4*t**2 + 6*t",
+        "prob": "2/13",
+        "answer": 15
+      },
+      "status": "passed",
+      "item_id": "PROB-30"
+    },
+    {
+      "id": "alt-CALC-28-1",
+      "title": "곡선과 기울기 1인 직선의 접점으로 보기",
+      "claim": "y=x-g(x)의 역함수 관계에서 직선 y=x+1/b와 곡선 y=f(x)가 u=bt=1에서 접할 때 a=e, b=e^{-1}/1 또는 관계식을 얻고 (e+1)(e-2)/(2(e-1))을 계산한다.",
+      "scope": "partial",
+      "lean_theorems": [
+        "ExamCalculus.q28_parameters_from_contact",
+        "ExamCalculus.q28_rational_value"
+      ],
+      "sympy_check": {
+        "claim_verified": true,
+        "a": "E",
+        "b": "2*exp(-1)",
+        "answer": "(-exp(2) + 2 + E)/(2 - 2*E)"
+      },
+      "status": "passed",
+      "item_id": "CALC-28"
+    },
+    {
+      "id": "alt-CALC-29-1",
+      "title": "두 인수의 부호로 경우 나누기",
+      "claim": "두 인수 (a_n-1)과 (a_{n+1}+1)의 부호가 교대로 달라지는 자연수 k는 극한이 [-1, 1] 경계에 걸리는 k=5, 7뿐이며 합은 12이다.",
+      "scope": "model_to_answer",
+      "lean_theorems": [
+        "RoundTwoAdvanced.q29_full_series_from_tail",
+        "RoundTwoAdvanced.q29_full_series_original"
+      ],
+      "sympy_check": {
+        "claim_verified": true,
+        "hits": [
+          5,
+          7
+        ],
+        "answer": 12
+      },
+      "status": "passed",
+      "item_id": "CALC-29"
+    },
+    {
+      "id": "alt-CALC-30-1",
+      "title": "π의 양쪽을 짝지어 적분의 부호 구하기",
+      "claim": "x=π 대칭을 이용해 ∫_0^{2π} x f(x) dx = ∫_0^π (2π-2x) f(x) dx 형태로 부호를 판정하고, 0≤x≤π에서 구한 구간별 부호 (1,-1,1,1)로 90α=75를 계산한다.",
+      "scope": "partial",
+      "lean_theorems": [
+        "q30_glued_join",
+        "ExamCalculus.q30_sign_selection",
+        "ExamCalculus.q30_moment_arithmetic",
+        "ExamCalculus.q30_value_after_moment_reduction"
+      ],
+      "sympy_check": {
+        "claim_verified": true,
+        "quarter": "5/18",
+        "answer": "75"
+      },
+      "status": "passed",
+      "item_id": "CALC-30"
+    },
+    {
+      "id": "alt-GEO-28-1",
+      "title": "두 제곱항으로 최솟값 증명하기",
+      "claim": "제곱항 항등식 5((x-1)²+y²) = ((x-1)+2y)² + (2(x-1)-y)²에서 선형 제약 (x-1)+2y ≥ 9로부터 최솟값 76/5 및 등호 조건을 직접 증명한다.",
+      "scope": "partial",
+      "lean_theorems": [
+        "CSATAudit.Geometry.minimum_bound28",
+        "CSATAudit.Geometry.minimum_attained28",
+        "CSATAudit.Geometry.global_minimum28",
+        "CSATAudit.Geometry.answer28"
+      ],
+      "sympy_check": {
+        "claim_verified": true,
+        "min": "76/5",
+        "max": "24",
+        "answer": "196/5"
+      },
+      "status": "passed",
+      "item_id": "GEO-28"
+    },
+    {
+      "id": "alt-GEO-29-1",
+      "title": "주어진 범위로 거리 차의 부호부터 정하기",
+      "claim": "주어진 범위 AF < 2p로부터 t=BF > s=AF를 먼저 확정해 거리 차의 부호를 결정한 뒤 2a=(t-s)와 점근선 거리로 삼각형 둘레 45를 구한다.",
+      "scope": "partial",
+      "lean_theorems": [
+        "CSATAudit.Geometry.focal_ratio29",
+        "CSATAudit.Geometry.parameter29",
+        "CSATAudit.Geometry.scale_and_perimeter29"
+      ],
+      "sympy_check": {
+        "claim_verified": true,
+        "t_over_s": "8/5",
+        "perimeter": "45"
+      },
+      "status": "passed",
+      "item_id": "GEO-29"
+    },
+    {
+      "id": "alt-GEO-29-2",
+      "title": "두 직선의 수직 관계로 둘레 구하기",
+      "claim": "이등변삼각형 ABF의 변의 비 5:5:8에서 직선 BF와 점근선 l이 수직임을 보여 수선의 발과 둘레 45를 직접 계산한다.",
+      "scope": "partial",
+      "lean_theorems": [
+        "CSAT2027.StageTwoGeometry.focal_asymptote_perimeter"
+      ],
+      "sympy_check": {
+        "claim_verified": true,
+        "slope_bf": "-3/4",
+        "slope_asym": "4/3",
+        "perimeter": "45"
+      },
+      "status": "passed",
+      "item_id": "GEO-29"
+    },
+    {
+      "id": "alt-GEO-30-1",
+      "title": "교선의 평면을 구하고 원점까지의 거리 계산하기",
+      "claim": "두 구의 방정식 차에서 교선 평면 x + 2√6 y - 2√5 z = 33을 얻고, 원점에서 평면까지 거리의 제곱 d²=121/5로부터 ρ²=45-121/5=104/5 및 정사영 답 223을 계산한다.",
+      "scope": "partial",
+      "lean_theorems": [
+        "q30_plane_distance_squared",
+        "CSATAudit.Geometry.intersection_plane30",
+        "CSATAudit.Geometry.circle_radius_squared30"
+      ],
+      "sympy_check": {
+        "claim_verified": true,
+        "d_sq": "121/5",
+        "rho_sq": "104/5",
+        "area_over_pi": "208/15",
+        "answer": 223
+      },
+      "status": "passed",
+      "item_id": "GEO-30"
+    }
+  ]
+}

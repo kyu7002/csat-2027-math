@@ -1,0 +1,63 @@
+{
+  "item_id": "PROB-30",
+  "full_id": "CSAT-2027-MATH-PROB-30",
+  "module": "probability",
+  "formal_class": "model_to_answer",
+  "primary_theorems": [
+    "CSATAudit.Probability.number_of_draws30",
+    "CSATAudit.Probability.draws_are_distinct30",
+    "CSATAudit.Probability.generated_draws_are_valid30",
+    "CSATAudit.Probability.sorted_draw_completeness30",
+    "CSATAudit.Probability.sample_space_count30",
+    "CSATAudit.Probability.denominator_count30",
+    "CSATAudit.Probability.numerator_count30",
+    "CSATAudit.Probability.conditional_ratio30",
+    "CSATAudit.Probability.reduced_fraction30"
+  ],
+  "supporting_lemmas": [],
+  "formal_from": "세 장의 부분집합과 세 시행의 곱표본공간에서 두 사건과 분자의 6 포함 여부를 판정한다.",
+  "formal_new": "기존 전수 계수 정리를 재사용하고 독립적인 20개 교차표에서 8,000개 결과와 비교했다.",
+  "formal_gap": "복원 추출을 등확률인 순서 있는 세 시행으로 옮기는 근거는 한국어로 설명한다.",
+  "model_limits": "한 시행에서는 비복원으로, 시행 사이에는 복원하여 센다.",
+  "model_inputs": {
+    "low": 1,
+    "high": 6,
+    "size": 6,
+    "pick": 3,
+    "mod": 3,
+    "cut": 5,
+    "repeat": 3,
+    "target": 4,
+    "marked": 6
+  },
+  "numeric_result": "15",
+  "anchor": {
+    "path": "den",
+    "expected": "2808",
+    "wrong": "2807"
+  },
+  "mutation": {
+    "patch": {
+      "target": 5
+    },
+    "outcome": "recomputed",
+    "answer": "11",
+    "reason": "기여도 합 5에 맞는 추출을 다시 센다."
+  },
+  "extra_mutations": [],
+  "alternatives": [
+    {
+      "id": "alt-PROB-30-1",
+      "title": "다항식의 지수에 사건 발생 횟수를 기록하기",
+      "claim": "생성다항식 P(t)=4+12t+4t² 및 6이 포함된 경우 Q(t)=2t+7t²+t³의 세제곱 [t⁴] 계수 비율 1680/2808 = 7/8로 p+q=15를 얻는다.",
+      "scope": "model_to_answer",
+      "lean_theorems": [
+        "CSATAudit.Probability.sample_space_count30",
+        "CSATAudit.Probability.denominator_count30",
+        "CSATAudit.Probability.numerator_count30",
+        "CSATAudit.Probability.conditional_ratio30"
+      ],
+      "sympy_check": "alt-PROB-30-1"
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "item_id": "COM-12",
+  "full_id": "CSAT-2027-MATH-COM-12",
+  "module": "probability",
+  "formal_class": "model_to_answer",
+  "primary_theorems": [
+    "CSAT2027.Common.q12_sum_three",
+    "CSAT2027.Common.q12_sum_four",
+    "CSAT2027.Common.q12_sum_eight",
+    "CSAT2027.Common.q12_parameters",
+    "CSAT2027.Common.q12_original_model",
+    "CSAT2027.Common.q12_solution_exists"
+  ],
+  "supporting_lemmas": [],
+  "formal_from": "첫째항과 공차로 나타낸 수열에서 절댓값과 부분합 조건을 그대로 가정한다.",
+  "formal_new": "기존 부분합 모형 정리와 부호 계산을 이번 입력에 다시 연결했다.",
+  "formal_gap": "수열을 일반항과 부분합으로 옮긴 대응은 원문과 대조했다.",
+  "model_limits": "해당 등차수열 문형의 첨자와 부분합의 차를 읽는다.",
+  "model_inputs": {
+    "left": 3,
+    "right": 8,
+    "early": 3,
+    "late": 8,
+    "gap": 15,
+    "target": 4
+  },
+  "numeric_result": "72",
+  "anchor": {
+    "path": "first",
+    "expected": "27",
+    "wrong": "26"
+  },
+  "mutation": {
+    "patch": {
+      "gap": 20
+    },
+    "outcome": "recomputed",
+    "answer": "96",
+    "reason": "다섯 항의 합이 달라져 공차와 첫 네 항의 합이 달라진다."
+  },
+  "extra_mutations": [],
+  "alternatives": []
+}

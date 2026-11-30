@@ -1,0 +1,72 @@
+{
+  "item_id": "GEO-29",
+  "full_id": "CSAT-2027-MATH-GEO-29",
+  "module": "geometry_sequence",
+  "formal_class": "partial",
+  "primary_theorems": [
+    "CSATAudit.Geometry.focal_ratio29",
+    "CSATAudit.Geometry.parameter29",
+    "CSATAudit.Geometry.extra_condition_is_redundant29",
+    "CSATAudit.Geometry.scale_and_perimeter29",
+    "CSATAudit.Geometry.numerical_witness29",
+    "CSAT2027.StageTwoGeometry.focal_asymptote_perimeter"
+  ],
+  "supporting_lemmas": [],
+  "formal_from": "기존 Lean은 꼭짓점 조건을 $4(s-|s-t|)=t$로 옮긴 뒤 $\\frac{t}{s}=\\frac{8}{5}$임을 증명한다. 원문의 거리 조건에서 이미 정리한 점근선 거리 $\\frac{15p}{8}$을 가정해 $p=8$과 둘레 $45$도 증명한다. 또 $p=8$인 좌표 값들이 관련 식을 만족함을 확인한다.",
+  "formal_new": "새 focal_asymptote_perimeter는 $B=(0,0),\\ A=(s,0),\\ F=(x,y),\\ y<0,\\ s>0$과 $BF=\\frac{8s}{5},\\ AF=s$의 제곱식에서 $x=\\frac{32s}{25},\\ y=-\\frac{24s}{25}$를 보인다. 따라서 $3x+4y=0$이고, 둘레 $2s+\\frac{8s}{5}$는 기울기가 양수인 점근선 $4x-3y-2s=0$까지의 거리의 세 배이다.",
+  "formal_gap": "준선에서 $AB=AF$를 얻는 포물선의 정의, 쌍곡선의 두 꼭짓점과 $BC=c-a$의 대응, 새 좌표에서 $H=(\\frac{s}{2},0)$이며 기울기가 양수인 점근선의 식이 $4x-3y-2s=0$이라는 기하학적 연결은 한국어로 증명했다. 이들 도형 정의를 Lean 하나의 원문 모형에 모두 옮기지는 않았다.",
+  "model_limits": "코드는 꼭짓점 거리의 배수, 점근선까지의 거리, $AF$의 상한을 원문에서 읽는다. 삼각형을 $AB=1$로 맞추어 거리비를 구한 뒤 원래 크기를 복원하고 실제 포물선 좌표를 검산한다. 준선·초점·꼭짓점의 의미는 문항별로 옮긴 기하 모형에 포함한다.",
+  "model_inputs": {
+    "factor": 8,
+    "distance": 15,
+    "upper": 2
+  },
+  "numeric_result": "45",
+  "anchor": {
+    "path": "slope_asymptote",
+    "expected": "4/3",
+    "wrong": "3/4"
+  },
+  "mutation": {
+    "patch": {
+      "distance": 12
+    },
+    "outcome": "recomputed",
+    "answer": "36",
+    "reason": "둘레가 주어진 거리의 3배이므로 3×12=36이다."
+  },
+  "extra_mutations": [
+    {
+      "patch": {
+        "factor": 6
+      },
+      "outcome": "recomputed",
+      "answer": "840/(3*sqrt(7)+5*sqrt(3))",
+      "reason": "BF/AF=3/2에서는 BF와 점근선이 수직이 아니며 점과 직선 사이 거리 공식으로 둘레를 재계산한다."
+    }
+  ],
+  "alternatives": [
+    {
+      "id": "alt-GEO-29-1",
+      "title": "주어진 범위로 거리 차의 부호부터 정하기",
+      "claim": "주어진 범위 AF < 2p로부터 t=BF > s=AF를 먼저 확정해 거리 차의 부호를 결정한 뒤 2a=(t-s)와 점근선 거리로 삼각형 둘레 45를 구한다.",
+      "scope": "partial",
+      "lean_theorems": [
+        "CSATAudit.Geometry.focal_ratio29",
+        "CSATAudit.Geometry.parameter29",
+        "CSATAudit.Geometry.scale_and_perimeter29"
+      ],
+      "sympy_check": "alt-GEO-29-1"
+    },
+    {
+      "id": "alt-GEO-29-2",
+      "title": "두 직선의 수직 관계로 둘레 구하기",
+      "claim": "이등변삼각형 ABF의 변의 비 5:5:8에서 직선 BF와 점근선 l이 수직임을 보여 수선의 발과 둘레 45를 직접 계산한다.",
+      "scope": "partial",
+      "lean_theorems": [
+        "CSAT2027.StageTwoGeometry.focal_asymptote_perimeter"
+      ],
+      "sympy_check": "alt-GEO-29-2"
+    }
+  ]
+}

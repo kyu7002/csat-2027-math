@@ -1,0 +1,123 @@
+{
+  "exam_year": 2026,
+  "exam_name": "2026학년도 대학수학능력시험 수학 영역",
+  "short_title": "2026학년도 대학수학능력시험",
+  "subtitle": "기출 문항 해설",
+  "author": "CSAT Math Open Edition",
+  "running_header": "2026학년도 대학수학능력시험",
+  "id_prefix": "CSAT-2026-MATH-",
+  "canonical_form": "odd",
+  "data_file": "data/years/2026.json",
+  "output_prefix": "csat-2026",
+  "curriculum": {
+    "revision": 2015,
+    "catalog": "data/curriculum/standards_2015.csv",
+    "core_subjects": {
+      "COM": [
+        "수학Ⅰ",
+        "수학Ⅱ"
+      ],
+      "PROB": [
+        "확률과 통계"
+      ],
+      "CALC": [
+        "미적분"
+      ],
+      "GEO": [
+        "기하"
+      ]
+    },
+    "section_points": {
+      "COM": 74,
+      "PROB": 26,
+      "CALC": 26,
+      "GEO": 26
+    },
+    "expected_standards_count": 213,
+    "expected_verified_standards_count": 6
+  },
+  "sections": [
+    {
+      "code": "COM",
+      "name": "공통",
+      "start_number": 1,
+      "end_number": 22
+    },
+    {
+      "code": "PROB",
+      "name": "확률과 통계",
+      "start_number": 23,
+      "end_number": 30
+    },
+    {
+      "code": "CALC",
+      "name": "미적분",
+      "start_number": 23,
+      "end_number": 30
+    },
+    {
+      "code": "GEO",
+      "name": "기하",
+      "start_number": 23,
+      "end_number": 30
+    }
+  ],
+  "source_document": {
+    "official_page_url": "https://www.ebsi.co.kr/ebs/xip/xipa/retrieveSCVMainInfo.ebs?irecord=202511133&targetCd=D300",
+    "question_pdf_url": null,
+    "answer_pdf_url": null,
+    "question_pdf": "26DaeSuneung_2a.pdf",
+    "key_pdf": "26DaeSuneung_2.pdf",
+    "even_page_offset": 20,
+    "pdf_viewer_mode": "external_link_only",
+    "allowed_external_prefixes": [
+      "https://www.ebsi.co.kr/",
+      "https://www.suneung.re.kr/",
+      "https://kyu7002.github.io/csat-2027-math/"
+    ]
+  },
+  "comparison_year": null,
+  "verification": {
+    "enabled": false,
+    "manifest": null,
+    "params_dir": null,
+    "lean_receipt": null
+  },
+  "overview": {
+    "front_paragraphs": [
+      "홀수형 문제지의 공통 22문항과 선택과목별 8문항을 모두 실었다. 실제 시험에서는 공통 22문항과 자신이 선택한 과목의 8문항을 푼다. 만점은 100점이다.",
+      "이 공개판은 학년도 설정 파일(`configs/years/2026.json`)과 공통 템플릿으로 조판한 2026학년도 수능 수학 기출 해설이다."
+    ],
+    "general_paragraphs": [
+      "2026학년도 대학수학능력시험 수학 영역 46문항의 성취기준, 첫 단서, 기본 풀이와 정답률 메타데이터를 수록했다. 각 문항의 원문 시험지는 공식 기출 자료 링크에서 확인할 수 있다."
+    ],
+    "has_comparison_table": false,
+    "comparison_notes": [
+      "각 해설의 난도는 기본 공식만으로 풀리면 ‘하’, 다른 조건을 한 번 더 써야 하면 ‘중’, 여러 조건을 종합해야 하면 ‘상’으로 보았다."
+    ],
+    "area_paragraphs": {
+      "COM": [
+        "공통 과목(수학Ⅰ·수학Ⅱ) 1번~22번 문항 해설이다."
+      ],
+      "PROB": [
+        "선택과목 확률과 통계 23번~30번 문항 해설이다."
+      ],
+      "CALC": [
+        "선택과목 미적분 23번~30번 문항 해설이다."
+      ],
+      "GEO": [
+        "선택과목 기하 23번~30번 문항 해설이다."
+      ]
+    },
+    "rate_tables": {}
+  },
+  "print_layout": {
+    "two_column": true,
+    "keep_stem_with_basic": [],
+    "spread_methods": [],
+    "separate_tail_methods": [],
+    "across_column_methods": [],
+    "sentence_step_splits": [],
+    "line_keep_rules": {}
+  }
+}

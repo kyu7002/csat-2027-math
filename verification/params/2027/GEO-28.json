@@ -1,0 +1,61 @@
+{
+  "item_id": "GEO-28",
+  "full_id": "CSAT-2027-MATH-GEO-28",
+  "module": "probability",
+  "formal_class": "partial",
+  "primary_theorems": [
+    "CSATAudit.Geometry.parameter_region28",
+    "CSATAudit.Geometry.inner_product_condition28",
+    "CSATAudit.Geometry.objective_identity28",
+    "CSATAudit.Geometry.minimum_bound28",
+    "CSATAudit.Geometry.maximum_bound28",
+    "CSATAudit.Geometry.minimum_attained28",
+    "CSATAudit.Geometry.maximum_attained28",
+    "CSATAudit.Geometry.global_minimum28",
+    "CSATAudit.Geometry.global_maximum28",
+    "CSATAudit.Geometry.answer28"
+  ],
+  "supporting_lemmas": [],
+  "formal_from": "기존 정리는 좌표화한 벡터·선분 제약에서 상하한과 달성점을 다룬다.",
+  "formal_new": "이번에는 영역의 세 꼭짓점을 선분 매개변수와 대조했다.",
+  "formal_gap": "원문의 길이 조건에서 좌표축을 골라 $O,B,A$를 위 좌표에 놓는 등거리변환은 Lean 밖에서 정당화했다.",
+  "model_limits": "반평면·두 선분의 교집합과 수선의 발이 선분 위에 있는지 따로 검사한다.",
+  "model_inputs": {
+    "hyp": 2,
+    "rad": 2,
+    "side": 2,
+    "scale": 2,
+    "weight": 2,
+    "cut": 16
+  },
+  "numeric_result": "196/5",
+  "anchor": {
+    "path": "minimum",
+    "expected": "76/5",
+    "wrong": "77/5"
+  },
+  "mutation": {
+    "patch": {
+      "cut": 19
+    },
+    "outcome": "failed",
+    "answer": "181/4",
+    "reason": "수선의 발이 가능 영역 밖이므로 기존 min_attained 검사가 실패한다."
+  },
+  "extra_mutations": [],
+  "alternatives": [
+    {
+      "id": "alt-GEO-28-1",
+      "title": "두 제곱항으로 최솟값 증명하기",
+      "claim": "제곱항 항등식 5((x-1)²+y²) = ((x-1)+2y)² + (2(x-1)-y)²에서 선형 제약 (x-1)+2y ≥ 9로부터 최솟값 76/5 및 등호 조건을 직접 증명한다.",
+      "scope": "partial",
+      "lean_theorems": [
+        "CSATAudit.Geometry.minimum_bound28",
+        "CSATAudit.Geometry.minimum_attained28",
+        "CSATAudit.Geometry.global_minimum28",
+        "CSATAudit.Geometry.answer28"
+      ],
+      "sympy_check": "alt-GEO-28-1"
+    }
+  ]
+}

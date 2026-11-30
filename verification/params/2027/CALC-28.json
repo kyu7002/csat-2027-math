@@ -1,0 +1,50 @@
+{
+  "item_id": "CALC-28",
+  "full_id": "CSAT-2027-MATH-CALC-28",
+  "module": "advanced",
+  "formal_class": "partial",
+  "primary_theorems": [
+    "ExamCalculus.q28_parameters_from_contact",
+    "ExamCalculus.q28_rational_value"
+  ],
+  "supporting_lemmas": [],
+  "formal_from": "기존 Lean 정리는 $E>1,\\ b>0$이고 $a/(bE)=1/b,\\ k=2/b,\\ ak/E^2=1$이라고 가정한다. 이 식에서 $a=E,\\ b=2/E,\\ k=E$와 최종 유리식의 값을 도출한다. 여기서 $E$는 $e$에 대응한다.",
+  "formal_new": "이 문항에 새 Lean 정리는 추가하지 않았다. 계산기는 직접 구한 도함수의 부호를 결정하는 일차식 $1-u$, 양 끝에서의 극한, $f'$의 최솟값, $f(1/b)=k$와 $f(k)=k+1$을 기호 계산으로 대조했다.",
+  "formal_gap": "양의 해의 개수를 세는 원문의 조건에서 최댓값에 닿는다는 사실, 역함수의 양수 범위와 역함수의 미분 공식을 기존 Lean 정리의 세 대수식까지 잇는 증명은 아직 형식화하지 않았다. 풀이 본문에서 도함수의 부호와 양 끝의 극한으로 이 과정을 확인할 수 있다.",
+  "model_limits": "계산기는 원문의 양의 해 개수, $a$의 상한, 높이, $f(k)-k$와 미분값의 입력을 읽고 $ue^{-u}$의 최대 위치부터 매개변수를 계산한다. 모든 실수에 대한 역함수 관계와 중간값 정리에 따른 교점 개수 분류는 사람이 전사한 논리다. 해 개수가 하나가 아니거나 역함수 입력이 바뀌면 이 모형으로 답을 내지 않는다.",
+  "model_inputs": {
+    "bound": 2,
+    "height": 1,
+    "count": 1,
+    "kheight": 1,
+    "shift": 1,
+    "target": 1
+  },
+  "numeric_result": "(E+1)*(E-2)/(2*(E-1))",
+  "anchor": {
+    "path": "contact_u",
+    "expected": "1",
+    "wrong": "2"
+  },
+  "mutation": {
+    "patch": {
+      "bound": 1
+    },
+    "outcome": "unknown",
+    "reason": "양의 해가 하나일 때 a=e인데 상한 a<e가 이를 제외한다."
+  },
+  "extra_mutations": [],
+  "alternatives": [
+    {
+      "id": "alt-CALC-28-1",
+      "title": "곡선과 기울기 1인 직선의 접점으로 보기",
+      "claim": "y=x-g(x)의 역함수 관계에서 직선 y=x+1/b와 곡선 y=f(x)가 u=bt=1에서 접할 때 a=e, b=e^{-1}/1 또는 관계식을 얻고 (e+1)(e-2)/(2(e-1))을 계산한다.",
+      "scope": "partial",
+      "lean_theorems": [
+        "ExamCalculus.q28_parameters_from_contact",
+        "ExamCalculus.q28_rational_value"
+      ],
+      "sympy_check": "alt-CALC-28-1"
+    }
+  ]
+}

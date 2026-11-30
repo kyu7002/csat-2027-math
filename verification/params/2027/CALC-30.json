@@ -1,0 +1,53 @@
+{
+  "item_id": "CALC-30",
+  "full_id": "CSAT-2027-MATH-CALC-30",
+  "module": "advanced",
+  "formal_class": "partial",
+  "primary_theorems": [
+    "ExamCalculus.q30_sign_selection",
+    "ExamCalculus.q30_moment_arithmetic",
+    "ExamCalculus.q30_value_after_moment_reduction",
+    "q30_glued_join"
+  ],
+  "supporting_lemmas": [],
+  "formal_from": "기존 Lean은 네 구간에서 $q$의 적분이 같은 양수 $A$이고, 가운데 가중 적분의 양의 크기 $L,R$에 대하여 $L<R$이며, $s_3=-s_2$라고 가정한다. 두 부등식의 환원식에서 네 부호를 결정하고, 치환 후 원시함수의 끝점 산술값 $5/18$을 이용해 목표식 $75$를 도출한다. 별도 정리는 한 가지 전역 함수 예에서 $\\pi/2$의 접합이 미분가능함을 보인다.",
+  "formal_new": "이 문항에서 새 Lean 정리를 추가하지 않았다. 계산기는 원문에서 근호 속 계수와 두 부등호 및 최종 배수를 읽고 영점에서의 두 극한, 반사 대칭, 원시함수의 도함수와 끝점 차를 정확히 구한다. 네 구간의 가능한 16개 부호 조합에서 접합 조건과 적분 조건을 동시에 만족하는 조합을 찾았다.",
+  "formal_gap": "원문의 임의 함수 $f$가 각 열린구간에서 반드시 일정한 부호를 갖는다는 명제, 미분가능성에서 부호 연결을 얻는 과정, $L<R$을 이끄는 가중 적분 비교, 적분의 치환과 목표식 환원은 하나의 Lean 증명으로 이어지지 않았다. 접합점 하나의 형식 증명으로 가능한 모든 함수의 전역 미분가능성을 대신하지 않는다.",
+  "model_limits": "대칭점에서의 가중치 차이 $2(t-\\pi)<0$와 양의 구간 적분의 비교는 해설에서 증명하고 그 결과를 부호 판정식에 옮겼다. 계산기는 $q$의 양의 부분에서 필요한 극한, 대칭 항등식과 정적분 수치, 네 부호 조합을 확인한다. 한국어 부등식의 임의 변형에서 새로운 적분 비교를 자동 유도하지 않는다.",
+  "model_inputs": {
+    "coefficient": 3,
+    "area_sign": ">",
+    "moment_sign": ">",
+    "multiplier": 90
+  },
+  "numeric_result": "75",
+  "anchor": {
+    "path": "quarter_moment",
+    "expected": "5/18",
+    "wrong": "5/9"
+  },
+  "mutation": {
+    "patch": {
+      "moment_sign": "<"
+    },
+    "outcome": "recomputed",
+    "answer": "25",
+    "reason": "가중 적분의 부호가 바뀌어 둘째·셋째 구간의 부호가 뒤집힌다."
+  },
+  "extra_mutations": [],
+  "alternatives": [
+    {
+      "id": "alt-CALC-30-1",
+      "title": "π의 양쪽을 짝지어 적분의 부호 구하기",
+      "claim": "x=π 대칭을 이용해 ∫_0^{2π} x f(x) dx = ∫_0^π (2π-2x) f(x) dx 형태로 부호를 판정하고, 0≤x≤π에서 구한 구간별 부호 (1,-1,1,1)로 90α=75를 계산한다.",
+      "scope": "partial",
+      "lean_theorems": [
+        "q30_glued_join",
+        "ExamCalculus.q30_sign_selection",
+        "ExamCalculus.q30_moment_arithmetic",
+        "ExamCalculus.q30_value_after_moment_reduction"
+      ],
+      "sympy_check": "alt-CALC-30-1"
+    }
+  ]
+}

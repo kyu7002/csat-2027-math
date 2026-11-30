@@ -1,0 +1,54 @@
+{
+  "item_id": "PROB-29",
+  "full_id": "CSAT-2027-MATH-PROB-29",
+  "module": "probability",
+  "formal_class": "model_to_answer",
+  "primary_theorems": [
+    "CSATAudit.Probability.mean_zero29",
+    "CSATAudit.Probability.second_moment_formula29",
+    "CSATAudit.Probability.variance_eq_one29",
+    "CSATAudit.Probability.complete_square29",
+    "CSATAudit.Probability.upper_bound29",
+    "CSATAudit.Probability.upper_bound_attained29",
+    "CSATAudit.Probability.reduced_fraction29"
+  ],
+  "supporting_lemmas": [],
+  "formal_from": "대칭 확률표와 분산 조건을 부등식·유한합으로 나타낸 모형에서 상한과 이를 달성하는 분포를 확인한다.",
+  "formal_new": "기존 정리의 정의와 이번 분산 식을 대조했다. 별해의 가중치 정리는 정확한 대수 계산으로 확인했다.",
+  "formal_gap": "표에 적힌 여섯 확률을 유한합으로 옮긴 대응은 한국어로 확인한다.",
+  "model_limits": "대칭인 여섯 점의 표와 양수 k를 대상으로 한다.",
+  "model_inputs": {
+    "outer": 3,
+    "middle": 2,
+    "bound": 1
+  },
+  "numeric_result": "41",
+  "anchor": {
+    "path": "k_sq",
+    "expected": "10/31",
+    "wrong": "31/10"
+  },
+  "mutation": {
+    "patch": {
+      "outer": 4
+    },
+    "outcome": "recomputed",
+    "answer": "37",
+    "reason": "양 끝의 두 값을 ±4k로 바꾸어 상한을 다시 구한다."
+  },
+  "extra_mutations": [],
+  "alternatives": [
+    {
+      "id": "alt-PROB-29-1",
+      "title": "가운데 값을 빼서 기댓값 구하기",
+      "claim": "X²의 세 값 k², 4k², 9k²에서 가운데 값 4k²를 빼면 E(X²)=4k²+(-3k²)·2a+5k²·2a²=k²(10a²-6a+4)=1이 되어 b 소거 없이 최댓값 10/31을 얻는다.",
+      "scope": "model_to_answer",
+      "lean_theorems": [
+        "CSATAudit.Probability.second_moment_formula29",
+        "CSATAudit.Probability.variance_eq_one29",
+        "CSATAudit.Probability.upper_bound29"
+      ],
+      "sympy_check": "alt-PROB-29-1"
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+# Build & packaging artifacts
+dist/
+build/
+site/
+*.egg-info/
+
+# Python / uv
+.venv/
+__pycache__/
+*.py[cod]
+*.pyo
+.pytest_cache/
+.ruff_cache/
+
+# Lean / Lake
+.lake/
+verification/lean/.lake/
+*.olean
+*.ilean
+*.trace
+
+# Rendered / downloaded PDFs (keep repository clean of binaries/KICE PDFs)
+*.pdf
+
+# Temporary & OS files
+*.tmp
+*.bak
+*.log
+.DS_Store
+Thumbs.db
+.env
+.env.*

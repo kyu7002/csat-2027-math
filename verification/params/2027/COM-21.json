@@ -1,0 +1,55 @@
+{
+  "item_id": "COM-21",
+  "full_id": "CSAT-2027-MATH-COM-21",
+  "module": "advanced",
+  "formal_class": "partial",
+  "primary_theorems": [
+    "CSAT2027.Common.q21_negative_maximum_parameters",
+    "CSAT2027.Common.q21_excludes_positive_minimum",
+    "CSAT2027.Common.q21_remaining_branch_value",
+    "CSAT2027.Common.q21_reflected_candidate_data",
+    "CSAT2027.Common.q21_candidate_factorizations",
+    "RoundTwoAdvanced.q21_normalized_halfline_extrema",
+    "RoundTwoAdvanced.q21_center_coordinates",
+    "RoundTwoAdvanced.q21_shared_half_gap"
+  ],
+  "supporting_lemmas": [],
+  "formal_from": "기존 Lean은 $f(x)=(x-c)^3-3d^2(x-c)+h$와 $d>0$에서 시작한다. $M<0$인 경우 hmaxloc는 $c-d=-1$, hroot는 $f(2)=0$, hjump는 $-9d^2(h+2d^3)=36$을 가정한다. 이 가정에서 $c=-1/3,d=2/3,h=-259/27,f(5)=135$를 증명하며 반대쪽 개형에서는 양의 위치를 배제한다.",
+  "formal_new": "표준화한 삼차함수 $S(z)=z^3-3z$의 두 반직선에서 최댓값과 최솟값이 어디에서 달성되는지 순서와 등호를 함께 증명했다. 왼쪽 최댓값은 $-1\\le z\\le2$이면 $2$, 구간 밖이면 $S(z)$이다. 오른쪽 최솟값은 홀함수의 성질로 구한다. 중심형에서 $x=c+dz$를 대입해 $h+d^3S(z)$를 얻는 항등식과 공통 방정식의 양의 해 $d=2/3$도 별도 정리로 작성했다.",
+  "formal_gap": "최고차항의 계수가 1인 삼차함수에서 이 중심형을 택하는 과정, 양의 가로·세로 배율로 두 반직선의 극값 정리를 원함수에 적용하는 과정, 조각별 식에서 모든 도함수 영점과 경계의 좌우 미분계수를 구하는 과정은 하나의 Lean 정리로 연결되지 않았다. 따라서 hmaxloc·hroot·hjump는 기존 매개변수 정리의 가정으로 남는다. 위 한국어 해설은 각각을 (나)의 영점 집합과 (가)의 한쪽 미분계수에서 유도한다.",
+  "model_limits": "양의 미분계수 차가 생기는 두 개형과 각 도함수 영점 집합은 사람이 표에서 유도했다. 계산기는 원문의 최솟값·최댓값·미분계수 차로 $d$의 모든 허용 실근을 구하고 두 개형의 다항식, 극점, 영점, 경계의 기울기 차, $a>0$, 목표 함숫값을 정확히 대조한다. 임의의 한국어 최댓값 정의를 기호로 바꾸는 기능은 없다.",
+  "model_inputs": {
+    "lo": -1,
+    "hi": 2,
+    "jump": 36,
+    "at": 5
+  },
+  "numeric_result": "135",
+  "anchor": {
+    "path": "half_gap",
+    "expected": "2/3",
+    "wrong": "1/3"
+  },
+  "mutation": {
+    "patch": {
+      "jump": 37
+    },
+    "outcome": "unknown",
+    "reason": "두 개형의 양의 미분계수 차 최댓값 36을 넘어 허용되는 삼차함수가 없다."
+  },
+  "extra_mutations": [],
+  "alternatives": [
+    {
+      "id": "alt-COM-21-1",
+      "title": "극댓값·극솟값의 부호를 대칭으로 바꿔 한 경우만 계산하기",
+      "claim": "극댓값·극솟값의 부호 대칭 변환으로 두 개형을 비교하면 a>0 조건이 극소>0 개형만 허용하며 f(5)=135가 유일하게 결정된다.",
+      "scope": "partial",
+      "lean_theorems": [
+        "RoundTwoAdvanced.q21_normalized_halfline_extrema",
+        "CSAT2027.Common.q21_excludes_positive_minimum",
+        "CSAT2027.Common.q21_negative_maximum_parameters"
+      ],
+      "sympy_check": "alt-COM-21-1"
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+[build-system]
+requires = ["hatchling>=1.27,<2"]
+build-backend = "hatchling.build"
+
+[project]
+name = "csat-math-open"
+version = "0.1.0"
+description = "2027학년도 수능 수학 공개 해설 및 Lean/SymPy 검증 파이프라인"
+readme = "README.md"
+requires-python = ">=3.13.14,<3.14"
+license = "MIT"
+dependencies = [
+    "sympy==1.14.0",
+    "mpmath==1.3.0",
+    "numpy==2.5.5",
+    "antlr4-python3-runtime==4.11.1",
+]
+
+[project.scripts]
+csat-math = "csat_math.cli:main"
+
+[dependency-groups]
+qa = [
+    "pymupdf==2.1",
+    "pillow==12.3.0",
+    "pypandoc-binary==1.17",
+]
+dev = [
+    "pytest==9.2.0",
+    "playwright==1.65.2",
+]
+mcp = [
+    "mcp==2.3.0",
+]
+
+[tool.uv]
+default-groups = ["qa", "dev", "mcp"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/csat_math"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]

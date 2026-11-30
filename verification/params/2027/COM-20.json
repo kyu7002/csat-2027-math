@@ -1,0 +1,68 @@
+{
+  "item_id": "COM-20",
+  "full_id": "CSAT-2027-MATH-COM-20",
+  "module": "geometry_sequence",
+  "formal_class": "model_to_answer",
+  "primary_theorems": [
+    "CSAT2027.Common.q20_sine_ratio_strictAnti",
+    "CSAT2027.Common.q20_sine_ratio_injective",
+    "CSAT2027.Common.q20_secant_algebra",
+    "CSAT2027.Common.q20_quadratic_branch",
+    "CSAT2027.Common.q20_final_arithmetic",
+    "CSAT2027.Common.q20_additional_intersection_sign_data",
+    "CSAT2027.StageTwoGeometry.centered_sine_pair",
+    "CSAT2027.StageTwoGeometry.sine_parabola_from_intersections"
+  ],
+  "supporting_lemmas": [],
+  "formal_from": "기존 Lean 정리는 $\\frac{\\sin t}{t}$의 엄밀한 감소, 중점 관계를 가정한 포물선의 할선 기울기, 이차방정식의 왼쪽 근과 마지막 계산을 따로 다뤘다. 두 점이 원문의 직선 조건을 만족할 때 중점 관계가 따라오는 연결은 그 정리들의 가정에 들어 있었다.",
+  "formal_new": "새 정리 centered_sine_pair는 구간·사인함숫값·교차곱 조건으로부터 $x_1+x_2=2b,\\ y_1+y_2=0$을 보인다. sine_parabola_from_intersections는 여기에 포물선 함숫값, 기울기의 합, $OA$ 기울기의 정의 조건을 넣어 $p=-2,\\ x_1=\\frac{b}{6},\\ a=\\frac{10b}{3}$을 도출한다. 이 결론과 기존 마지막 산술 정리를 연결하면 $169$이다.",
+  "formal_gap": "기울기가 정의된다는 원문에서 $x_1\\ne0$을 읽는 일은 전사에 속한다. 형식 증명은 실제 교점들의 좌표에 관한 조건문이다. 모든 $b>1$에 대해 교점이 실제로 존재한다는 역방향과 단위원 현을 이용한 보충 증명은 한국어 증명 및 별도 계산으로 대조했다.",
+  "model_limits": "코드는 지문에서 기울기의 합, 포물선 계수, 채우기 과정에 제시된 이차식, 마지막 식의 계수와 $h$의 입력값을 읽는다. 중점 정당화는 Lean과 한국어 증명에 두고, 계산 모형은 중점 이후의 두 좌표를 두 함수에 독립적으로 대입한다.",
+  "model_inputs": {
+    "coeff": 2,
+    "shift": 1,
+    "slope_sum_num": 100,
+    "slope_sum_den": 11,
+    "qa": 36,
+    "qb": 72,
+    "qc": 11,
+    "factor": 6,
+    "target": 9
+  },
+  "numeric_result": "169",
+  "anchor": {
+    "path": "normalized_d",
+    "expected": "5/6",
+    "wrong": "1/6"
+  },
+  "mutation": {
+    "patch": {
+      "target": 6
+    },
+    "outcome": "recomputed",
+    "answer": "109",
+    "reason": "마지막에 구하는 값만 h(6)=20으로 바꾼다."
+  },
+  "extra_mutations": [
+    {
+      "patch": {
+        "qc": 12
+      },
+      "outcome": "failed",
+      "reason": "중점·기울기 합에서 구한 q=1/6이 바뀐 이차식 조건을 만족하지 않는다."
+    }
+  ],
+  "alternatives": [
+    {
+      "id": "alt-COM-20-1",
+      "title": "미적분으로 두 교점의 점대칭 보이기",
+      "claim": "도함수 f'(x)와 변곡점 대칭 또는 할선 기울기 식으로부터 두 교점의 중점이 (b, 0)임을 보여 d=5/6, 6(p+q+h(9))=169를 얻는다.",
+      "scope": "model_to_answer",
+      "lean_theorems": [
+        "CSAT2027.StageTwoGeometry.centered_sine_pair",
+        "CSAT2027.StageTwoGeometry.sine_parabola_from_intersections"
+      ],
+      "sympy_check": "alt-COM-20-1"
+    }
+  ]
+}

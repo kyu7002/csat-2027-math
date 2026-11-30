@@ -1,0 +1,95 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  test-and-build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install Typst 0.15.1
+        uses: typst-community/setup-typst@v4
+        with:
+          typst-version: "0.15.1"
+
+      - name: Install Noto KR/CJK fonts
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends fonts-noto-cjk fonts-noto-core
+
+      - name: Set up uv & Python 3.13.14
+        uses: astral-sh/setup-uv@v6
+        with:
+          enable-cache: true
+          python-version: "3.13.14"
+
+      - name: Sync locked dependencies
+        run: uv sync --locked
+
+      - name: Verify 2027 & 2026 canonical data + SymPy + fraction checks
+        run: |
+          uv run csat-math verify --year 2027
+          uv run csat-math verify --year 2026
+
+      - name: Build & QA Typst print/mobile PDFs & static web (2027 & 2026 preview)
+        run: |
+          uv run csat-math build --year 2027 --format all --out dist
+          uv run csat-math preview --year 2026 --item COM-04 --item PROB-29 --item GEO-28 --format print --out dist/preview
+
+      - name: Install Playwright Chromium for browser E2E
+        run: uv run playwright install chromium --with-deps
+
+      - name: Run pytest suite
+        run: uv run pytest -m "not requires_local_audit and not requires_lean"
+
+  lean-audit:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up uv & Python 3.13.14
+        uses: astral-sh/setup-uv@v6
+        with:
+          enable-cache: true
+          python-version: "3.13.14"
+
+      - name: Sync core + test dependencies
+        run: uv sync --locked --no-default-groups --group dev
+
+      - name: Cache Mathlib & elan toolchain
+        id: cache-lean
+        uses: actions/cache@v4
+        with:
+          path: |
+            /tmp/csat2027-lean
+          key: lean-4.19.0-mathlib-c44e0c8e
+
+      - name: Install Lean 4.19.0 & Mathlib (pinned)
+        if: steps.cache-lean.outputs.cache-hit != 'true'
+        run: |
+          mkdir -p /tmp/csat2027-lean
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | ELAN_HOME=/tmp/csat2027-lean/elan sh -s -- -y --default-toolchain leanprover/lean4:v4.19.0
+          git clone https://github.com/leanprover-community/mathlib4.git /tmp/csat2027-lean/mathlib
+          cd /tmp/csat2027-lean/mathlib
+          git checkout c44e0c8ee63ca166450922a373c7409c5d26b00b
+          ELAN_HOME=/tmp/csat2027-lean/elan /tmp/csat2027-lean/elan/bin/lake exe cache get || true
+          ELAN_HOME=/tmp/csat2027-lean/elan /tmp/csat2027-lean/elan/bin/lake build
+
+      - name: Expose Lean toolchain at /opt/csat2027-lean & PATH
+        run: |
+          sudo ln -sfn /tmp/csat2027-lean /opt/csat2027-lean
+          echo "/tmp/csat2027-lean/elan/bin" >> "$GITHUB_PATH"
+          echo "ELAN_HOME=/tmp/csat2027-lean/elan" >> "$GITHUB_ENV"
+
+      - name: Compile 9 Lean modules & run axiom audit
+        run: uv run csat-math verify --year 2027 --lean --lean-installation /tmp/csat2027-lean
+
+      - name: Run Lean E2E pytest suite
+        run: uv run pytest tests/e2e -m requires_lean -v

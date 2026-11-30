@@ -1,0 +1,76 @@
+{
+  "item_id": "PROB-28",
+  "full_id": "CSAT-2027-MATH-PROB-28",
+  "module": "probability",
+  "formal_class": "model_to_answer",
+  "primary_theorems": [
+    "CSATAudit.Probability.adjacency_truth_table28",
+    "CSATAudit.Probability.generated_count28",
+    "CSATAudit.Probability.generated_words_have_original_counts28",
+    "CSATAudit.Probability.generated_words_are_distinct28",
+    "CSATAudit.Probability.accepted_count28",
+    "CSATAudit.Probability.gap_count_arithmetic28",
+    "RoundTwo.Cards.generated_from_own_counts",
+    "RoundTwo.Cards.complete_for_original_counts",
+    "RoundTwo.Cards.accepted_exactly_the_question"
+  ],
+  "supporting_lemmas": [],
+  "formal_from": "기존 정리는 생성한 5,040개가 서로 다르고 그중 이웃 조건을 만족하는 배열이 800개임을 계산한다.",
+  "formal_new": "새 정리는 값별 카드 수가 맞는 임의의 배열이 생성 목록에 반드시 들어 있음을 첫 카드에 대한 귀납으로 보인다. 원래 배열과 채택 목록의 양방향 대응을 확인한다.",
+  "formal_gap": "원문의 카드 네 값과 유한 표지의 대응은 반쪽, 1, 2, 4 순서로 검토했다.",
+  "model_limits": "같은 값에 서로 다른 이름을 붙이지 않고 다음에 붙일 수 있는 값과 남은 장수로 센다.",
+  "model_inputs": {
+    "cards": [
+      "1/2",
+      "1/2",
+      "1",
+      "1",
+      "1",
+      "2",
+      "2",
+      "2",
+      "4"
+    ],
+    "indistinguishable": true,
+    "adjacent_rule": true
+  },
+  "numeric_result": "800",
+  "anchor": {
+    "path": "total",
+    "expected": "5040",
+    "wrong": "5041"
+  },
+  "mutation": {
+    "patch": {
+      "cards": [
+        "1/2",
+        "1",
+        "1",
+        "1",
+        "1",
+        "2",
+        "2",
+        "2",
+        "4"
+      ]
+    },
+    "outcome": "recomputed",
+    "answer": "700",
+    "reason": "반쪽 카드를 한 장 줄이고 1을 한 장 늘려 다중집합을 다시 센다."
+  },
+  "extra_mutations": [],
+  "alternatives": [
+    {
+      "id": "alt-PROB-28-1",
+      "title": "1을 기준으로 틈을 세기",
+      "claim": "1 세 장과 2, 4 배치에서 틈 5곳에 1/2 두 장을 1개 그룹 또는 2개 그룹으로 나누어 배치하면 (C(5,1)+C(5,2)×2)×... = 800이 된다.",
+      "scope": "model_to_answer",
+      "lean_theorems": [
+        "CSATAudit.Probability.gap_count_arithmetic28",
+        "CSATAudit.Probability.accepted_count28",
+        "RoundTwo.Cards.complete_for_original_counts"
+      ],
+      "sympy_check": "alt-PROB-28-1"
+    }
+  ]
+}

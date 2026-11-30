@@ -1,0 +1,6539 @@
+{
+  "schema_version": "1.0.0",
+  "exam_year": 2026,
+  "exam_name": "2026학년도 대학수학능력시험 수학 영역",
+  "canonical_form": "홀수형",
+  "sections": {
+    "COM": "공통",
+    "PROB": "확률과 통계",
+    "CALC": "미적분",
+    "GEO": "기하"
+  },
+  "source_document": {
+    "official_page_url": "https://www.ebsi.co.kr/ebs/xip/xipa/retrieveSCVMainInfo.ebs?irecord=202511133&targetCd=D300",
+    "question_pdf_url": null,
+    "answer_pdf_url": null,
+    "question_pdf": "26DaeSuneung_2a.pdf",
+    "key_pdf": "26DaeSuneung_2.pdf",
+    "pdf_viewer_mode": "external_link_only",
+    "bbox_units": "원본 PDF 포인트, 좌상단 원점 x0,y0,x1,y1",
+    "sha256": {
+      "26DaeSuneung_2a.pdf": "74e7e4a614559c3a94618e568d00b0392b12e25b6f5caa5e86334768f080d850",
+      "26DaeSuneung_2.pdf": "4a6482e853d2674cb79232abcf30d302197c374dd4b18aa9c80427660aec4f53"
+    }
+  },
+  "curriculum": {
+    "revision": 2015,
+    "catalog": "2015개정_고등학교_수학_성취기준.csv",
+    "source": "https://github.com/AHNHYUNGJIN/eduprompt-orchestrator/blob/1c05d04c7dacf34e812e280d5ee60007a1edae2f/data/standards_2015_h.json"
+  },
+  "difficulty_method": "문항 풀이에 필요한 개념 연결, 경우 구분, 계산 부담을 하·중·상으로 판정했다. 전년 대비 판단은 같은 자리와 유사 개념 문항을 구분한다.",
+  "statistics_method": "정답률은 해당 서비스 채점자 표본이다. 단위는 %이며 선택과목·형별로 보존한다. 표본 크기가 제공되지 않은 표를 합산하지 않는다.",
+  "rate_sources": {
+    "MEGA-2026-odd-PROB": {
+      "url": "https://m.megastudy.net/Entinfo/correctRate/main_rate_ax.asp?examSeq=349&tabNo=2&selSubCd=2006&selExamType=1",
+      "cohort": "PROB",
+      "form": "odd",
+      "provider": "메가스터디 풀서비스",
+      "observed_at": "2026-11-19T18:15:08+09:00",
+      "sample": "해당 형·선택과목 채점 이용자",
+      "sample_size": null
+    },
+    "MEGA-2026-even-PROB": {
+      "url": "https://m.megastudy.net/Entinfo/correctRate/main_rate_ax.asp?examSeq=349&tabNo=2&selSubCd=2006&selExamType=2",
+      "cohort": "PROB",
+      "form": "even",
+      "provider": "메가스터디 풀서비스",
+      "observed_at": "2026-11-19T18:15:08+09:00",
+      "sample": "해당 형·선택과목 채점 이용자",
+      "sample_size": null
+    },
+    "MEGA-2026-odd-CALC": {
+      "url": "https://m.megastudy.net/Entinfo/correctRate/main_rate_ax.asp?examSeq=349&tabNo=2&selSubCd=2007&selExamType=1",
+      "cohort": "CALC",
+      "form": "odd",
+      "provider": "메가스터디 풀서비스",
+      "observed_at": "2026-11-19T18:15:08+09:00",
+      "sample": "해당 형·선택과목 채점 이용자",
+      "sample_size": null
+    },
+    "MEGA-2026-even-CALC": {
+      "url": "https://m.megastudy.net/Entinfo/correctRate/main_rate_ax.asp?examSeq=349&tabNo=2&selSubCd=2007&selExamType=2",
+      "cohort": "CALC",
+      "form": "even",
+      "provider": "메가스터디 풀서비스",
+      "observed_at": "2026-11-19T18:15:08+09:00",
+      "sample": "해당 형·선택과목 채점 이용자",
+      "sample_size": null
+    },
+    "MEGA-2026-odd-GEO": {
+      "url": "https://m.megastudy.net/Entinfo/correctRate/main_rate_ax.asp?examSeq=349&tabNo=2&selSubCd=2008&selExamType=1",
+      "cohort": "GEO",
+      "form": "odd",
+      "provider": "메가스터디 풀서비스",
+      "observed_at": "2026-11-19T18:15:08+09:00",
+      "sample": "해당 형·선택과목 채점 이용자",
+      "sample_size": null
+    },
+    "MEGA-2026-even-GEO": {
+      "url": "https://m.megastudy.net/Entinfo/correctRate/main_rate_ax.asp?examSeq=349&tabNo=2&selSubCd=2008&selExamType=2",
+      "cohort": "GEO",
+      "form": "even",
+      "provider": "메가스터디 풀서비스",
+      "observed_at": "2026-11-19T18:15:08+09:00",
+      "sample": "해당 형·선택과목 채점 이용자",
+      "sample_size": null
+    }
+  },
+  "items": [
+    {
+      "id": "CSAT-2026-MATH-COM-01",
+      "section": "COM",
+      "number": 1,
+      "title": "유리수 지수의 계산",
+      "points": 2,
+      "response_type": "객관식",
+      "forms": {
+        "odd": {
+          "name": "홀수형",
+          "source_page": 1,
+          "form_page": 1,
+          "bbox_pt": [
+            88.0,
+            274.5,
+            367.5,
+            331.5
+          ],
+          "choice_order_in_odd": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "official_answer": 1
+        },
+        "even": {
+          "name": "짝수형",
+          "source_page": 21,
+          "form_page": 1,
+          "bbox_pt": [
+            88.0,
+            274.5,
+            367.5,
+            331.5
+          ],
+          "choice_order_in_odd": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "official_answer": 1
+        }
+      },
+      "choices": [
+        "$1$",
+        "$\\sqrt3$",
+        "$3$",
+        "$3\\sqrt3$",
+        "$9$"
+      ],
+      "figure_description": "",
+      "answer_value": "$1$",
+      "standards": [
+        "[12수학Ⅰ01-03]"
+      ],
+      "standard_steps": [
+        {
+          "code": "[12수학Ⅰ01-03]",
+          "subject": "수학Ⅰ",
+          "domain": "해석-지수함수와 로그함수",
+          "text": "지수법칙을 이해하고, 이를 이용하여 식을 간단히 나타낼 수 있다.",
+          "role": "핵심",
+          "step": 1,
+          "application": "지수법칙으로 같은 밑의 지수를 더한다."
+        }
+      ],
+      "first_idea": "밑을 3으로 통일한다.",
+      "difficulty": "하",
+      "difficulty_reason": "같은 밑의 지수법칙을 한 번 적용한다.",
+      "solution": [
+        "$9^{1/4}=(3^2)^{1/4}=3^{1/2}$이므로 $9^{1/4}3^{-1/2}=3^0=1$이다."
+      ],
+      "alternatives": [],
+      "comparison": null,
+      "solution_diagram": null,
+      "response_rates": [
+        {
+          "source_id": "MEGA-2026-odd-PROB",
+          "form": "odd",
+          "cohort": "PROB",
+          "correct_pct": 89.0,
+          "provider_difficulty": "중하"
+        },
+        {
+          "source_id": "MEGA-2026-even-PROB",
+          "form": "even",
+          "cohort": "PROB",
+          "correct_pct": 89.0,
+          "provider_difficulty": "중하"
+        },
+        {
+          "source_id": "MEGA-2026-odd-CALC",
+          "form": "odd",
+          "cohort": "CALC",
+          "correct_pct": 96.0,
+          "provider_difficulty": "하"
+        },
+        {
+          "source_id": "MEGA-2026-even-CALC",
+          "form": "even",
+          "cohort": "CALC",
+          "correct_pct": 96.0,
+          "provider_difficulty": "하"
+        },
+        {
+          "source_id": "MEGA-2026-odd-GEO",
+          "form": "odd",
+          "cohort": "GEO",
+          "correct_pct": 94.0,
+          "provider_difficulty": "하"
+        },
+        {
+          "source_id": "MEGA-2026-even-GEO",
+          "form": "even",
+          "cohort": "GEO",
+          "correct_pct": 93.0,
+          "provider_difficulty": "하"
+        }
+      ],
+      "official_viewer": {
+        "mode": "external_link_only",
+        "official_page_url": "https://www.ebsi.co.kr/ebs/xip/xipa/retrieveSCVMainInfo.ebs?irecord=202511133&targetCd=D300",
+        "pdf_url": null,
+        "forms": {
+          "odd": {
+            "page": 1,
+            "form_page": 1,
+            "bbox_pt": [
+              88.0,
+              274.5,
+              367.5,
+              331.5
+            ]
+          },
+          "even": {
+            "page": 21,
+            "form_page": 1,
+            "bbox_pt": [
+              88.0,
+              274.5,
+              367.5,
+              331.5
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "CSAT-2026-MATH-COM-02",
+      "section": "COM",
+      "number": 2,
+      "title": "미분계수의 정의",
+      "points": 2,
+      "response_type": "객관식",
+      "forms": {
+        "odd": {
+          "name": "홀수형",
+          "source_page": 1,
+          "form_page": 1,
+          "bbox_pt": [
+            87.0,
+            614.0,
+            389.0,
+            694.0
+          ],
+          "choice_order_in_odd": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "official_answer": 4
+        },
+        "even": {
+          "name": "짝수형",
+          "source_page": 21,
+          "form_page": 1,
+          "bbox_pt": [
+            87.0,
+            614.0,
+            389.0,
+            694.0
+          ],
+          "choice_order_in_odd": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "official_answer": 4
+        }
+      },
+      "choices": [
+        "$7$",
+        "$9$",
+        "$11$",
+        "$13$",
+        "$15$"
+      ],
+      "figure_description": "",
+      "answer_value": "$13$",
+      "standards": [
+        "[12수학Ⅱ02-01]",
+        "[12수학Ⅱ02-05]"
+      ],
+      "standard_steps": [
+        {
+          "code": "[12수학Ⅱ02-01]",
+          "subject": "수학Ⅱ",
+          "domain": "미분 - 미분계수",
+          "text": "미분계수의 뜻을 알고, 그 값을 구할 수 있다.",
+          "role": "핵심",
+          "step": 1,
+          "application": "차분몫의 극한을 미분계수로 읽는다."
+        },
+        {
+          "code": "[12수학Ⅱ02-05]",
+          "subject": "수학Ⅱ",
+          "domain": "해석-미분",
+          "text": "함수의 실수배, 합, 차, 곱의 미분법을 알고, 다항함수의 도함수를 구할 수 있다.",
+          "role": "핵심",
+          "step": 1,
+          "application": "다항함수를 미분해 1을 대입한다."
+        }
+      ],
+      "first_idea": "주어진 극한은 f′(1)이다.",
+      "difficulty": "하",
+      "difficulty_reason": "미분계수 정의를 알아보고 다항함수를 미분한다.",
+      "solution": [
+        "주어진 극한은 $f'(1)$이다. $f'(x)=9x^2+4$이므로 값은 $9+4=13$이다."
+      ],
+      "alternatives": [],
+      "comparison": null,
+      "solution_diagram": null,
+      "response_rates": [
+        {
+          "source_id": "MEGA-2026-odd-PROB",
+          "form": "odd",
+          "cohort": "PROB",
+          "correct_pct": 92.0,
+          "provider_difficulty": "하"
+        },
+        {
+          "source_id": "MEGA-2026-even-PROB",
+          "form": "even",
+          "cohort": "PROB",
+          "correct_pct": 92.0,
+          "provider_difficulty": "하"
+        },
+        {
+          "source_id": "MEGA-2026-odd-CALC",
+          "form": "odd",
+          "cohort": "CALC",
+          "correct_pct": 97.0,
+          "provider_difficulty": "하"
+        },
+        {
+          "source_id": "MEGA-2026-even-CALC",
+          "form": "even",
+          "cohort": "CALC",
+          "correct_pct": 97.0,
+          "provider_difficulty": "하"
+        },
+        {
+          "source_id": "MEGA-2026-odd-GEO",
+          "form": "odd",
+          "cohort": "GEO",
+          "correct_pct": 96.0,
+          "provider_difficulty": "하"
+        },
+        {
+          "source_id": "MEGA-2026-even-GEO",
+          "form": "even",
+          "cohort": "GEO",
+          "correct_pct": 95.0,
+          "provider_difficulty": "하"
+        }
+      ],
+      "official_viewer": {
+        "mode": "external_link_only",
+        "official_page_url": "https://www.ebsi.co.kr/ebs/xip/xipa/retrieveSCVMainInfo.ebs?irecord=202511133&targetCd=D300",
+        "pdf_url": null,
+        "forms": {
+          "odd": {
+            "page": 1,
+            "form_page": 1,
+            "bbox_pt": [
+              87.0,
+              614.0,
+              389.0,
+              694.0
+            ]
+          },
+          "even": {
+            "page": 21,
+            "form_page": 1,
+            "bbox_pt": [
+              87.0,
+              614.0,
+              389.0,
+              694.0
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "CSAT-2026-MATH-COM-03",
+      "section": "COM",
+      "number": 3,
+      "title": "합의 기호 $\\sum$의 성질",
+      "points": 3,
+      "response_type": "객관식",
+      "forms": {
+        "odd": {
+          "name": "홀수형",
+          "source_page": 1,
+          "form_page": 1,
+          "bbox_pt": [
+            435.0,
+            229.5,
+            755.0,
+            302.5
+          ],
+          "choice_order_in_odd": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "official_answer": 5
+        },
+        "even": {
+          "name": "짝수형",
+          "source_page": 21,
+          "form_page": 1,
+          "bbox_pt": [
+            435.0,
+            229.5,
+            755.0,
+            302.5
+          ],
+          "choice_order_in_odd": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "official_answer": 5
+        }
+      },
+      "choices": [
+        "$1$",
+        "$2$",
+        "$3$",
+        "$4$",
+        "$5$"
+      ],
+      "figure_description": "",
+      "answer_value": "$5$",
+      "standards": [
+        "[12수학Ⅰ03-04]"
+      ],
+      "standard_steps": [
+        {
+          "code": "[12수학Ⅰ03-04]",
+          "subject": "수학Ⅰ",
+          "domain": "대수-수열",
+          "text": "$\\sum$의 뜻을 알고, 그 성질을 이해하고, 이를 활용할 수 있다.",
+          "role": "핵심",
+          "step": 1,
+          "application": "시그마를 분리하고 상수배를 밖으로 꺼낸다.",
+          "verified_text": "$\\sum$의 뜻을 알고, 그 성질을 이해하고, 이를 활용할 수 있다.",
+          "verification_url": "https://www.jbe.go.kr/office/board/download.jbe?boardId=BBS_0000191&dataSid=329030&fileSid=272916",
+          "verification_location": "교육부 수학과 교육과정, 인쇄 65쪽 (PDF 71쪽)",
+          "source_text": "의 뜻을 알고, 그 성질을 이해하고, 이를 활용할 수 있다."
+        }
+      ],
+      "first_idea": "합을 항별로 분리한다.",
+      "difficulty": "하",
+      "difficulty_reason": "시그마의 선형성과 자연수의 합만 사용한다.",
+      "solution": [
+        "$2\\sum_{k=1}^4a_k=\\sum_{k=1}^4k=10$이므로 $\\sum_{k=1}^4a_k=5$이다."
+      ],
+      "alternatives": [],
+      "comparison": null,
+      "solution_diagram": null,
+      "response_rates": [
+        {
+          "source_id": "MEGA-2026-odd-PROB",
+          "form": "odd",
+          "cohort": "PROB",
+          "correct_pct": 81.0,
+          "provider_difficulty": "중하"
+        },
+        {
+          "source_id": "MEGA-2026-even-PROB",
+          "form": "even",
+          "cohort": "PROB",
+          "correct_pct": 80.0,
+          "provider_difficulty": "중하"
+        },
+        {
+          "source_id": "MEGA-2026-odd-CALC",
+          "form": "odd",
+          "cohort": "CALC",
+          "correct_pct": 94.0,
+          "provider_difficulty": "하"
+        },
+        {
+          "source_id": "MEGA-2026-even-CALC",
+          "form": "even",
+          "cohort": "CALC",
+          "correct_pct": 93.0,
+          "provider_difficulty": "하"
+        },
+        {
+          "source_id": "MEGA-2026-odd-GEO",
+          "form": "odd",
+          "cohort": "GEO",
+          "correct_pct": 92.0,
+          "provider_difficulty": "하"
+        },
+        {
+          "source_id": "MEGA-2026-even-GEO",
+          "form": "even",
+          "cohort": "GEO",
+          "correct_pct": 90.0,
+          "provider_difficulty": "하"
+        }
+      ],
+      "official_viewer": {
+        "mode": "external_link_only",
+        "official_page_url": "https://www.ebsi.co.kr/ebs/xip/xipa/retrieveSCVMainInfo.ebs?irecord=202511133&targetCd=D300",
+        "pdf_url": null,
+        "forms": {
+          "odd": {
+            "page": 1,
+            "form_page": 1,
+            "bbox_pt": [
+              435.0,
+              229.5,
+              755.0,
+              302.5
+            ]
+          },
+          "even": {
+            "page": 21,
+            "form_page": 1,
+            "bbox_pt": [
+              435.0,
+              229.5,
+              755.0,
+              302.5
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "CSAT-2026-MATH-COM-04",
+      "section": "COM",
+      "number": 4,
+      "title": "경계점에서의 연속",
+      "points": 3,
+      "response_type": "객관식",
+      "forms": {
+        "odd": {
+          "name": "홀수형",
+          "source_page": 1,
+          "form_page": 1,
+          "bbox_pt": [
+            435.0,
+            621.5,
+            736.5,
+            754.5
+          ],
+          "choice_order_in_odd": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "official_answer": 3
+        },
+        "even": {
+          "name": "짝수형",
+          "source_page": 21,
+          "form_page": 1,
+          "bbox_pt": [
+            435.0,
+            621.5,
+            736.5,
+            754.5
+          ],
+          "choice_order_in_odd": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "official_answer": 3
+        }
+      },
+      "choices": [
+        "$1$",
+        "$2$",
+        "$3$",
+        "$4$",
+        "$5$"
+      ],
+      "figure_description": "",
+      "answer_value": "$3$",
+      "standards": [
+        "[12수학Ⅱ01-03]"
+      ],
+      "standard_steps": [
+        {
+          "code": "[12수학Ⅱ01-03]",
+          "subject": "수학Ⅱ",
+          "domain": "해석-함수의 극한과 연속",
+          "text": "함수의 연속의 뜻을 안다.",
+          "role": "핵심",
+          "step": 1,
+          "application": "경계점의 좌극한과 함수값이 같다는 조건을 세운다."
+        }
+      ],
+      "first_idea": "x=1에서 좌극한과 함수값을 맞춘다.",
+      "difficulty": "하",
+      "difficulty_reason": "유일한 경계점의 연속 조건을 세운다.",
+      "solution": [
+        "$x\\ne1$에서는 다항식으로 주어져 연속이다. $x=1$에서 연속이려면 $3-2=1-3+a$여야 하므로 $a=3$이다."
+      ],
+      "alternatives": [],
+      "comparison": null,
+      "solution_diagram": null,
+      "response_rates": [
+        {
+          "source_id": "MEGA-2026-odd-PROB",
+          "form": "odd",
+          "cohort": "PROB",
+          "correct_pct": 91.0,
+          "provider_difficulty": "하"
+        },
+        {
+          "source_id": "MEGA-2026-even-PROB",
+          "form": "even",
+          "cohort": "PROB",
+          "correct_pct": 91.0,
+          "provider_difficulty": "하"
+        },
+        {
+          "source_id": "MEGA-2026-odd-CALC",
+          "form": "odd",
+          "cohort": "CALC",
+          "correct_pct": 96.0,
+          "provider_difficulty": "하"
+        },
+        {
+          "source_id": "MEGA-2026-even-CALC",
+          "form": "even",
+          "cohort": "CALC",
+          "correct_pct": 96.0,
+          "provider_difficulty": "하"
+        },
+        {
+          "source_id": "MEGA-2026-odd-GEO",
+          "form": "odd",
+          "cohort": "GEO",
+          "correct_pct": 95.0,
+          "provider_difficulty": "하"
+        },
+        {
+          "source_id": "MEGA-2026-even-GEO",
+          "form": "even",
+          "cohort": "GEO",
+          "correct_pct": 94.0,
+          "provider_difficulty": "하"
+        }
+      ],
+      "official_viewer": {
+        "mode": "external_link_only",
+        "official_page_url": "https://www.ebsi.co.kr/ebs/xip/xipa/retrieveSCVMainInfo.ebs?irecord=202511133&targetCd=D300",
+        "pdf_url": null,
+        "forms": {
+          "odd": {
+            "page": 1,
+            "form_page": 1,
+            "bbox_pt": [
+              435.0,
+              621.5,
+              736.5,
+              754.5
+            ]
+          },
+          "even": {
+            "page": 21,
+            "form_page": 1,
+            "bbox_pt": [
+              435.0,
+              621.5,
+              736.5,
+              754.5
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "CSAT-2026-MATH-COM-05",
+      "section": "COM",
+      "number": 5,
+      "title": "곱의 미분법",
+      "points": 3,
+      "response_type": "객관식",
+      "forms": {
+        "odd": {
+          "name": "홀수형",
+          "source_page": 2,
+          "form_page": 2,
+          "bbox_pt": [
+            86.5,
+            163.0,
+            406.0,
+            210.0
+          ],
+          "choice_order_in_odd": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "official_answer": 3
+        },
+        "even": {
+          "name": "짝수형",
+          "source_page": 22,
+          "form_page": 2,
+          "bbox_pt": [
+            86.5,
+            163.0,
+            406.0,
+            210.0
+          ],
+          "choice_order_in_odd": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "official_answer": 3
+        }
+      },
+      "choices": [
+        "$6$",
+        "$7$",
+        "$8$",
+        "$9$",
+        "$10$"
+      ],
+      "figure_description": "",
+      "answer_value": "$8$",
+      "standards": [
+        "[12수학Ⅱ02-05]"
+      ],
+      "standard_steps": [
+        {
+          "code": "[12수학Ⅱ02-05]",
+          "subject": "수학Ⅱ",
+          "domain": "해석-미분",
+          "text": "함수의 실수배, 합, 차, 곱의 미분법을 알고, 다항함수의 도함수를 구할 수 있다.",
+          "role": "핵심",
+          "step": 1,
+          "application": "두 다항식의 곱을 미분한다."
+        }
+      ],
+      "first_idea": "곱을 미분한 다음 1을 대입한다.",
+      "difficulty": "하",
+      "difficulty_reason": "곱의 미분법과 대입으로 끝난다.",
+      "solution": [
+        "$f'(x)=(2x^2-x-2)+(x+2)(4x-1)$이므로 $f'(1)=-1+3\\times3=8$이다."
+      ],
+      "alternatives": [],
+      "comparison": null,
+      "solution_diagram": null,
+      "response_rates": [
+        {
+          "source_id": "MEGA-2026-odd-PROB",
+          "form": "odd",
+          "cohort": "PROB",
+          "correct_pct": 91.0,
+          "provider_difficulty": "하"
+        },
+        {
+          "source_id": "MEGA-2026-even-PROB",
+          "form": "even",
+          "cohort": "PROB",
+          "correct_pct": 91.0,
+          "provider_difficulty": "하"
+        },
+        {
+          "source_id": "MEGA-2026-odd-CALC",
+          "form": "odd",
+          "cohort": "CALC",
+          "correct_pct": 96.0,
+          "provider_difficulty": "하"
+        },
+        {
+          "source_id": "MEGA-2026-even-CALC",
+          "form": "even",
+          "cohort": "CALC",
+          "correct_pct": 96.0,
+          "provider_difficulty": "하"
+        },
+        {
+          "source_id": "MEGA-2026-odd-GEO",
+          "form": "odd",
+          "cohort": "GEO",
+          "correct_pct": 93.0,
+          "provider_difficulty": "하"
+        },
+        {
+          "source_id": "MEGA-2026-even-GEO",
+          "form": "even",
+          "cohort": "GEO",
+          "correct_pct": 94.0,
+          "provider_difficulty": "하"
+        }
+      ],
+      "official_viewer": {
+        "mode": "external_link_only",
+        "official_page_url": "https://www.ebsi.co.kr/ebs/xip/xipa/retrieveSCVMainInfo.ebs?irecord=202511133&targetCd=D300",
+        "pdf_url": null,
+        "forms": {
+          "odd": {
+            "page": 2,
+            "form_page": 2,
+            "bbox_pt": [
+              86.5,
+              163.0,
+              406.0,
+              210.0
+            ]
+          },
+          "even": {
+            "page": 22,
+            "form_page": 2,
+            "bbox_pt": [
+              86.5,
+              163.0,
+              406.0,
+              210.0
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "CSAT-2026-MATH-COM-06",
+      "section": "COM",
+      "number": 6,
+      "title": "로그 조건의 변환",
+      "points": 3,
+      "response_type": "객관식",
+      "forms": {
+        "odd": {
+          "name": "홀수형",
+          "source_page": 2,
+          "form_page": 2,
+          "bbox_pt": [
+            86.5,
+            573.5,
+            372.5,
+            709.0
+          ],
+          "choice_order_in_odd": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "official_answer": 2
+        },
+        "even": {
+          "name": "짝수형",
+          "source_page": 22,
+          "form_page": 2,
+          "bbox_pt": [
+            86.5,
+            573.5,
+            372.5,
+            709.0
+          ],
+          "choice_order_in_odd": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "official_answer": 2
+        }
+      },
+      "choices": [
+        "$\\frac38$",
+        "$\\frac12$",
+        "$\\frac58$",
+        "$\\frac34$",
+        "$\\frac78$"
+      ],
+      "figure_description": "",
+      "answer_value": "$\\frac12$",
+      "standards": [
+        "[12수학Ⅰ01-04]"
+      ],
+      "standard_steps": [
+        {
+          "code": "[12수학Ⅰ01-04]",
+          "subject": "수학Ⅰ",
+          "domain": "해석-지수함수와 로그함수",
+          "text": "로그의 뜻을 알고, 그 성질을 이해한다.",
+          "role": "핵심",
+          "step": 1,
+          "application": "로그식을 지수식으로 바꾸고 로그값을 구한다."
+        }
+      ],
+      "first_idea": "로그식을 지수식으로 바꾸어 a와 b의 관계를 구한다.",
+      "difficulty": "중",
+      "difficulty_reason": "서로 다른 밑의 두 조건을 결합한다.",
+      "solution": [
+        "$b=a^3$, $b/a=3^{1/2}$이므로 $a^2=3^{1/2}$이다. 따라서 $ab=a^4=3$이고 $\\log_9 ab=\\log_9 3=1/2$이다."
+      ],
+      "alternatives": [],
+      "comparison": null,
+      "solution_diagram": null,
+      "response_rates": [
+        {
+          "source_id": "MEGA-2026-odd-PROB",
+          "form": "odd",
+          "cohort": "PROB",
+          "correct_pct": 83.0,
+          "provider_difficulty": "중하"
+        },
+        {
+          "source_id": "MEGA-2026-even-PROB",
+          "form": "even",
+          "cohort": "PROB",
+          "correct_pct": 82.0,
+          "provider_difficulty": "중하"
+        },
+        {
+          "source_id": "MEGA-2026-odd-CALC",
+          "form": "odd",
+          "cohort": "CALC",
+          "correct_pct": 94.0,
+          "provider_difficulty": "하"
+        },
+        {
+          "source_id": "MEGA-2026-even-CALC",
+          "form": "even",
+          "cohort": "CALC",
+          "correct_pct": 94.0,
+          "provider_difficulty": "하"
+        },
+        {
+          "source_id": "MEGA-2026-odd-GEO",
+          "form": "odd",
+          "cohort": "GEO",
+          "correct_pct": 92.0,
+          "provider_difficulty": "하"
+        },
+        {
+          "source_id": "MEGA-2026-even-GEO",
+          "form": "even",
+          "cohort": "GEO",
+          "correct_pct": 91.0,
+          "provider_difficulty": "하"
+        }
+      ],
+      "official_viewer": {
+        "mode": "external_link_only",
+        "official_page_url": "https://www.ebsi.co.kr/ebs/xip/xipa/retrieveSCVMainInfo.ebs?irecord=202511133&targetCd=D300",
+        "pdf_url": null,
+        "forms": {
+          "odd": {
+            "page": 2,
+            "form_page": 2,
+            "bbox_pt": [
+              86.5,
+              573.5,
+              372.5,
+              709.0
+            ]
+          },
+          "even": {
+            "page": 22,
+            "form_page": 2,
+            "bbox_pt": [
+              86.5,
+              573.5,
+              372.5,
+              709.0
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "CSAT-2026-MATH-COM-07",
+      "section": "COM",
+      "number": 7,
+      "title": "두 곡선 사이의 넓이",
+      "points": 3,
+      "response_type": "객관식",
+      "forms": {
+        "odd": {
+          "name": "홀수형",
+          "source_page": 2,
+          "form_page": 2,
+          "bbox_pt": [
+            435.5,
+            159.0,
+            726.0,
+            513.0
+          ],
+          "choice_order_in_odd": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "official_answer": 5
+        },
+        "even": {
+          "name": "짝수형",
+          "source_page": 22,
+          "form_page": 2,
+          "bbox_pt": [
+            435.5,
+            159.0,
+            726.0,
+            513.0
+          ],
+          "choice_order_in_odd": [
+            5,
+            4,
+            3,
+            2,
+            1
+          ],
+          "official_answer": 1
+        }
+      },
+      "choices": [
+        "$\\frac{18}5$",
+        "$\\frac72$",
+        "$\\frac{17}5$",
+        "$\\frac{33}{10}$",
+        "$\\frac{16}5$"
+      ],
+      "figure_description": "두 포물선은 $(0,3)$에서 접한다. 오른쪽의 직선 $x=2$까지 두 곡선 사이가 음영 처리되어 있다.",
+      "answer_value": "$\\frac{16}5$",
+      "standards": [
+        "[12수학Ⅱ03-05]"
+      ],
+      "standard_steps": [
+        {
+          "code": "[12수학Ⅱ03-05]",
+          "subject": "수학Ⅱ",
+          "domain": "해석-적분",
+          "text": "곡선으로 둘러싸인 도형의 넓이를 구할 수 있다.",
+          "role": "핵심",
+          "step": 1,
+          "application": "위쪽 곡선과 아래쪽 곡선의 차를 적분한다."
+        }
+      ],
+      "first_idea": "두 곡선의 차를 0에서 2까지 적분한다.",
+      "difficulty": "하",
+      "difficulty_reason": "교점과 위아래 관계가 바로 정해진다.",
+      "solution": [
+        "두 곡선은 $x=0$에서 만나며 $0\\le x\\le2$에서는 $x^2+3\\ge -x^2/5+3$이다. 넓이는 $\\int_0^2\\frac65x^2\\,dx=\\frac25[x^3]_0^2=16/5$이다."
+      ],
+      "alternatives": [],
+      "comparison": null,
+      "solution_diagram": null,
+      "response_rates": [
+        {
+          "source_id": "MEGA-2026-odd-PROB",
+          "form": "odd",
+          "cohort": "PROB",
+          "correct_pct": 82.0,
+          "provider_difficulty": "중하"
+        },
+        {
+          "source_id": "MEGA-2026-even-PROB",
+          "form": "even",
+          "cohort": "PROB",
+          "correct_pct": 79.0,
+          "provider_difficulty": "중"
+        },
+        {
+          "source_id": "MEGA-2026-odd-CALC",
+          "form": "odd",
+          "cohort": "CALC",
+          "correct_pct": 94.0,
+          "provider_difficulty": "하"
+        },
+        {
+          "source_id": "MEGA-2026-even-CALC",
+          "form": "even",
+          "cohort": "CALC",
+          "correct_pct": 94.0,
+          "provider_difficulty": "하"
+        },
+        {
+          "source_id": "MEGA-2026-odd-GEO",
+          "form": "odd",
+          "cohort": "GEO",
+          "correct_pct": 92.0,
+          "provider_difficulty": "하"
+        },
+        {
+          "source_id": "MEGA-2026-even-GEO",
+          "form": "even",
+          "cohort": "GEO",
+          "correct_pct": 91.0,
+          "provider_difficulty": "하"
+        }
+      ],
+      "official_viewer": {
+        "mode": "external_link_only",
+        "official_page_url": "https://www.ebsi.co.kr/ebs/xip/xipa/retrieveSCVMainInfo.ebs?irecord=202511133&targetCd=D300",
+        "pdf_url": null,
+        "forms": {
+          "odd": {
+            "page": 2,
+            "form_page": 2,
+            "bbox_pt": [
+              435.5,
+              159.0,
+              726.0,
+              513.0
+            ]
+          },
+          "even": {
+            "page": 22,
+            "form_page": 2,
+            "bbox_pt": [
+              435.5,
+              159.0,
+              726.0,
+              513.0
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "CSAT-2026-MATH-COM-08",
+      "section": "COM",
+      "number": 8,
+      "title": "삼각함수의 부호",
+      "points": 3,
+      "response_type": "객관식",
+      "forms": {
+        "odd": {
+          "name": "홀수형",
+          "source_page": 3,
+          "form_page": 3,
+          "bbox_pt": [
+            86.5,
+            159.0,
+            406.0,
+            254.0
+          ],
+          "choice_order_in_odd": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "official_answer": 1
+        },
+        "even": {
+          "name": "짝수형",
+          "source_page": 23,
+          "form_page": 3,
+          "bbox_pt": [
+            86.5,
+            159.0,
+            406.0,
+            254.0
+          ],
+          "choice_order_in_odd": [
+            5,
+            4,
+            3,
+            2,
+            1
+          ],
+          "official_answer": 5
+        }
+      },
+      "choices": [
+        "$\\frac{3\\sqrt{10}}{10}$",
+        "$\\frac{\\sqrt{10}}5$",
+        "$0$",
+        "$-\\frac{\\sqrt{10}}5$",
+        "$-\\frac{3\\sqrt{10}}{10}$"
+      ],
+      "figure_description": "",
+      "answer_value": "$\\frac{3\\sqrt{10}}{10}$",
+      "standards": [
+        "[12수학Ⅰ02-02]"
+      ],
+      "standard_steps": [
+        {
+          "code": "[12수학Ⅰ02-02]",
+          "subject": "수학Ⅰ",
+          "domain": "해석-삼각함수",
+          "text": "삼각함수의 뜻을 알고, 사인함수, 코사인함수, 탄젠트함수의 그래프를 그릴 수 있다.",
+          "role": "핵심",
+          "step": 1,
+          "application": "삼각함수의 부호와 제곱합 관계를 사용한다."
+        }
+      ],
+      "first_idea": "부호를 먼저 정한 다음 제곱합을 사용한다.",
+      "difficulty": "하",
+      "difficulty_reason": "삼각함수 관계식과 부호 조건을 함께 쓴다.",
+      "solution": [
+        "$\\cos(\\pi-\\theta)=-\\cos\\theta>0$이므로 $\\cos\\theta<0$이다. $\\sin\\theta=-3\\cos\\theta$와 $\\sin^2\\theta+\\cos^2\\theta=1$에서 $10\\cos^2\\theta=1$이다. 따라서 $\\sin\\theta=3/\\sqrt{10}=3\\sqrt{10}/10$이다."
+      ],
+      "alternatives": [],
+      "comparison": null,
+      "solution_diagram": null,
+      "response_rates": [
+        {
+          "source_id": "MEGA-2026-odd-PROB",
+          "form": "odd",
+          "cohort": "PROB",
+          "correct_pct": 74.0,
+          "provider_difficulty": "중"
+        },
+        {
+          "source_id": "MEGA-2026-even-PROB",
+          "form": "even",
+          "cohort": "PROB",
+          "correct_pct": 73.0,
+          "provider_difficulty": "중"
+        },
+        {
+          "source_id": "MEGA-2026-odd-CALC",
+          "form": "odd",
+          "cohort": "CALC",
+          "correct_pct": 89.0,
+          "provider_difficulty": "중하"
+        },
+        {
+          "source_id": "MEGA-2026-even-CALC",
+          "form": "even",
+          "cohort": "CALC",
+          "correct_pct": 89.0,
+          "provider_difficulty": "중하"
+        },
+        {
+          "source_id": "MEGA-2026-odd-GEO",
+          "form": "odd",
+          "cohort": "GEO",
+          "correct_pct": 88.0,
+          "provider_difficulty": "중하"
+        },
+        {
+          "source_id": "MEGA-2026-even-GEO",
+          "form": "even",
+          "cohort": "GEO",
+          "correct_pct": 84.0,
+          "provider_difficulty": "중하"
+        }
+      ],
+      "official_viewer": {
+        "mode": "external_link_only",
+        "official_page_url": "https://www.ebsi.co.kr/ebs/xip/xipa/retrieveSCVMainInfo.ebs?irecord=202511133&targetCd=D300",
+        "pdf_url": null,
+        "forms": {
+          "odd": {
+            "page": 3,
+            "form_page": 3,
+            "bbox_pt": [
+              86.5,
+              159.0,
+              406.0,
+              254.0
+            ]
+          },
+          "even": {
+            "page": 23,
+            "form_page": 3,
+            "bbox_pt": [
+              86.5,
+              159.0,
+              406.0,
+              254.0
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "CSAT-2026-MATH-COM-09",
+      "section": "COM",
+      "number": 9,
+      "title": "수평접선과 극값",
+      "points": 4,
+      "response_type": "객관식",
+      "forms": {
+        "odd": {
+          "name": "홀수형",
+          "source_page": 3,
+          "form_page": 3,
+          "bbox_pt": [
+            87.0,
+            601.5,
+            406.5,
+            728.0
+          ],
+          "choice_order_in_odd": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "official_answer": 4
+        },
+        "even": {
+          "name": "짝수형",
+          "source_page": 23,
+          "form_page": 3,
+          "bbox_pt": [
+            87.0,
+            601.5,
+            406.5,
+            728.0
+          ],
+          "choice_order_in_odd": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "official_answer": 4
+        }
+      },
+      "choices": [
+        "$11$",
+        "$12$",
+        "$13$",
+        "$14$",
+        "$15$"
+      ],
+      "figure_description": "",
+      "answer_value": "$14$",
+      "standards": [
+        "[12수학Ⅱ02-06]",
+        "[12수학Ⅱ02-08]"
+      ],
+      "standard_steps": [
+        {
+          "code": "[12수학Ⅱ02-06]",
+          "subject": "수학Ⅱ",
+          "domain": "해석-미분",
+          "text": "접선의 방정식을 구할 수 있다.",
+          "role": "핵심",
+          "step": 1,
+          "application": "수평접선의 기울기가 0임을 적용한다."
+        },
+        {
+          "code": "[12수학Ⅱ02-08]",
+          "subject": "수학Ⅱ",
+          "domain": "해석-미분",
+          "text": "함수의 증가와 감소, 극대와 극소를 판정하고 설명할 수 있다.",
+          "role": "핵심",
+          "step": 1,
+          "application": "도함수의 영점을 극값 후보로 구분한다."
+        }
+      ],
+      "first_idea": "수평접선의 접점은 도함수의 영점이다.",
+      "difficulty": "중",
+      "difficulty_reason": "두 접점 후보 중 양수 조건에 맞는 것을 고른다.",
+      "solution": [
+        "$f'(x)=3(x+3a)(x-a)$이므로 접점의 $x$좌표는 $-3a$ 또는 $a$이다. $f(a)=4-5a^3<4$이므로 $f(a)=5$는 불가능하다.",
+        "$f(-3a)=4+27a^3=5$이므로 $a=1/3$이다. 따라서 $f(2)=8+4-2+4=14$이다."
+      ],
+      "alternatives": [],
+      "comparison": null,
+      "solution_diagram": null,
+      "response_rates": [
+        {
+          "source_id": "MEGA-2026-odd-PROB",
+          "form": "odd",
+          "cohort": "PROB",
+          "correct_pct": 81.0,
+          "provider_difficulty": "중하"
+        },
+        {
+          "source_id": "MEGA-2026-even-PROB",
+          "form": "even",
+          "cohort": "PROB",
+          "correct_pct": 80.0,
+          "provider_difficulty": "중하"
+        },
+        {
+          "source_id": "MEGA-2026-odd-CALC",
+          "form": "odd",
+          "cohort": "CALC",
+          "correct_pct": 93.0,
+          "provider_difficulty": "하"
+        },
+        {
+          "source_id": "MEGA-2026-even-CALC",
+          "form": "even",
+          "cohort": "CALC",
+          "correct_pct": 93.0,
+          "provider_difficulty": "하"
+        },
+        {
+          "source_id": "MEGA-2026-odd-GEO",
+          "form": "odd",
+          "cohort": "GEO",
+          "correct_pct": 90.0,
+          "provider_difficulty": "하"
+        },
+        {
+          "source_id": "MEGA-2026-even-GEO",
+          "form": "even",
+          "cohort": "GEO",
+          "correct_pct": 91.0,
+          "provider_difficulty": "하"
+        }
+      ],
+      "official_viewer": {
+        "mode": "external_link_only",
+        "official_page_url": "https://www.ebsi.co.kr/ebs/xip/xipa/retrieveSCVMainInfo.ebs?irecord=202511133&targetCd=D300",
+        "pdf_url": null,
+        "forms": {
+          "odd": {
+            "page": 3,
+            "form_page": 3,
+            "bbox_pt": [
+              87.0,
+              601.5,
+              406.5,
+              728.0
+            ]
+          },
+          "even": {
+            "page": 23,
+            "form_page": 3,
+            "bbox_pt": [
+              87.0,
+              601.5,
+              406.5,
+              728.0
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "CSAT-2026-MATH-COM-10",
+      "section": "COM",
+      "number": 10,
+      "title": "지수함수와 삼각형의 넓이",
+      "points": 4,
+      "response_type": "객관식",
+      "forms": {
+        "odd": {
+          "name": "홀수형",
+          "source_page": 3,
+          "form_page": 3,
+          "bbox_pt": [
+            436.5,
+            159.0,
+            755.5,
+            297.5
+          ],
+          "choice_order_in_odd": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "official_answer": 3
+        },
+        "even": {
+          "name": "짝수형",
+          "source_page": 23,
+          "form_page": 3,
+          "bbox_pt": [
+            436.5,
+            159.0,
+            755.5,
+            297.5
+          ],
+          "choice_order_in_odd": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "official_answer": 3
+        }
+      },
+      "choices": [
+        "$2^{\\frac{13}6}$",
+        "$2^{\\frac73}$",
+        "$2^{\\frac52}$",
+        "$2^{\\frac83}$",
+        "$2^{\\frac{17}6}$"
+      ],
+      "figure_description": "",
+      "answer_value": "$2^{\\frac52}$",
+      "standards": [
+        "[12수학Ⅰ01-07]",
+        "[12수학Ⅰ01-08]"
+      ],
+      "standard_steps": [
+        {
+          "code": "[12수학Ⅰ01-07]",
+          "subject": "수학Ⅰ",
+          "domain": "해석-지수함수와 로그함수",
+          "text": "지수함수와 로그함수의 그래프를 그릴 수 있고, 그 성질을 이해한다.",
+          "role": "핵심",
+          "step": 1,
+          "application": "지수함수의 점근선 y=-2를 읽는다."
+        },
+        {
+          "code": "[12수학Ⅰ01-08]",
+          "subject": "수학Ⅰ",
+          "domain": "해석-지수함수와 로그함수",
+          "text": "지수함수와 로그함수를 활용하여 문제를 해결할 수 있다.",
+          "role": "핵심",
+          "step": 2,
+          "application": "좌표와 넓이로 구한 조건을 지수식에 대입한다."
+        }
+      ],
+      "first_idea": "점근선 y=-2와 길이 조건으로 A의 높이를 정한다.",
+      "difficulty": "중",
+      "difficulty_reason": "도형의 넓이를 좌표 조건으로 바꾸어 밑을 구한다.",
+      "solution": [
+        "점근선은 $y=-2$이므로 $\\overline{\\mathrm{BC}}=2$이다. 따라서 A의 $y$좌표도 $2$이고 $\\overline{\\mathrm{AC}}=4$이다.",
+        "A의 $x$좌표를 $t>0$이라 하면 삼각형 AOC의 넓이는 $4t/2=8$이므로 $t=4$이다. $a^4-2=2$에서 $a=\\sqrt2$이고, $a\\times\\overline{\\mathrm{OB}}=4\\sqrt2=2^{5/2}$이다."
+      ],
+      "alternatives": [],
+      "comparison": null,
+      "solution_diagram": null,
+      "response_rates": [
+        {
+          "source_id": "MEGA-2026-odd-PROB",
+          "form": "odd",
+          "cohort": "PROB",
+          "correct_pct": 71.0,
+          "provider_difficulty": "중"
+        },
+        {
+          "source_id": "MEGA-2026-even-PROB",
+          "form": "even",
+          "cohort": "PROB",
+          "correct_pct": 69.0,
+          "provider_difficulty": "중"
+        },
+        {
+          "source_id": "MEGA-2026-odd-CALC",
+          "form": "odd",
+          "cohort": "CALC",
+          "correct_pct": 91.0,
+          "provider_difficulty": "하"
+        },
+        {
+          "source_id": "MEGA-2026-even-CALC",
+          "form": "even",
+          "cohort": "CALC",
+          "correct_pct": 91.0,
+          "provider_difficulty": "하"
+        },
+        {
+          "source_id": "MEGA-2026-odd-GEO",
+          "form": "odd",
+          "cohort": "GEO",
+          "correct_pct": 89.0,
+          "provider_difficulty": "중하"
+        },
+        {
+          "source_id": "MEGA-2026-even-GEO",
+          "form": "even",
+          "cohort": "GEO",
+          "correct_pct": 88.0,
+          "provider_difficulty": "중하"
+        }
+      ],
+      "official_viewer": {
+        "mode": "external_link_only",
+        "official_page_url": "https://www.ebsi.co.kr/ebs/xip/xipa/retrieveSCVMainInfo.ebs?irecord=202511133&targetCd=D300",
+        "pdf_url": null,
+        "forms": {
+          "odd": {
+            "page": 3,
+            "form_page": 3,
+            "bbox_pt": [
+              436.5,
+              159.0,
+              755.5,
+              297.5
+            ]
+          },
+          "even": {
+            "page": 23,
+            "form_page": 3,
+            "bbox_pt": [
+              436.5,
+              159.0,
+              755.5,
+              297.5
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "CSAT-2026-MATH-COM-11",
+      "section": "COM",
+      "number": 11,
+      "title": "속도와 운동 방향",
+      "points": 4,
+      "response_type": "객관식",
+      "forms": {
+        "odd": {
+          "name": "홀수형",
+          "source_page": 4,
+          "form_page": 4,
+          "bbox_pt": [
+            88.0,
+            159.0,
+            406.5,
+            479.0
+          ],
+          "choice_order_in_odd": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "official_answer": 3
+        },
+        "even": {
+          "name": "짝수형",
+          "source_page": 24,
+          "form_page": 4,
+          "bbox_pt": [
+            88.0,
+            159.0,
+            406.5,
+            479.0
+          ],
+          "choice_order_in_odd": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "official_answer": 3
+        }
+      },
+      "choices": [
+        "ㄱ",
+        "ㄱ, ㄴ",
+        "ㄱ, ㄷ",
+        "ㄴ, ㄷ",
+        "ㄱ, ㄴ, ㄷ"
+      ],
+      "figure_description": "",
+      "answer_value": "ㄱ, ㄷ",
+      "standards": [
+        "[12수학Ⅱ03-06]"
+      ],
+      "standard_steps": [
+        {
+          "code": "[12수학Ⅱ03-06]",
+          "subject": "수학Ⅱ",
+          "domain": "해석-적분",
+          "text": "속도와 거리에 대한 문제를 해결할 수 있다.",
+          "role": "핵심",
+          "step": 3,
+          "application": "속도의 부호에 따라 거리를 구간별로 적분한다."
+        }
+      ],
+      "first_idea": "위치는 속도의 적분, 거리는 속도의 절댓값 적분이다.",
+      "difficulty": "중",
+      "difficulty_reason": "세 가지 매개변수에서 속도의 부호와 거리를 따로 확인한다.",
+      "solution": [
+        "ㄱ. $k=0$일 때 위치는 $\\int_0^1(t^2+4)dt=1/3+4=13/3$이므로 참이다.",
+        "ㄴ. $k=3$이면 $v(t)=(t-3/2)^2+7/4>0$이므로 방향이 바뀌지 않는다. 거짓이다.",
+        "ㄷ. $k=5$이면 $v(t)=(t-1)(t-4)$이므로 $0\\le t\\le1$에서 양수, $1<t\\le2$에서 음수이다. 부정적분 $V(t)=t^3/3-5t^2/2+4t$에 대하여 거리는 $2V(1)-V(2)=2\\times11/6-2/3=3$이다. 따라서 ㄱ, ㄷ이 옳다."
+      ],
+      "alternatives": [],
+      "comparison": null,
+      "solution_diagram": null,
+      "response_rates": [
+        {
+          "source_id": "MEGA-2026-odd-PROB",
+          "form": "odd",
+          "cohort": "PROB",
+          "correct_pct": 59.0,
+          "provider_difficulty": "중상"
+        },
+        {
+          "source_id": "MEGA-2026-even-PROB",
+          "form": "even",
+          "cohort": "PROB",
+          "correct_pct": 57.0,
+          "provider_difficulty": "중상"
+        },
+        {
+          "source_id": "MEGA-2026-odd-CALC",
+          "form": "odd",
+          "cohort": "CALC",
+          "correct_pct": 82.0,
+          "provider_difficulty": "중하"
+        },
+        {
+          "source_id": "MEGA-2026-even-CALC",
+          "form": "even",
+          "cohort": "CALC",
+          "correct_pct": 81.0,
+          "provider_difficulty": "중하"
+        },
+        {
+          "source_id": "MEGA-2026-odd-GEO",
+          "form": "odd",
+          "cohort": "GEO",
+          "correct_pct": 72.0,
+          "provider_difficulty": "중"
+        },
+        {
+          "source_id": "MEGA-2026-even-GEO",
+          "form": "even",
+          "cohort": "GEO",
+          "correct_pct": 71.0,
+          "provider_difficulty": "중"
+        }
+      ],
+      "official_viewer": {
+        "mode": "external_link_only",
+        "official_page_url": "https://www.ebsi.co.kr/ebs/xip/xipa/retrieveSCVMainInfo.ebs?irecord=202511133&targetCd=D300",
+        "pdf_url": null,
+        "forms": {
+          "odd": {
+            "page": 4,
+            "form_page": 4,
+            "bbox_pt": [
+              88.0,
+              159.0,
+              406.5,
+              479.0
+            ]
+          },
+          "even": {
+            "page": 24,
+            "form_page": 4,
+            "bbox_pt": [
+              88.0,
+              159.0,
+              406.5,
+              479.0
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "CSAT-2026-MATH-COM-12",
+      "section": "COM",
+      "number": 12,
+      "title": "등비수열의 항 묶음",
+      "points": 4,
+      "response_type": "객관식",
+      "forms": {
+        "odd": {
+          "name": "홀수형",
+          "source_page": 4,
+          "form_page": 4,
+          "bbox_pt": [
+            436.5,
+            158.5,
+            726.0,
+            282.5
+          ],
+          "choice_order_in_odd": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "official_answer": 2
+        },
+        "even": {
+          "name": "짝수형",
+          "source_page": 24,
+          "form_page": 4,
+          "bbox_pt": [
+            436.5,
+            158.5,
+            726.0,
+            282.5
+          ],
+          "choice_order_in_odd": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "official_answer": 2
+        }
+      },
+      "choices": [
+        "$\\frac{22}7$",
+        "$\\frac{24}7$",
+        "$\\frac{26}7$",
+        "$\\frac{30}7$",
+        "$\\frac{32}7$"
+      ],
+      "figure_description": "",
+      "answer_value": "$\\frac{24}7$",
+      "standards": [
+        "[12수학Ⅰ03-03]"
+      ],
+      "standard_steps": [
+        {
+          "code": "[12수학Ⅰ03-03]",
+          "subject": "수학Ⅰ",
+          "domain": "대수-수열",
+          "text": "등비수열의 뜻을 알고, 일반항, 첫째항부터 제 n항까지의 합을 구할 수 있다.",
+          "role": "핵심",
+          "step": 1,
+          "application": "세 항의 첨자가 3씩 증가하면 합에 공비의 세제곱이 곱해짐을 이용한다."
+        }
+      ],
+      "first_idea": "첨자가 3씩 커진 항 묶음의 비를 구한다.",
+      "difficulty": "중",
+      "difficulty_reason": "공비의 세제곱을 찾으면 계산이 단순해진다.",
+      "solution": [
+        "공비를 $r$라 하면 $a_4+a_7+a_{10}=r^3(a_1+a_4+a_7)$이다. 두 합이 각각 $6$, $3$이므로 $r^3=2$이다.",
+        "$a_1(1+2+4)=3$에서 $a_1=3/7$이다. 따라서 $a_{10}=a_1r^9=(3/7)\\times8=24/7$이다."
+      ],
+      "alternatives": [],
+      "comparison": null,
+      "solution_diagram": null,
+      "response_rates": [
+        {
+          "source_id": "MEGA-2026-odd-PROB",
+          "form": "odd",
+          "cohort": "PROB",
+          "correct_pct": 79.0,
+          "provider_difficulty": "중"
+        },
+        {
+          "source_id": "MEGA-2026-even-PROB",
+          "form": "even",
+          "cohort": "PROB",
+          "correct_pct": 78.0,
+          "provider_difficulty": "중"
+        },
+        {
+          "source_id": "MEGA-2026-odd-CALC",
+          "form": "odd",
+          "cohort": "CALC",
+          "correct_pct": 94.0,
+          "provider_difficulty": "하"
+        },
+        {
+          "source_id": "MEGA-2026-even-CALC",
+          "form": "even",
+          "cohort": "CALC",
+          "correct_pct": 94.0,
+          "provider_difficulty": "하"
+        },
+        {
+          "source_id": "MEGA-2026-odd-GEO",
+          "form": "odd",
+          "cohort": "GEO",
+          "correct_pct": 91.0,
+          "provider_difficulty": "하"
+        },
+        {
+          "source_id": "MEGA-2026-even-GEO",
+          "form": "even",
+          "cohort": "GEO",
+          "correct_pct": 90.0,
+          "provider_difficulty": "하"
+        }
+      ],
+      "official_viewer": {
+        "mode": "external_link_only",
+        "official_page_url": "https://www.ebsi.co.kr/ebs/xip/xipa/retrieveSCVMainInfo.ebs?irecord=202511133&targetCd=D300",
+        "pdf_url": null,
+        "forms": {
+          "odd": {
+            "page": 4,
+            "form_page": 4,
+            "bbox_pt": [
+              436.5,
+              158.5,
+              726.0,
+              282.5
+            ]
+          },
+          "even": {
+            "page": 24,
+            "form_page": 4,
+            "bbox_pt": [
+              436.5,
+              158.5,
+              726.0,
+              282.5
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "CSAT-2026-MATH-COM-13",
+      "section": "COM",
+      "number": 13,
+      "title": "두 접선과 좌표축의 넓이",
+      "points": 4,
+      "response_type": "객관식",
+      "forms": {
+        "odd": {
+          "name": "홀수형",
+          "source_page": 5,
+          "form_page": 5,
+          "bbox_pt": [
+            88.0,
+            164.0,
+            383.5,
+            287.5
+          ],
+          "choice_order_in_odd": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "official_answer": 5
+        },
+        "even": {
+          "name": "짝수형",
+          "source_page": 25,
+          "form_page": 5,
+          "bbox_pt": [
+            88.0,
+            164.0,
+            383.5,
+            287.5
+          ],
+          "choice_order_in_odd": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "official_answer": 5
+        }
+      },
+      "choices": [
+        "$21$",
+        "$28$",
+        "$35$",
+        "$42$",
+        "$49$"
+      ],
+      "figure_description": "",
+      "answer_value": "$49$",
+      "standards": [
+        "[12수학Ⅱ02-05]",
+        "[12수학Ⅱ02-06]"
+      ],
+      "standard_steps": [
+        {
+          "code": "[12수학Ⅱ02-05]",
+          "subject": "수학Ⅱ",
+          "domain": "해석-미분",
+          "text": "함수의 실수배, 합, 차, 곱의 미분법을 알고, 다항함수의 도함수를 구할 수 있다.",
+          "role": "핵심",
+          "step": 1,
+          "application": "g의 곱 구조를 미분한다."
+        },
+        {
+          "code": "[12수학Ⅱ02-06]",
+          "subject": "수학Ⅱ",
+          "domain": "해석-미분",
+          "text": "접선의 방정식을 구할 수 있다.",
+          "role": "핵심",
+          "step": 1,
+          "application": "접점과 기울기로 두 접선식을 구한다."
+        }
+      ],
+      "first_idea": "접선 두 개의 방정식을 구해 삼각형을 만든다.",
+      "difficulty": "중",
+      "difficulty_reason": "곱의 미분과 두 직선의 교점 계산을 연결한다.",
+      "solution": [
+        "$f'(1)=-2$이므로 $l:y=-2x-4$이다. $g'(1)=(3-2)(-6)+(1-2)(-2)=-4$이므로 $m:y=-4x+10$이다.",
+        "두 직선의 교점은 $x=7$, $y=-18$이다. $y$축 위의 두 절편 사이 길이는 $14$, 높이는 $7$이므로 넓이는 $14\\times7/2=49$이다."
+      ],
+      "alternatives": [],
+      "comparison": null,
+      "solution_diagram": null,
+      "response_rates": [
+        {
+          "source_id": "MEGA-2026-odd-PROB",
+          "form": "odd",
+          "cohort": "PROB",
+          "correct_pct": 66.0,
+          "provider_difficulty": "중"
+        },
+        {
+          "source_id": "MEGA-2026-even-PROB",
+          "form": "even",
+          "cohort": "PROB",
+          "correct_pct": 65.0,
+          "provider_difficulty": "중"
+        },
+        {
+          "source_id": "MEGA-2026-odd-CALC",
+          "form": "odd",
+          "cohort": "CALC",
+          "correct_pct": 89.0,
+          "provider_difficulty": "중하"
+        },
+        {
+          "source_id": "MEGA-2026-even-CALC",
+          "form": "even",
+          "cohort": "CALC",
+          "correct_pct": 89.0,
+          "provider_difficulty": "중하"
+        },
+        {
+          "source_id": "MEGA-2026-odd-GEO",
+          "form": "odd",
+          "cohort": "GEO",
+          "correct_pct": 84.0,
+          "provider_difficulty": "중하"
+        },
+        {
+          "source_id": "MEGA-2026-even-GEO",
+          "form": "even",
+          "cohort": "GEO",
+          "correct_pct": 83.0,
+          "provider_difficulty": "중하"
+        }
+      ],
+      "official_viewer": {
+        "mode": "external_link_only",
+        "official_page_url": "https://www.ebsi.co.kr/ebs/xip/xipa/retrieveSCVMainInfo.ebs?irecord=202511133&targetCd=D300",
+        "pdf_url": null,
+        "forms": {
+          "odd": {
+            "page": 5,
+            "form_page": 5,
+            "bbox_pt": [
+              88.0,
+              164.0,
+              383.5,
+              287.5
+            ]
+          },
+          "even": {
+            "page": 25,
+            "form_page": 5,
+            "bbox_pt": [
+              88.0,
+              164.0,
+              383.5,
+              287.5
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "CSAT-2026-MATH-COM-14",
+      "section": "COM",
+      "number": 14,
+      "title": "원과 사인법칙",
+      "points": 4,
+      "response_type": "객관식",
+      "forms": {
+        "odd": {
+          "name": "홀수형",
+          "source_page": 5,
+          "form_page": 5,
+          "bbox_pt": [
+            436.5,
+            161.5,
+            755.5,
+            640.5
+          ],
+          "choice_order_in_odd": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "official_answer": 4
+        },
+        "even": {
+          "name": "짝수형",
+          "source_page": 25,
+          "form_page": 5,
+          "bbox_pt": [
+            436.5,
+            161.5,
+            755.5,
+            640.5
+          ],
+          "choice_order_in_odd": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "official_answer": 4
+        }
+      },
+      "choices": [
+        "$\\frac{6\\sqrt{15}}5$",
+        "$\\frac{38\\sqrt{10}}{25}$",
+        "$\\frac{14\\sqrt3}5$",
+        "$\\frac{32\\sqrt{15}}{25}$",
+        "$\\frac{8\\sqrt{10}}5$"
+      ],
+      "figure_description": "AB는 수평이고 BC는 수직이다. 작은 원의 중심은 A이고 F, A, D, B가 이 순서로 놓인다. E는 AC 위에, G는 작은 원의 위쪽 호 EF 위에 있다. 큰 원은 C, E, G, H를 지나며 H는 왼쪽 위에 있다. C에서 CH와 CG 사이 각이 BAC와 같게 표시되어 있다.",
+      "answer_value": "$\\frac{32\\sqrt{15}}{25}$",
+      "standards": [
+        "[12수학Ⅰ02-03]"
+      ],
+      "standard_steps": [
+        {
+          "code": "[12수학Ⅰ02-03]",
+          "subject": "수학Ⅰ",
+          "domain": "해석-삼각함수",
+          "text": "사인법칙과 코사인법칙을 이해하고, 이를 활용할 수 있다.",
+          "role": "핵심",
+          "step": 3,
+          "application": "외접원 반지름과 사인법칙으로 현 GH를 구한다."
+        }
+      ],
+      "first_idea": "삼각형 CEG의 외접원 반지름을 구한다.",
+      "difficulty": "상",
+      "difficulty_reason": "두 원의 관계를 코사인법칙, 넓이, 사인법칙으로 연결해야 한다.",
+      "solution": [
+        "$AC=5$, $AD=AE=AG=2$이므로 $CE=3$이다. $\\phi=\\angle CAG$라 하면 삼각형 ACG에서 코사인법칙으로 $\\cos\\phi=(5^2+2^2-(2\\sqrt6)^2)/(2\\times5\\times2)=1/4$이다. 따라서 $\\sin\\phi=\\sqrt{15}/4$이다.",
+        "삼각형 AEG에서 $EG^2=2^2+2^2-2\\times2\\times2\\cos\\phi=6$이다. 또한 삼각형 CEG의 높이는 $AG\\sin\\phi=\\sqrt{15}/2$이므로 넓이는 $3\\sqrt{15}/4$이다.",
+        "세 점 C, E, G를 지나는 원의 반지름을 $R$라 하면 $R=CE\\cdot EG\\cdot CG/(4[CEG])=4\\sqrt{15}/5$이다. $\\sin\\angle HCG=\\sin\\angle BAC=4/5$이므로 사인법칙에서 $GH=2R\\times4/5=32\\sqrt{15}/25$이다."
+      ],
+      "alternatives": [],
+      "comparison": null,
+      "solution_diagram": null,
+      "response_rates": [
+        {
+          "source_id": "MEGA-2026-odd-PROB",
+          "form": "odd",
+          "cohort": "PROB",
+          "correct_pct": 51.0,
+          "provider_difficulty": "중상"
+        },
+        {
+          "source_id": "MEGA-2026-even-PROB",
+          "form": "even",
+          "cohort": "PROB",
+          "correct_pct": 50.0,
+          "provider_difficulty": "중상"
+        },
+        {
+          "source_id": "MEGA-2026-odd-CALC",
+          "form": "odd",
+          "cohort": "CALC",
+          "correct_pct": 67.0,
+          "provider_difficulty": "중"
+        },
+        {
+          "source_id": "MEGA-2026-even-CALC",
+          "form": "even",
+          "cohort": "CALC",
+          "correct_pct": 66.0,
+          "provider_difficulty": "중"
+        },
+        {
+          "source_id": "MEGA-2026-odd-GEO",
+          "form": "odd",
+          "cohort": "GEO",
+          "correct_pct": 68.0,
+          "provider_difficulty": "중"
+        },
+        {
+          "source_id": "MEGA-2026-even-GEO",
+          "form": "even",
+          "cohort": "GEO",
+          "correct_pct": 66.0,
+          "provider_difficulty": "중"
+        }
+      ],
+      "official_viewer": {
+        "mode": "external_link_only",
+        "official_page_url": "https://www.ebsi.co.kr/ebs/xip/xipa/retrieveSCVMainInfo.ebs?irecord=202511133&targetCd=D300",
+        "pdf_url": null,
+        "forms": {
+          "odd": {
+            "page": 5,
+            "form_page": 5,
+            "bbox_pt": [
+              436.5,
+              161.5,
+              755.5,
+              640.5
+            ]
+          },
+          "even": {
+            "page": 25,
+            "form_page": 5,
+            "bbox_pt": [
+              436.5,
+              161.5,
+              755.5,
+              640.5
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "CSAT-2026-MATH-COM-15",
+      "section": "COM",
+      "number": 15,
+      "title": "정적분 함수의 극값 개수",
+      "points": 4,
+      "response_type": "객관식",
+      "forms": {
+        "odd": {
+          "name": "홀수형",
+          "source_page": 6,
+          "form_page": 6,
+          "bbox_pt": [
+            88.0,
+            159.0,
+            379.5,
+            472.5
+          ],
+          "choice_order_in_odd": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "official_answer": 4
+        },
+        "even": {
+          "name": "짝수형",
+          "source_page": 26,
+          "form_page": 6,
+          "bbox_pt": [
+            88.0,
+            159.0,
+            379.5,
+            472.5
+          ],
+          "choice_order_in_odd": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "official_answer": 4
+        }
+      },
+      "choices": [
+        "$\\frac92$",
+        "$\\frac{11}2$",
+        "$\\frac{13}2$",
+        "$\\frac{15}2$",
+        "$\\frac{17}2$"
+      ],
+      "figure_description": "",
+      "answer_value": "$\\frac{15}2$",
+      "standards": [
+        "[12수학Ⅱ03-04]",
+        "[12수학Ⅱ02-08]"
+      ],
+      "standard_steps": [
+        {
+          "code": "[12수학Ⅱ03-04]",
+          "subject": "수학Ⅱ",
+          "domain": "해석-적분",
+          "text": "다항함수의 정적분을 구할 수 있다.",
+          "role": "핵심",
+          "step": 4,
+          "application": "구간별 다항식을 적분해 h(3)을 구한다."
+        },
+        {
+          "code": "[12수학Ⅱ02-08]",
+          "subject": "수학Ⅱ",
+          "domain": "해석-미분",
+          "text": "함수의 증가와 감소, 극대와 극소를 판정하고 설명할 수 있다.",
+          "role": "핵심",
+          "step": 2,
+          "application": "도함수의 부호 변화로 극값의 개수를 센다."
+        }
+      ],
+      "first_idea": "도함수 g-f의 부호가 바뀌는 곳만 센다.",
+      "difficulty": "상",
+      "difficulty_reason": "여러 구간의 부호 변화와 매개변수 경계를 모두 판단한다.",
+      "solution": [
+        "$h'(x)=g(x)-f(x)$이다. $x<-1$에서는 $x^2+ax+a$, $-1\\le x<0$에서는 $x^2$, $0\\le x<1$에서는 $x-x^2$, $x\\ge1$에서는 $(x-1)(a-x)$이다.",
+        "$x\\ge0$에서는 $0<a\\le1$이면 $x=1$, $a>1$이면 $x=a$에서만 부호가 양에서 음으로 바뀐다. $x=0$에서는 양의 부호가 유지된다. 따라서 음의 구간에 추가 부호 변화가 없어야 한다.",
+        "$0<a\\le4$이면 $x^2+ax+a$의 판별식 $a(a-4)\\le0$이어서 음수가 되지 않는다. $a>4$이면 꼭짓점 $-a/2<-1$에서 음수이고 $x=-1$에서는 $1>0$이므로 $x<-1$에서 서로 다른 두 영점을 지나며 두 극값이 추가된다. 따라서 $k=4$이다.",
+        "$h(3)=\\int_0^1(x-x^2)\\,dx+\\int_1^3(x-1)(4-x)\\,dx=1/6+10/3=7/2$이다. 따라서 $k+h(3)=15/2$이다."
+      ],
+      "alternatives": [],
+      "comparison": null,
+      "solution_diagram": null,
+      "response_rates": [
+        {
+          "source_id": "MEGA-2026-odd-PROB",
+          "form": "odd",
+          "cohort": "PROB",
+          "correct_pct": 38.0,
+          "provider_difficulty": "상"
+        },
+        {
+          "source_id": "MEGA-2026-even-PROB",
+          "form": "even",
+          "cohort": "PROB",
+          "correct_pct": 39.0,
+          "provider_difficulty": "상"
+        },
+        {
+          "source_id": "MEGA-2026-odd-CALC",
+          "form": "odd",
+          "cohort": "CALC",
+          "correct_pct": 59.0,
+          "provider_difficulty": "중상"
+        },
+        {
+          "source_id": "MEGA-2026-even-CALC",
+          "form": "even",
+          "cohort": "CALC",
+          "correct_pct": 58.0,
+          "provider_difficulty": "중상"
+        },
+        {
+          "source_id": "MEGA-2026-odd-GEO",
+          "form": "odd",
+          "cohort": "GEO",
+          "correct_pct": 44.0,
+          "provider_difficulty": "상"
+        },
+        {
+          "source_id": "MEGA-2026-even-GEO",
+          "form": "even",
+          "cohort": "GEO",
+          "correct_pct": 43.0,
+          "provider_difficulty": "상"
+        }
+      ],
+      "official_viewer": {
+        "mode": "external_link_only",
+        "official_page_url": "https://www.ebsi.co.kr/ebs/xip/xipa/retrieveSCVMainInfo.ebs?irecord=202511133&targetCd=D300",
+        "pdf_url": null,
+        "forms": {
+          "odd": {
+            "page": 6,
+            "form_page": 6,
+            "bbox_pt": [
+              88.0,
+              159.0,
+              379.5,
+              472.5
+            ]
+          },
+          "even": {
+            "page": 26,
+            "form_page": 6,
+            "bbox_pt": [
+              88.0,
+              159.0,
+              379.5,
+              472.5
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "CSAT-2026-MATH-COM-16",
+      "section": "COM",
+      "number": 16,
+      "title": "점화식의 연속 대입",
+      "points": 3,
+      "response_type": "단답형",
+      "forms": {
+        "odd": {
+          "name": "홀수형",
+          "source_page": 6,
+          "form_page": 6,
+          "bbox_pt": [
+            434.5,
+            181.5,
+            707.5,
+            286.0
+          ],
+          "choice_order_in_odd": [],
+          "official_answer": 9
+        },
+        "even": {
+          "name": "짝수형",
+          "source_page": 26,
+          "form_page": 6,
+          "bbox_pt": [
+            434.5,
+            181.5,
+            707.5,
+            286.0
+          ],
+          "choice_order_in_odd": [],
+          "official_answer": 9
+        }
+      },
+      "choices": [],
+      "figure_description": "",
+      "answer_value": "9",
+      "standards": [
+        "[12수학Ⅰ03-06]"
+      ],
+      "standard_steps": [
+        {
+          "code": "[12수학Ⅰ03-06]",
+          "subject": "수학Ⅰ",
+          "domain": "대수-수열",
+          "text": "수열의 귀납적 정의를 이해한다.",
+          "role": "핵심",
+          "step": 1,
+          "application": "점화식을 n=1,2에 순서대로 적용한다."
+        }
+      ],
+      "first_idea": "n=1,2를 순서대로 대입한다.",
+      "difficulty": "하",
+      "difficulty_reason": "점화식을 두 번 직접 적용한다.",
+      "solution": [
+        "$a_2=1^2\\cdot1+1=2$이므로 $a_3=2^2\\cdot2+1=9$이다."
+      ],
+      "alternatives": [],
+      "comparison": null,
+      "solution_diagram": null,
+      "response_rates": [
+        {
+          "source_id": "MEGA-2026-odd-PROB",
+          "form": "odd",
+          "cohort": "PROB",
+          "correct_pct": 87.0,
+          "provider_difficulty": "중하"
+        },
+        {
+          "source_id": "MEGA-2026-even-PROB",
+          "form": "even",
+          "cohort": "PROB",
+          "correct_pct": 87.0,
+          "provider_difficulty": "중하"
+        },
+        {
+          "source_id": "MEGA-2026-odd-CALC",
+          "form": "odd",
+          "cohort": "CALC",
+          "correct_pct": 95.0,
+          "provider_difficulty": "하"
+        },
+        {
+          "source_id": "MEGA-2026-even-CALC",
+          "form": "even",
+          "cohort": "CALC",
+          "correct_pct": 95.0,
+          "provider_difficulty": "하"
+        },
+        {
+          "source_id": "MEGA-2026-odd-GEO",
+          "form": "odd",
+          "cohort": "GEO",
+          "correct_pct": 93.0,
+          "provider_difficulty": "하"
+        },
+        {
+          "source_id": "MEGA-2026-even-GEO",
+          "form": "even",
+          "cohort": "GEO",
+          "correct_pct": 92.0,
+          "provider_difficulty": "하"
+        }
+      ],
+      "official_viewer": {
+        "mode": "external_link_only",
+        "official_page_url": "https://www.ebsi.co.kr/ebs/xip/xipa/retrieveSCVMainInfo.ebs?irecord=202511133&targetCd=D300",
+        "pdf_url": null,
+        "forms": {
+          "odd": {
+            "page": 6,
+            "form_page": 6,
+            "bbox_pt": [
+              434.5,
+              181.5,
+              707.5,
+              286.0
+            ]
+          },
+          "even": {
+            "page": 26,
+            "form_page": 6,
+            "bbox_pt": [
+              434.5,
+              181.5,
+              707.5,
+              286.0
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "CSAT-2026-MATH-COM-17",
+      "section": "COM",
+      "number": 17,
+      "title": "부정적분의 적분상수",
+      "points": 3,
+      "response_type": "단답형",
+      "forms": {
+        "odd": {
+          "name": "홀수형",
+          "source_page": 6,
+          "form_page": 6,
+          "bbox_pt": [
+            436.5,
+            662.5,
+            717.0,
+            697.5
+          ],
+          "choice_order_in_odd": [],
+          "official_answer": 16
+        },
+        "even": {
+          "name": "짝수형",
+          "source_page": 26,
+          "form_page": 6,
+          "bbox_pt": [
+            436.5,
+            662.5,
+            717.0,
+            697.5
+          ],
+          "choice_order_in_odd": [],
+          "official_answer": 16
+        }
+      },
+      "choices": [],
+      "figure_description": "",
+      "answer_value": "16",
+      "standards": [
+        "[12수학Ⅱ03-02]"
+      ],
+      "standard_steps": [
+        {
+          "code": "[12수학Ⅱ03-02]",
+          "subject": "수학Ⅱ",
+          "domain": "해석-적분",
+          "text": "함수의 실수배, 합, 차의 부정적분을 알고, 다항함수의 부정적분을 구할 수 있다.",
+          "role": "핵심",
+          "step": 1,
+          "application": "다항식의 부정적분과 적분상수를 구한다."
+        }
+      ],
+      "first_idea": "다항식을 적분하고 초기값으로 상수를 구한다.",
+      "difficulty": "하",
+      "difficulty_reason": "부정적분 공식의 직접 적용이다.",
+      "solution": [
+        "$F(x)=x^4-x^2+C$이고 $F(0)=4$에서 $C=4$이다. 따라서 $F(2)=16-4+4=16$이다."
+      ],
+      "alternatives": [],
+      "comparison": null,
+      "solution_diagram": null,
+      "response_rates": [
+        {
+          "source_id": "MEGA-2026-odd-PROB",
+          "form": "odd",
+          "cohort": "PROB",
+          "correct_pct": 86.0,
+          "provider_difficulty": "중하"
+        },
+        {
+          "source_id": "MEGA-2026-even-PROB",
+          "form": "even",
+          "cohort": "PROB",
+          "correct_pct": 86.0,
+          "provider_difficulty": "중하"
+        },
+        {
+          "source_id": "MEGA-2026-odd-CALC",
+          "form": "odd",
+          "cohort": "CALC",
+          "correct_pct": 94.0,
+          "provider_difficulty": "하"
+        },
+        {
+          "source_id": "MEGA-2026-even-CALC",
+          "form": "even",
+          "cohort": "CALC",
+          "correct_pct": 95.0,
+          "provider_difficulty": "하"
+        },
+        {
+          "source_id": "MEGA-2026-odd-GEO",
+          "form": "odd",
+          "cohort": "GEO",
+          "correct_pct": 93.0,
+          "provider_difficulty": "하"
+        },
+        {
+          "source_id": "MEGA-2026-even-GEO",
+          "form": "even",
+          "cohort": "GEO",
+          "correct_pct": 92.0,
+          "provider_difficulty": "하"
+        }
+      ],
+      "official_viewer": {
+        "mode": "external_link_only",
+        "official_page_url": "https://www.ebsi.co.kr/ebs/xip/xipa/retrieveSCVMainInfo.ebs?irecord=202511133&targetCd=D300",
+        "pdf_url": null,
+        "forms": {
+          "odd": {
+            "page": 6,
+            "form_page": 6,
+            "bbox_pt": [
+              436.5,
+              662.5,
+              717.0,
+              697.5
+            ]
+          },
+          "even": {
+            "page": 26,
+            "form_page": 6,
+            "bbox_pt": [
+              436.5,
+              662.5,
+              717.0,
+              697.5
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "CSAT-2026-MATH-COM-18",
+      "section": "COM",
+      "number": 18,
+      "title": "코사인값으로 삼각형 넓이 구하기",
+      "points": 3,
+      "response_type": "단답형",
+      "forms": {
+        "odd": {
+          "name": "홀수형",
+          "source_page": 7,
+          "form_page": 7,
+          "bbox_pt": [
+            88.0,
+            159.0,
+            329.5,
+            205.5
+          ],
+          "choice_order_in_odd": [],
+          "official_answer": 12
+        },
+        "even": {
+          "name": "짝수형",
+          "source_page": 27,
+          "form_page": 7,
+          "bbox_pt": [
+            88.0,
+            159.0,
+            329.5,
+            205.5
+          ],
+          "choice_order_in_odd": [],
+          "official_answer": 12
+        }
+      },
+      "choices": [],
+      "figure_description": "",
+      "answer_value": "12",
+      "standards": [
+        "[12수학Ⅰ02-02]",
+        "[12수학Ⅰ02-03]"
+      ],
+      "standard_steps": [
+        {
+          "code": "[12수학Ⅰ02-02]",
+          "subject": "수학Ⅰ",
+          "domain": "해석-삼각함수",
+          "text": "삼각함수의 뜻을 알고, 사인함수, 코사인함수, 탄젠트함수의 그래프를 그릴 수 있다.",
+          "role": "핵심",
+          "step": 1,
+          "application": "사인과 코사인의 관계로 양의 사인값을 구한다."
+        },
+        {
+          "code": "[12수학Ⅰ02-03]",
+          "subject": "수학Ⅰ",
+          "domain": "해석-삼각함수",
+          "text": "사인법칙과 코사인법칙을 이해하고, 이를 활용할 수 있다.",
+          "role": "핵심",
+          "step": 2,
+          "application": "두 변과 끼인각으로 삼각형 넓이를 계산한다."
+        }
+      ],
+      "first_idea": "내각의 사인값은 양수라는 점을 이용한다.",
+      "difficulty": "하",
+      "difficulty_reason": "사인과 코사인의 관계 및 넓이 공식의 직접 적용이다.",
+      "solution": [
+        "$0<\\angle\\mathrm{BAC}<\\pi$이므로 $\\sin(\\angle\\mathrm{BAC})=\\sqrt{1-\\frac9{25}}=\\frac45$이다.",
+        "넓이는 $\\frac12\\cdot5\\cdot6\\cdot\\frac45=12$이다."
+      ],
+      "alternatives": [],
+      "comparison": null,
+      "solution_diagram": null,
+      "response_rates": [
+        {
+          "source_id": "MEGA-2026-odd-PROB",
+          "form": "odd",
+          "cohort": "PROB",
+          "correct_pct": 73.0,
+          "provider_difficulty": "중"
+        },
+        {
+          "source_id": "MEGA-2026-even-PROB",
+          "form": "even",
+          "cohort": "PROB",
+          "correct_pct": 72.0,
+          "provider_difficulty": "중"
+        },
+        {
+          "source_id": "MEGA-2026-odd-CALC",
+          "form": "odd",
+          "cohort": "CALC",
+          "correct_pct": 92.0,
+          "provider_difficulty": "하"
+        },
+        {
+          "source_id": "MEGA-2026-even-CALC",
+          "form": "even",
+          "cohort": "CALC",
+          "correct_pct": 91.0,
+          "provider_difficulty": "하"
+        },
+        {
+          "source_id": "MEGA-2026-odd-GEO",
+          "form": "odd",
+          "cohort": "GEO",
+          "correct_pct": 90.0,
+          "provider_difficulty": "하"
+        },
+        {
+          "source_id": "MEGA-2026-even-GEO",
+          "form": "even",
+          "cohort": "GEO",
+          "correct_pct": 88.0,
+          "provider_difficulty": "중하"
+        }
+      ],
+      "official_viewer": {
+        "mode": "external_link_only",
+        "official_page_url": "https://www.ebsi.co.kr/ebs/xip/xipa/retrieveSCVMainInfo.ebs?irecord=202511133&targetCd=D300",
+        "pdf_url": null,
+        "forms": {
+          "odd": {
+            "page": 7,
+            "form_page": 7,
+            "bbox_pt": [
+              88.0,
+              159.0,
+              329.5,
+              205.5
+            ]
+          },
+          "even": {
+            "page": 27,
+            "form_page": 7,
+            "bbox_pt": [
+              88.0,
+              159.0,
+              329.5,
+              205.5
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "CSAT-2026-MATH-COM-19",
+      "section": "COM",
+      "number": 19,
+      "title": "닫힌구간에서 절댓값의 최댓값",
+      "points": 3,
+      "response_type": "단답형",
+      "forms": {
+        "odd": {
+          "name": "홀수형",
+          "source_page": 7,
+          "form_page": 7,
+          "bbox_pt": [
+            88.0,
+            600.5,
+            372.0,
+            678.0
+          ],
+          "choice_order_in_odd": [],
+          "official_answer": 15
+        },
+        "even": {
+          "name": "짝수형",
+          "source_page": 27,
+          "form_page": 7,
+          "bbox_pt": [
+            88.0,
+            600.5,
+            372.0,
+            678.0
+          ],
+          "choice_order_in_odd": [],
+          "official_answer": 15
+        }
+      },
+      "choices": [],
+      "figure_description": "",
+      "answer_value": "15",
+      "standards": [
+        "[12수학Ⅱ02-08]",
+        "[12수학Ⅱ02-10]"
+      ],
+      "standard_steps": [
+        {
+          "code": "[12수학Ⅱ02-08]",
+          "subject": "수학Ⅱ",
+          "domain": "해석-미분",
+          "text": "함수의 증가와 감소, 극대와 극소를 판정하고 설명할 수 있다.",
+          "role": "핵심",
+          "step": 1,
+          "application": "도함수의 부호로 극값 후보를 찾는다."
+        },
+        {
+          "code": "[12수학Ⅱ02-10]",
+          "subject": "수학Ⅱ",
+          "domain": "해석-미분",
+          "text": "방정식과 부등식에 대한 문제를 해결할 수 있다.",
+          "role": "핵심",
+          "step": 2,
+          "application": "함수값의 상하한으로 부등식의 매개변수를 정한다."
+        }
+      ],
+      "first_idea": "다항식의 최대·최소를 구한 뒤 절댓값을 비교한다.",
+      "difficulty": "중",
+      "difficulty_reason": "끝점과 극값을 모두 확인해야 한다.",
+      "solution": [
+        "$f(x)=2x^3+3x^2-12x-8$이라 하면 $f\\prime(x)=6(x+2)(x-1)$이다. 구간의 끝점 $-2,2$와 내부의 정지점 1을 조사한다.",
+        "$f(-2)=12$, $f(1)=-15$, $f(2)=-4$이므로 최댓값은 12, 최솟값은 -15이다. 따라서 $k$의 최솟값은 15이다."
+      ],
+      "alternatives": [],
+      "comparison": null,
+      "solution_diagram": null,
+      "response_rates": [
+        {
+          "source_id": "MEGA-2026-odd-PROB",
+          "form": "odd",
+          "cohort": "PROB",
+          "correct_pct": 58.0,
+          "provider_difficulty": "중상"
+        },
+        {
+          "source_id": "MEGA-2026-even-PROB",
+          "form": "even",
+          "cohort": "PROB",
+          "correct_pct": 56.0,
+          "provider_difficulty": "중상"
+        },
+        {
+          "source_id": "MEGA-2026-odd-CALC",
+          "form": "odd",
+          "cohort": "CALC",
+          "correct_pct": 82.0,
+          "provider_difficulty": "중하"
+        },
+        {
+          "source_id": "MEGA-2026-even-CALC",
+          "form": "even",
+          "cohort": "CALC",
+          "correct_pct": 82.0,
+          "provider_difficulty": "중하"
+        },
+        {
+          "source_id": "MEGA-2026-odd-GEO",
+          "form": "odd",
+          "cohort": "GEO",
+          "correct_pct": 77.0,
+          "provider_difficulty": "중"
+        },
+        {
+          "source_id": "MEGA-2026-even-GEO",
+          "form": "even",
+          "cohort": "GEO",
+          "correct_pct": 74.0,
+          "provider_difficulty": "중"
+        }
+      ],
+      "official_viewer": {
+        "mode": "external_link_only",
+        "official_page_url": "https://www.ebsi.co.kr/ebs/xip/xipa/retrieveSCVMainInfo.ebs?irecord=202511133&targetCd=D300",
+        "pdf_url": null,
+        "forms": {
+          "odd": {
+            "page": 7,
+            "form_page": 7,
+            "bbox_pt": [
+              88.0,
+              600.5,
+              372.0,
+              678.0
+            ]
+          },
+          "even": {
+            "page": 27,
+            "form_page": 7,
+            "bbox_pt": [
+              88.0,
+              600.5,
+              372.0,
+              678.0
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "CSAT-2026-MATH-COM-20",
+      "section": "COM",
+      "number": 20,
+      "title": "부분합을 빼서 얻는 점화식",
+      "points": 4,
+      "response_type": "단답형",
+      "forms": {
+        "odd": {
+          "name": "홀수형",
+          "source_page": 7,
+          "form_page": 7,
+          "bbox_pt": [
+            435.5,
+            164.0,
+            755.0,
+            758.5
+          ],
+          "choice_order_in_odd": [],
+          "official_answer": 130
+        },
+        "even": {
+          "name": "짝수형",
+          "source_page": 27,
+          "form_page": 7,
+          "bbox_pt": [
+            435.5,
+            164.0,
+            755.0,
+            758.5
+          ],
+          "choice_order_in_odd": [],
+          "official_answer": 130
+        }
+      },
+      "choices": [],
+      "figure_description": "",
+      "answer_value": "130",
+      "standards": [
+        "[12수학Ⅰ03-04]",
+        "[12수학Ⅰ03-06]"
+      ],
+      "standard_steps": [
+        {
+          "code": "[12수학Ⅰ03-04]",
+          "subject": "수학Ⅰ",
+          "domain": "대수-수열",
+          "text": "$\\sum$의 뜻을 알고, 그 성질을 이해하고, 이를 활용할 수 있다.",
+          "role": "핵심",
+          "step": 3,
+          "application": "여러 항을 점화식에 맞게 묶어 합을 계산한다.",
+          "verified_text": "$\\sum$의 뜻을 알고, 그 성질을 이해하고, 이를 활용할 수 있다.",
+          "verification_url": "https://www.jbe.go.kr/office/board/download.jbe?boardId=BBS_0000191&dataSid=329030&fileSid=272916",
+          "verification_location": "교육부 수학과 교육과정, 인쇄 65쪽 (PDF 71쪽)",
+          "source_text": "의 뜻을 알고, 그 성질을 이해하고, 이를 활용할 수 있다."
+        },
+        {
+          "code": "[12수학Ⅰ03-06]",
+          "subject": "수학Ⅰ",
+          "domain": "대수-수열",
+          "text": "수열의 귀납적 정의를 이해한다.",
+          "role": "핵심",
+          "step": 1,
+          "application": "연속한 부분합의 차에서 점화식을 도출한다."
+        }
+      ],
+      "first_idea": "연속한 부분합의 차이를 취해 묶음의 값을 구한다.",
+      "difficulty": "중",
+      "difficulty_reason": "점화식의 적용 범위와 첫 두 항의 별도 처리가 중요하다.",
+      "solution": [
+        "다항식 부분의 차는 $\\frac16\\{(n+1)^2-(n+1)-n^2+n\\}=\\frac n3$이다. 따라서 $f(n)=\\frac n3$, $2a_n+a_{n+1}=n$이다.",
+        "$n=2$인 부분합 조건은 $7+a_2=\\frac23a_2+\\frac13+10$이므로 $p=a_2=10$이다.",
+        "$q=7+10+\\sum_{k=1}^5(2k+1)=17+35=52$이다. 따라서 $\\frac{p q}{f(12)}=\\frac{10\\cdot52}{4}=130$이다."
+      ],
+      "alternatives": [],
+      "comparison": null,
+      "solution_diagram": null,
+      "response_rates": [
+        {
+          "source_id": "MEGA-2026-odd-PROB",
+          "form": "odd",
+          "cohort": "PROB",
+          "correct_pct": 37.0,
+          "provider_difficulty": "상"
+        },
+        {
+          "source_id": "MEGA-2026-even-PROB",
+          "form": "even",
+          "cohort": "PROB",
+          "correct_pct": 35.0,
+          "provider_difficulty": "상"
+        },
+        {
+          "source_id": "MEGA-2026-odd-CALC",
+          "form": "odd",
+          "cohort": "CALC",
+          "correct_pct": 70.0,
+          "provider_difficulty": "중"
+        },
+        {
+          "source_id": "MEGA-2026-even-CALC",
+          "form": "even",
+          "cohort": "CALC",
+          "correct_pct": 69.0,
+          "provider_difficulty": "중"
+        },
+        {
+          "source_id": "MEGA-2026-odd-GEO",
+          "form": "odd",
+          "cohort": "GEO",
+          "correct_pct": 58.0,
+          "provider_difficulty": "중상"
+        },
+        {
+          "source_id": "MEGA-2026-even-GEO",
+          "form": "even",
+          "cohort": "GEO",
+          "correct_pct": 54.0,
+          "provider_difficulty": "중상"
+        }
+      ],
+      "official_viewer": {
+        "mode": "external_link_only",
+        "official_page_url": "https://www.ebsi.co.kr/ebs/xip/xipa/retrieveSCVMainInfo.ebs?irecord=202511133&targetCd=D300",
+        "pdf_url": null,
+        "forms": {
+          "odd": {
+            "page": 7,
+            "form_page": 7,
+            "bbox_pt": [
+              435.5,
+              164.0,
+              755.0,
+              758.5
+            ]
+          },
+          "even": {
+            "page": 27,
+            "form_page": 7,
+            "bbox_pt": [
+              435.5,
+              164.0,
+              755.0,
+              758.5
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "CSAT-2026-MATH-COM-21",
+      "section": "COM",
+      "number": 21,
+      "title": "우극한의 부호와 삼차함수의 인수",
+      "points": 4,
+      "response_type": "단답형",
+      "forms": {
+        "odd": {
+          "name": "홀수형",
+          "source_page": 8,
+          "form_page": 8,
+          "bbox_pt": [
+            87.0,
+            159.0,
+            406.5,
+            469.5
+          ],
+          "choice_order_in_odd": [],
+          "official_answer": 65
+        },
+        "even": {
+          "name": "짝수형",
+          "source_page": 28,
+          "form_page": 8,
+          "bbox_pt": [
+            87.0,
+            159.0,
+            406.5,
+            469.5
+          ],
+          "choice_order_in_odd": [],
+          "official_answer": 65
+        }
+      },
+      "choices": [],
+      "figure_description": "",
+      "answer_value": "65",
+      "standards": [
+        "[12수학Ⅱ01-02]",
+        "[12수학Ⅱ01-03]",
+        "[10수학01-04]"
+      ],
+      "standard_steps": [
+        {
+          "code": "[12수학Ⅱ01-02]",
+          "subject": "수학Ⅱ",
+          "domain": "해석-함수의 극한과 연속",
+          "text": "함수의 극한에 대한 성질을 이해하고, 함수의 극한값을 구할 수 있다.",
+          "role": "핵심",
+          "step": 1,
+          "application": "분모가 0인 지점에서 유한한 우극한 조건을 적용한다."
+        },
+        {
+          "code": "[12수학Ⅱ01-03]",
+          "subject": "수학Ⅱ",
+          "domain": "해석-함수의 극한과 연속",
+          "text": "함수의 연속의 뜻을 안다.",
+          "role": "핵심",
+          "step": 1,
+          "application": "접합점의 연속성으로 f(t)=0을 얻는다."
+        },
+        {
+          "code": "[10수학01-04]",
+          "subject": "수학",
+          "domain": "문자와 식 - 인수분해",
+          "text": "다항식의 인수분해를 할 수 있다.",
+          "role": "선수",
+          "step": 1,
+          "application": "다항함수의 두 근을 이용하여 인수분해한다."
+        }
+      ],
+      "first_idea": "유한한 극한으로 0과 2를 근으로 확보하고 부호가 바뀌는 구간을 찾는다.",
+      "difficulty": "상",
+      "difficulty_reason": "접합점과 남은 근의 순서, 우극한의 경계를 함께 분류해야 한다.",
+      "solution": [
+        "(가)에서 $f(0)=f(2)=0$이므로 $f(x)=c x(x-2)(x-r)\\ (c>0)$로 놓는다. 연속성으로 $f(t)=0$이므로 $t\\in\\{0,2,r\\}$이다. 약분한 식의 우극한은 $a<t$에서 $-c(a-r)$, $a\\geq t$에서 $c(a-r)$이다.",
+        "$t=r$이면 음수가 되는 자연수가 없다. $t=0$이면 양의 자연수에서 $c(m-r)<0$이므로 두 원소를 갖기 위해 $2<r\\leq3$이어야 한다. 이때 $g(1)=c(r-1)>0$이므로 $-\\frac72g(1)<0$가 되어 자연수 집합이라는 조건에 어긋난다.",
+        "따라서 $t=2$이다. $r\\leq2$이면 음수가 되는 자연수는 많아야 1 하나뿐이다. $r>2$일 때 음수가 되는 자연수는 $2\\leq m<r$이므로 정확히 두 개라는 조건에서 $3<r\\leq4$, 그 집합은 $\\{2,3\\}$이다.",
+        "$g(-1)=3c(r+1)$, $-\\frac72g(1)=\\frac72c(r-1)$이다. 두 값의 비 $\\frac{6(r+1)}{7(r-1)}$은 $3<r\\leq4$에서 1보다 크므로 첫 값이 3, 둘째 값이 2이다. 연립하면 $r=\\frac{11}{3}$, $c=\\frac3{14}$이다.",
+        "$g(-5)=-f(-5)=\\frac3{14}\\cdot35\\cdot\\frac{26}{3}=65$이다."
+      ],
+      "alternatives": [],
+      "comparison": null,
+      "solution_diagram": null,
+      "response_rates": [
+        {
+          "source_id": "MEGA-2026-odd-PROB",
+          "form": "odd",
+          "cohort": "PROB",
+          "correct_pct": 2.0,
+          "provider_difficulty": "최상"
+        },
+        {
+          "source_id": "MEGA-2026-even-PROB",
+          "form": "even",
+          "cohort": "PROB",
+          "correct_pct": 1.0,
+          "provider_difficulty": "최상"
+        },
+        {
+          "source_id": "MEGA-2026-odd-CALC",
+          "form": "odd",
+          "cohort": "CALC",
+          "correct_pct": 13.0,
+          "provider_difficulty": "최상"
+        },
+        {
+          "source_id": "MEGA-2026-even-CALC",
+          "form": "even",
+          "cohort": "CALC",
+          "correct_pct": 11.0,
+          "provider_difficulty": "최상"
+        },
+        {
+          "source_id": "MEGA-2026-odd-GEO",
+          "form": "odd",
+          "cohort": "GEO",
+          "correct_pct": 6.0,
+          "provider_difficulty": "최상"
+        },
+        {
+          "source_id": "MEGA-2026-even-GEO",
+          "form": "even",
+          "cohort": "GEO",
+          "correct_pct": 4.0,
+          "provider_difficulty": "최상"
+        }
+      ],
+      "official_viewer": {
+        "mode": "external_link_only",
+        "official_page_url": "https://www.ebsi.co.kr/ebs/xip/xipa/retrieveSCVMainInfo.ebs?irecord=202511133&targetCd=D300",
+        "pdf_url": null,
+        "forms": {
+          "odd": {
+            "page": 8,
+            "form_page": 8,
+            "bbox_pt": [
+              87.0,
+              159.0,
+              406.5,
+              469.5
+            ]
+          },
+          "even": {
+            "page": 28,
+            "form_page": 8,
+            "bbox_pt": [
+              87.0,
+              159.0,
+              406.5,
+              469.5
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "CSAT-2026-MATH-COM-22",
+      "section": "COM",
+      "number": 22,
+      "title": "로그곡선의 반사와 확대",
+      "points": 4,
+      "response_type": "단답형",
+      "forms": {
+        "odd": {
+          "name": "홀수형",
+          "source_page": 8,
+          "form_page": 8,
+          "bbox_pt": [
+            435.5,
+            159.0,
+            749.0,
+            313.0
+          ],
+          "choice_order_in_odd": [],
+          "official_answer": 457
+        },
+        "even": {
+          "name": "짝수형",
+          "source_page": 28,
+          "form_page": 8,
+          "bbox_pt": [
+            435.5,
+            159.0,
+            749.0,
+            313.0
+          ],
+          "choice_order_in_odd": [],
+          "official_answer": 457
+        }
+      },
+      "choices": [],
+      "figure_description": "",
+      "answer_value": "457",
+      "standards": [
+        "[12수학Ⅰ01-07]",
+        "[10수학02-09]",
+        "[10수학02-02]"
+      ],
+      "standard_steps": [
+        {
+          "code": "[12수학Ⅰ01-07]",
+          "subject": "수학Ⅰ",
+          "domain": "해석-지수함수와 로그함수",
+          "text": "지수함수와 로그함수의 그래프를 그릴 수 있고, 그 성질을 이해한다.",
+          "role": "핵심",
+          "step": 2,
+          "application": "지수곡선과 반직선의 교점 위치를 판단한다."
+        },
+        {
+          "code": "[10수학02-09]",
+          "subject": "수학",
+          "domain": "기하",
+          "text": "원점, x축, y축, 직선 y=x에 대한 대칭이동의 의미를 이해한다.",
+          "role": "선수",
+          "step": 1,
+          "application": "직선 y=x에 대한 대칭으로 좌표를 바꾼다."
+        },
+        {
+          "code": "[10수학02-02]",
+          "subject": "수학",
+          "domain": "기하",
+          "text": "선분의 내분과 외분을 이해하고, 내분점과 외분점의 좌표를 구할 수 있다.",
+          "role": "선수",
+          "step": 3,
+          "application": "중점 좌표로 두 일차방정식을 만든다."
+        }
+      ],
+      "first_idea": "로그식을 지수식으로 바꾸면 반사한 점을 두 배 확대한 점이 보인다.",
+      "difficulty": "상",
+      "difficulty_reason": "반사·확대와 제1사분면에서 교점의 유일성을 연결한다.",
+      "solution": [
+        "$16^b=8a+2$이므로 $4^{2b-1}-\\frac12=2a$이다. 따라서 $(2b,2a)$는 $\\mathrm B$가 놓인 지수곡선 위의 점이면서 $(b,a)$와 원점을 잇는 반직선 위에 있다.",
+        "$y=4^{x-1}-\\frac12$는 아래로 볼록하고 $x=0$에서 음수이다. 따라서 원점에서 제1사분면으로 나가는 반직선과는 한 점에서만 만난다. 그러므로 $\\mathrm B=(2b,2a)$이다.",
+        "중점 조건에서 $a+2b=\\frac{77}{4}$, $2a+b=\\frac{133}{4}$이다. 이를 풀면 $a=\\frac{63}{4}$, $b=\\frac74$이다.",
+        "$ab=\\frac{441}{16}$이므로 $p+q=16+441=457$이다."
+      ],
+      "alternatives": [],
+      "comparison": null,
+      "solution_diagram": null,
+      "response_rates": [
+        {
+          "source_id": "MEGA-2026-odd-PROB",
+          "form": "odd",
+          "cohort": "PROB",
+          "correct_pct": 2.0,
+          "provider_difficulty": "최상"
+        },
+        {
+          "source_id": "MEGA-2026-even-PROB",
+          "form": "even",
+          "cohort": "PROB",
+          "correct_pct": 1.0,
+          "provider_difficulty": "최상"
+        },
+        {
+          "source_id": "MEGA-2026-odd-CALC",
+          "form": "odd",
+          "cohort": "CALC",
+          "correct_pct": 14.0,
+          "provider_difficulty": "최상"
+        },
+        {
+          "source_id": "MEGA-2026-even-CALC",
+          "form": "even",
+          "cohort": "CALC",
+          "correct_pct": 13.0,
+          "provider_difficulty": "최상"
+        },
+        {
+          "source_id": "MEGA-2026-odd-GEO",
+          "form": "odd",
+          "cohort": "GEO",
+          "correct_pct": 7.0,
+          "provider_difficulty": "최상"
+        },
+        {
+          "source_id": "MEGA-2026-even-GEO",
+          "form": "even",
+          "cohort": "GEO",
+          "correct_pct": 5.0,
+          "provider_difficulty": "최상"
+        }
+      ],
+      "official_viewer": {
+        "mode": "external_link_only",
+        "official_page_url": "https://www.ebsi.co.kr/ebs/xip/xipa/retrieveSCVMainInfo.ebs?irecord=202511133&targetCd=D300",
+        "pdf_url": null,
+        "forms": {
+          "odd": {
+            "page": 8,
+            "form_page": 8,
+            "bbox_pt": [
+              435.5,
+              159.0,
+              749.0,
+              313.0
+            ]
+          },
+          "even": {
+            "page": 28,
+            "form_page": 8,
+            "bbox_pt": [
+              435.5,
+              159.0,
+              749.0,
+              313.0
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "CSAT-2026-MATH-PROB-23",
+      "section": "PROB",
+      "number": 23,
+      "title": "네 문자의 중복순열",
+      "points": 2,
+      "response_type": "객관식",
+      "forms": {
+        "odd": {
+          "name": "홀수형",
+          "source_page": 9,
+          "form_page": 9,
+          "bbox_pt": [
+            86.0,
+            252.5,
+            388.5,
+            339.0
+          ],
+          "choice_order_in_odd": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "official_answer": 3
+        },
+        "even": {
+          "name": "짝수형",
+          "source_page": 29,
+          "form_page": 9,
+          "bbox_pt": [
+            86.0,
+            252.5,
+            388.5,
+            339.0
+          ],
+          "choice_order_in_odd": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "official_answer": 3
+        }
+      },
+      "choices": [
+        "56",
+        "60",
+        "64",
+        "68",
+        "72"
+      ],
+      "figure_description": "",
+      "answer_value": "64",
+      "standards": [
+        "[12확통01-01]"
+      ],
+      "standard_steps": [
+        {
+          "code": "[12확통01-01]",
+          "subject": "확률과 통계",
+          "domain": "확률과 통계-경우의 수",
+          "text": "원순열, 중복순열, 같은 것이 있는 순열을 이해하고, 그 순열의 수를 구할 수 있다.",
+          "role": "핵심",
+          "step": 1,
+          "application": "중복순열의 수를 계산한다."
+        }
+      ],
+      "first_idea": "세 자리마다 네 문자 중 하나를 고른다.",
+      "difficulty": "하",
+      "difficulty_reason": "중복순열 공식의 직접 적용이다.",
+      "solution": [
+        "각 자리의 선택이 4가지이므로 $4^3=64$이다."
+      ],
+      "alternatives": [],
+      "comparison": null,
+      "solution_diagram": null,
+      "response_rates": [
+        {
+          "source_id": "MEGA-2026-odd-PROB",
+          "form": "odd",
+          "cohort": "PROB",
+          "correct_pct": 90.0,
+          "provider_difficulty": "하"
+        },
+        {
+          "source_id": "MEGA-2026-even-PROB",
+          "form": "even",
+          "cohort": "PROB",
+          "correct_pct": 90.0,
+          "provider_difficulty": "하"
+        }
+      ],
+      "official_viewer": {
+        "mode": "external_link_only",
+        "official_page_url": "https://www.ebsi.co.kr/ebs/xip/xipa/retrieveSCVMainInfo.ebs?irecord=202511133&targetCd=D300",
+        "pdf_url": null,
+        "forms": {
+          "odd": {
+            "page": 9,
+            "form_page": 9,
+            "bbox_pt": [
+              86.0,
+              252.5,
+              388.5,
+              339.0
+            ]
+          },
+          "even": {
+            "page": 29,
+            "form_page": 9,
+            "bbox_pt": [
+              86.0,
+              252.5,
+              388.5,
+              339.0
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "CSAT-2026-MATH-PROB-24",
+      "section": "PROB",
+      "number": 24,
+      "title": "조건부확률과 덧셈정리",
+      "points": 3,
+      "response_type": "객관식",
+      "forms": {
+        "odd": {
+          "name": "홀수형",
+          "source_page": 9,
+          "form_page": 9,
+          "bbox_pt": [
+            435.5,
+            229.5,
+            726.0,
+            363.0
+          ],
+          "choice_order_in_odd": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "official_answer": 1
+        },
+        "even": {
+          "name": "짝수형",
+          "source_page": 29,
+          "form_page": 9,
+          "bbox_pt": [
+            435.5,
+            229.5,
+            726.0,
+            363.0
+          ],
+          "choice_order_in_odd": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "official_answer": 1
+        }
+      },
+      "choices": [
+        "$\\frac7{10}$",
+        "$\\frac34$",
+        "$\\frac45$",
+        "$\\frac{17}{20}$",
+        "$\\frac9{10}$"
+      ],
+      "figure_description": "",
+      "answer_value": "$\\frac7{10}$",
+      "standards": [
+        "[12확통02-03]",
+        "[12확통02-05]"
+      ],
+      "standard_steps": [
+        {
+          "code": "[12확통02-03]",
+          "subject": "확률과 통계",
+          "domain": "확률과 통계-확률",
+          "text": "확률의 덧셈정리를 이해하고, 이를 활용할 수 있다.",
+          "role": "핵심",
+          "step": 1,
+          "application": "덧셈정리로 B의 확률을 구한다."
+        },
+        {
+          "code": "[12확통02-05]",
+          "subject": "확률과 통계",
+          "domain": "확률과 통계-확률",
+          "text": "조건부확률의 의미를 이해하고, 이를 구할 수 있다.",
+          "role": "핵심",
+          "step": 1,
+          "application": "조건부확률에서 교집합 확률을 구한다."
+        }
+      ],
+      "first_idea": "먼저 교집합 확률을 구한다.",
+      "difficulty": "하",
+      "difficulty_reason": "조건부확률과 덧셈정리를 연이어 적용한다.",
+      "solution": [
+        "$\\mathrm P(A\\cap B)=\\mathrm P(A)\\mathrm P(B\\mid A)=\\frac1{10}$이다. 덧셈정리에 따라 $\\mathrm P(B)=1-\\frac25+\\frac1{10}=\\frac7{10}$이다."
+      ],
+      "alternatives": [],
+      "comparison": null,
+      "solution_diagram": null,
+      "response_rates": [
+        {
+          "source_id": "MEGA-2026-odd-PROB",
+          "form": "odd",
+          "cohort": "PROB",
+          "correct_pct": 74.0,
+          "provider_difficulty": "중"
+        },
+        {
+          "source_id": "MEGA-2026-even-PROB",
+          "form": "even",
+          "cohort": "PROB",
+          "correct_pct": 73.0,
+          "provider_difficulty": "중"
+        }
+      ],
+      "official_viewer": {
+        "mode": "external_link_only",
+        "official_page_url": "https://www.ebsi.co.kr/ebs/xip/xipa/retrieveSCVMainInfo.ebs?irecord=202511133&targetCd=D300",
+        "pdf_url": null,
+        "forms": {
+          "odd": {
+            "page": 9,
+            "form_page": 9,
+            "bbox_pt": [
+              435.5,
+              229.5,
+              726.0,
+              363.0
+            ]
+          },
+          "even": {
+            "page": 29,
+            "form_page": 9,
+            "bbox_pt": [
+              435.5,
+              229.5,
+              726.0,
+              363.0
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "CSAT-2026-MATH-PROB-25",
+      "section": "PROB",
+      "number": 25,
+      "title": "서로 겹치지 않는 두 선택 조건",
+      "points": 3,
+      "response_type": "객관식",
+      "forms": {
+        "odd": {
+          "name": "홀수형",
+          "source_page": 10,
+          "form_page": 10,
+          "bbox_pt": [
+            87.0,
+            159.0,
+            398.5,
+            432.0
+          ],
+          "choice_order_in_odd": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "official_answer": 2
+        },
+        "even": {
+          "name": "짝수형",
+          "source_page": 30,
+          "form_page": 10,
+          "bbox_pt": [
+            87.0,
+            159.0,
+            398.5,
+            432.0
+          ],
+          "choice_order_in_odd": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "official_answer": 2
+        }
+      },
+      "choices": [
+        "$\\frac7{15}$",
+        "$\\frac8{15}$",
+        "$\\frac35$",
+        "$\\frac23$",
+        "$\\frac{11}{15}$"
+      ],
+      "figure_description": "흰 공 1,2,3,4,5와 검은 공 2,3,4,5,6을 담은 주머니.",
+      "answer_value": "$\\frac8{15}$",
+      "standards": [
+        "[12확통02-01]",
+        "[12확통02-03]"
+      ],
+      "standard_steps": [
+        {
+          "code": "[12확통02-01]",
+          "subject": "확률과 통계",
+          "domain": "확률과 통계-확률",
+          "text": "통계적 확률과 수학적 확률의 의미를 이해한다.",
+          "role": "핵심",
+          "step": 1,
+          "application": "공 두 개를 뽑는 동등한 경우를 센다."
+        },
+        {
+          "code": "[12확통02-03]",
+          "subject": "확률과 통계",
+          "domain": "확률과 통계-확률",
+          "text": "확률의 덧셈정리를 이해하고, 이를 활용할 수 있다.",
+          "role": "핵심",
+          "step": 2,
+          "application": "겹치지 않는 두 사건의 확률을 더한다."
+        }
+      ],
+      "first_idea": "같은 색인 사건과 같은 숫자인 사건이 서로 겹치는지 살핀다.",
+      "difficulty": "중",
+      "difficulty_reason": "공을 구별하여 세고 두 사건의 교집합이 없음을 확인한다.",
+      "solution": [
+        "전체 경우의 수는 $\\binom{10}{2}=45$이다. 같은 색인 경우는 $2\\binom52=20$개이다.",
+        "같은 숫자인 경우는 흰 공과 검은 공에서 2,3,4,5를 하나씩 맞추는 4개이다. 같은 색이면서 같은 숫자인 두 공은 없으므로 확률은 $\\frac{20+4}{45}=\\frac8{15}$이다."
+      ],
+      "alternatives": [],
+      "comparison": null,
+      "solution_diagram": null,
+      "response_rates": [
+        {
+          "source_id": "MEGA-2026-odd-PROB",
+          "form": "odd",
+          "cohort": "PROB",
+          "correct_pct": 80.0,
+          "provider_difficulty": "중하"
+        },
+        {
+          "source_id": "MEGA-2026-even-PROB",
+          "form": "even",
+          "cohort": "PROB",
+          "correct_pct": 79.0,
+          "provider_difficulty": "중"
+        }
+      ],
+      "official_viewer": {
+        "mode": "external_link_only",
+        "official_page_url": "https://www.ebsi.co.kr/ebs/xip/xipa/retrieveSCVMainInfo.ebs?irecord=202511133&targetCd=D300",
+        "pdf_url": null,
+        "forms": {
+          "odd": {
+            "page": 10,
+            "form_page": 10,
+            "bbox_pt": [
+              87.0,
+              159.0,
+              398.5,
+              432.0
+            ]
+          },
+          "even": {
+            "page": 30,
+            "form_page": 10,
+            "bbox_pt": [
+              87.0,
+              159.0,
+              398.5,
+              432.0
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "CSAT-2026-MATH-PROB-26",
+      "section": "PROB",
+      "number": 26,
+      "title": "신뢰구간의 길이",
+      "points": 3,
+      "response_type": "객관식",
+      "forms": {
+        "odd": {
+          "name": "홀수형",
+          "source_page": 10,
+          "form_page": 10,
+          "bbox_pt": [
+            435.5,
+            159.0,
+            724.5,
+            299.0
+          ],
+          "choice_order_in_odd": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "official_answer": 5
+        },
+        "even": {
+          "name": "짝수형",
+          "source_page": 30,
+          "form_page": 10,
+          "bbox_pt": [
+            435.5,
+            159.0,
+            724.5,
+            299.0
+          ],
+          "choice_order_in_odd": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "official_answer": 5
+        }
+      },
+      "choices": [
+        "5.1",
+        "5.2",
+        "5.3",
+        "5.4",
+        "5.5"
+      ],
+      "figure_description": "",
+      "answer_value": "5.5",
+      "standards": [
+        "[12확통03-06]",
+        "[12확통03-07]"
+      ],
+      "standard_steps": [
+        {
+          "code": "[12확통03-06]",
+          "subject": "확률과 통계",
+          "domain": "확률과 통계-통계",
+          "text": "표본평균과 모평균의 관계를 이해하고 설명할 수 있다.",
+          "role": "핵심",
+          "step": 1,
+          "application": "표본평균의 표준오차를 계산한다."
+        },
+        {
+          "code": "[12확통03-07]",
+          "subject": "확률과 통계",
+          "domain": "확률과 통계-통계",
+          "text": "모평균을 추정하고, 그 결과를 해석할 수 있다.",
+          "role": "핵심",
+          "step": 1,
+          "application": "신뢰구간의 길이로 상한을 구한다."
+        }
+      ],
+      "first_idea": "신뢰구간의 전체 길이는 오차한계의 두 배이다.",
+      "difficulty": "하",
+      "difficulty_reason": "신뢰구간 공식에 수치를 대입한다.",
+      "solution": [
+        "오차한계는 $2.58\\cdot\\frac5{\\sqrt{36}}=2.15$이다. 따라서 $a-1.2=2\\cdot2.15=4.3$이므로 $a=5.5$이다."
+      ],
+      "alternatives": [],
+      "comparison": null,
+      "solution_diagram": null,
+      "response_rates": [
+        {
+          "source_id": "MEGA-2026-odd-PROB",
+          "form": "odd",
+          "cohort": "PROB",
+          "correct_pct": 73.0,
+          "provider_difficulty": "중"
+        },
+        {
+          "source_id": "MEGA-2026-even-PROB",
+          "form": "even",
+          "cohort": "PROB",
+          "correct_pct": 72.0,
+          "provider_difficulty": "중"
+        }
+      ],
+      "official_viewer": {
+        "mode": "external_link_only",
+        "official_page_url": "https://www.ebsi.co.kr/ebs/xip/xipa/retrieveSCVMainInfo.ebs?irecord=202511133&targetCd=D300",
+        "pdf_url": null,
+        "forms": {
+          "odd": {
+            "page": 10,
+            "form_page": 10,
+            "bbox_pt": [
+              435.5,
+              159.0,
+              724.5,
+              299.0
+            ]
+          },
+          "even": {
+            "page": 30,
+            "form_page": 10,
+            "bbox_pt": [
+              435.5,
+              159.0,
+              724.5,
+              299.0
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "CSAT-2026-MATH-PROB-27",
+      "section": "PROB",
+      "number": 27,
+      "title": "확률분포의 완성과 분산의 변환",
+      "points": 3,
+      "response_type": "객관식",
+      "forms": {
+        "odd": {
+          "name": "홀수형",
+          "source_page": 11,
+          "form_page": 11,
+          "bbox_pt": [
+            87.0,
+            159.0,
+            395.5,
+            321.5
+          ],
+          "choice_order_in_odd": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "official_answer": 4
+        },
+        "even": {
+          "name": "짝수형",
+          "source_page": 31,
+          "form_page": 11,
+          "bbox_pt": [
+            87.0,
+            159.0,
+            395.5,
+            321.5
+          ],
+          "choice_order_in_odd": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "official_answer": 4
+        }
+      },
+      "choices": [
+        "36",
+        "39",
+        "42",
+        "45",
+        "48"
+      ],
+      "figure_description": "",
+      "answer_value": "45",
+      "standards": [
+        "[12확통03-01]",
+        "[12확통03-02]"
+      ],
+      "standard_steps": [
+        {
+          "code": "[12확통03-01]",
+          "subject": "확률과 통계",
+          "domain": "확률과 통계-통계",
+          "text": "확률변수와 확률분포의 뜻을 안다.",
+          "role": "핵심",
+          "step": 1,
+          "application": "확률의 합으로 미지의 확률 a를 구한다."
+        },
+        {
+          "code": "[12확통03-02]",
+          "subject": "확률과 통계",
+          "domain": "확률과 통계-통계",
+          "text": "이산확률변수의 기댓값(평균)과 표준편차를 구할 수 있다.",
+          "role": "핵심",
+          "step": 2,
+          "application": "평균과 제곱평균으로 분산을 구한다.",
+          "source_domain": "확률과 통계-확률",
+          "verification_url": "https://www.jbe.go.kr/office/board/download.jbe?boardId=BBS_0000191&dataSid=329030&fileSid=272916",
+          "verification_location": "교육부 수학과 교육과정, 인쇄 98쪽 (PDF 104쪽)"
+        }
+      ],
+      "first_idea": "확률의 총합으로 a를 구한 뒤 분산 변환을 적용한다.",
+      "difficulty": "중",
+      "difficulty_reason": "확률분포를 정리하고 평균·제곱평균을 계산한다.",
+      "solution": [
+        "앞의 네 확률의 합은 $\\frac{1+1+3+5}{12}=\\frac56$이므로 $a=\\frac16$이다.",
+        "$\\mathrm E(X)=\\frac{1+6+15+8}{12}=\\frac52$, $\\mathrm E(X^2)=\\frac{1+12+45+32}{12}=\\frac{15}{2}$이다. 따라서 $\\mathrm V(X)=\\frac{15}{2}-\\frac{25}{4}=\\frac54$이다.",
+        "$\\mathrm V\\left(\\frac1a X\\right)=36\\cdot\\frac54=45$이다."
+      ],
+      "alternatives": [],
+      "comparison": null,
+      "solution_diagram": null,
+      "response_rates": [
+        {
+          "source_id": "MEGA-2026-odd-PROB",
+          "form": "odd",
+          "cohort": "PROB",
+          "correct_pct": 77.0,
+          "provider_difficulty": "중"
+        },
+        {
+          "source_id": "MEGA-2026-even-PROB",
+          "form": "even",
+          "cohort": "PROB",
+          "correct_pct": 76.0,
+          "provider_difficulty": "중"
+        }
+      ],
+      "official_viewer": {
+        "mode": "external_link_only",
+        "official_page_url": "https://www.ebsi.co.kr/ebs/xip/xipa/retrieveSCVMainInfo.ebs?irecord=202511133&targetCd=D300",
+        "pdf_url": null,
+        "forms": {
+          "odd": {
+            "page": 11,
+            "form_page": 11,
+            "bbox_pt": [
+              87.0,
+              159.0,
+              395.5,
+              321.5
+            ]
+          },
+          "even": {
+            "page": 31,
+            "form_page": 11,
+            "bbox_pt": [
+              87.0,
+              159.0,
+              395.5,
+              321.5
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "CSAT-2026-MATH-PROB-28",
+      "section": "PROB",
+      "number": 28,
+      "title": "상자별 공 개수의 차와 조건부확률",
+      "points": 4,
+      "response_type": "객관식",
+      "forms": {
+        "odd": {
+          "name": "홀수형",
+          "source_page": 11,
+          "form_page": 11,
+          "bbox_pt": [
+            435.5,
+            159.0,
+            755.5,
+            553.5
+          ],
+          "choice_order_in_odd": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "official_answer": 2
+        },
+        "even": {
+          "name": "짝수형",
+          "source_page": 31,
+          "form_page": 11,
+          "bbox_pt": [
+            435.5,
+            159.0,
+            755.5,
+            553.5
+          ],
+          "choice_order_in_odd": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "official_answer": 2
+        }
+      },
+      "choices": [
+        "$\\frac18$",
+        "$\\frac3{16}$",
+        "$\\frac14$",
+        "$\\frac5{16}$",
+        "$\\frac38$"
+      ],
+      "figure_description": "공 16개와 1부터 6까지 번호를 붙인 여섯 빈 상자.",
+      "answer_value": "$\\frac3{16}$",
+      "standards": [
+        "[12확통02-05]",
+        "[12확통02-07]"
+      ],
+      "standard_steps": [
+        {
+          "code": "[12확통02-05]",
+          "subject": "확률과 통계",
+          "domain": "확률과 통계-확률",
+          "text": "조건부확률의 의미를 이해하고, 이를 구할 수 있다.",
+          "role": "핵심",
+          "step": 4,
+          "application": "조건 사건의 개수로 교집합의 개수를 나눈다."
+        },
+        {
+          "code": "[12확통02-07]",
+          "subject": "확률과 통계",
+          "domain": "확률과 통계-확률",
+          "text": "확률의 곱셈정리를 이해하고, 이를 활용할 수 있다.",
+          "role": "핵심",
+          "step": 3,
+          "application": "네 시행에서 분류별 선택 수를 곱한다."
+        }
+      ],
+      "first_idea": "각 눈이 총개수의 홀짝과 두 상자 차이에 주는 영향을 표로 정리한다.",
+      "difficulty": "상",
+      "difficulty_reason": "조건 사건과 목표 사건을 동시에 만족하는 반복 시행을 세어야 한다.",
+      "solution": [
+        "홀수 눈의 횟수를 $o$, 눈 4,2,6의 횟수를 각각 $w,t,s$라 하자. 총개수가 홀수일 조건은 $t+s$가 홀수인 것이고, 3번 상자와 2번 상자의 공 개수 차는 $o-w-t$이다.",
+        "조건 사건의 경우의 수는 눈 2 또는 6이 1회 혹은 3회 나오는 경우이므로 $\\binom41 2\\cdot4^3+\\binom43 2^3\\cdot4=640$이다.",
+        "$o+w+t+s=4$, $o-w-t=1$, $t+s$ 홀수를 동시에 만족하는 경우는 $(o,w,t,s)=(1,0,0,3),(2,1,0,1)$이다. 각각 $4\\cdot3=12$개, $\\frac{4!}{2!}3^2=108$개이다.",
+        "따라서 조건부확률은 $\\frac{12+108}{640}=\\frac3{16}$이다."
+      ],
+      "alternatives": [],
+      "comparison": null,
+      "solution_diagram": null,
+      "response_rates": [
+        {
+          "source_id": "MEGA-2026-odd-PROB",
+          "form": "odd",
+          "cohort": "PROB",
+          "correct_pct": 43.0,
+          "provider_difficulty": "상"
+        },
+        {
+          "source_id": "MEGA-2026-even-PROB",
+          "form": "even",
+          "cohort": "PROB",
+          "correct_pct": 42.0,
+          "provider_difficulty": "상"
+        }
+      ],
+      "official_viewer": {
+        "mode": "external_link_only",
+        "official_page_url": "https://www.ebsi.co.kr/ebs/xip/xipa/retrieveSCVMainInfo.ebs?irecord=202511133&targetCd=D300",
+        "pdf_url": null,
+        "forms": {
+          "odd": {
+            "page": 11,
+            "form_page": 11,
+            "bbox_pt": [
+              435.5,
+              159.0,
+              755.5,
+              553.5
+            ]
+          },
+          "even": {
+            "page": 31,
+            "form_page": 11,
+            "bbox_pt": [
+              435.5,
+              159.0,
+              755.5,
+              553.5
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "CSAT-2026-MATH-PROB-29",
+      "section": "PROB",
+      "number": 29,
+      "title": "혼합 시행의 성공확률과 정규근사",
+      "points": 4,
+      "response_type": "단답형",
+      "forms": {
+        "odd": {
+          "name": "홀수형",
+          "source_page": 12,
+          "form_page": 12,
+          "bbox_pt": [
+            86.0,
+            181.5,
+            407.0,
+            527.5
+          ],
+          "choice_order_in_odd": [],
+          "official_answer": 977
+        },
+        "even": {
+          "name": "짝수형",
+          "source_page": 32,
+          "form_page": 12,
+          "bbox_pt": [
+            86.0,
+            181.5,
+            407.0,
+            527.5
+          ],
+          "choice_order_in_odd": [],
+          "official_answer": 977
+        }
+      },
+      "choices": [],
+      "figure_description": "표준정규분포표: z=0.5,1.0,1.5,2.0,2.5,3.0에 대응하는 0부터 z까지 확률은 0.191,0.341,0.433,0.477,0.494,0.499.",
+      "answer_value": "977",
+      "standards": [
+        "[12확통03-03]",
+        "[12확통03-04]",
+        "[12확통02-07]"
+      ],
+      "standard_steps": [
+        {
+          "code": "[12확통03-03]",
+          "subject": "확률과 통계",
+          "domain": "확률과 통계-통계",
+          "text": "이항분포의 뜻을 알고, 평균과 표준편차를 구할 수 있다.",
+          "role": "핵심",
+          "step": 2,
+          "application": "이항분포의 평균과 분산을 구한다."
+        },
+        {
+          "code": "[12확통03-04]",
+          "subject": "확률과 통계",
+          "domain": "확률과 통계-통계",
+          "text": "정규분포의 뜻을 알고, 그 성질을 이해한다.",
+          "role": "핵심",
+          "step": 3,
+          "application": "이항분포를 정규분포로 근사해 표준화한다."
+        },
+        {
+          "code": "[12확통02-07]",
+          "subject": "확률과 통계",
+          "domain": "확률과 통계-확률",
+          "text": "확률의 곱셈정리를 이해하고, 이를 활용할 수 있다.",
+          "role": "핵심",
+          "step": 1,
+          "application": "주사위 조건별 동전 시행의 확률을 곱한다."
+        }
+      ],
+      "first_idea": "한 시행에서 3을 기록할 확률부터 구한다.",
+      "difficulty": "상",
+      "difficulty_reason": "조건에 따라 다른 이항시행을 합친 뒤 정규근사를 해야 한다.",
+      "solution": [
+        "한 시행의 성공확률은 $p=\\frac a6\\binom53\\left(\\frac12\\right)^5+\\frac{6-a}{6}\\left(\\frac12\\right)^3=\\frac{a+4}{32}$이다.",
+        "$19200p=4800$에서 $p=\\frac14$, $a=4$이다. $X$의 평균은 4800, 분산은 $19200\\cdot\\frac14\\cdot\\frac34=3600$이므로 표준편차는 60이다.",
+        "정규근사에 따라 $\\mathrm P(X\\leq4920)\\simeq\\mathrm P(Z\\leq2)=0.5+0.477=0.977$이다. 따라서 $1000k=977$이다."
+      ],
+      "alternatives": [],
+      "comparison": null,
+      "solution_diagram": null,
+      "response_rates": [
+        {
+          "source_id": "MEGA-2026-odd-PROB",
+          "form": "odd",
+          "cohort": "PROB",
+          "correct_pct": 38.0,
+          "provider_difficulty": "상"
+        },
+        {
+          "source_id": "MEGA-2026-even-PROB",
+          "form": "even",
+          "cohort": "PROB",
+          "correct_pct": 36.0,
+          "provider_difficulty": "상"
+        }
+      ],
+      "official_viewer": {
+        "mode": "external_link_only",
+        "official_page_url": "https://www.ebsi.co.kr/ebs/xip/xipa/retrieveSCVMainInfo.ebs?irecord=202511133&targetCd=D300",
+        "pdf_url": null,
+        "forms": {
+          "odd": {
+            "page": 12,
+            "form_page": 12,
+            "bbox_pt": [
+              86.0,
+              181.5,
+              407.0,
+              527.5
+            ]
+          },
+          "even": {
+            "page": 32,
+            "form_page": 12,
+            "bbox_pt": [
+              86.0,
+              181.5,
+              407.0,
+              527.5
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "CSAT-2026-MATH-PROB-30",
+      "section": "PROB",
+      "number": 30,
+      "title": "빈 주머니를 사이에 둔 제한 배분",
+      "points": 4,
+      "response_type": "단답형",
+      "forms": {
+        "odd": {
+          "name": "홀수형",
+          "source_page": 12,
+          "form_page": 12,
+          "bbox_pt": [
+            435.0,
+            159.0,
+            755.0,
+            337.0
+          ],
+          "choice_order_in_odd": [],
+          "official_answer": 262
+        },
+        "even": {
+          "name": "짝수형",
+          "source_page": 32,
+          "form_page": 12,
+          "bbox_pt": [
+            435.0,
+            159.0,
+            755.0,
+            337.0
+          ],
+          "choice_order_in_odd": [],
+          "official_answer": 262
+        }
+      },
+      "choices": [],
+      "figure_description": "",
+      "answer_value": "262",
+      "standards": [
+        "[12확통01-01]",
+        "[12확통01-02]"
+      ],
+      "standard_steps": [
+        {
+          "code": "[12확통01-01]",
+          "subject": "확률과 통계",
+          "domain": "확률과 통계-경우의 수",
+          "text": "원순열, 중복순열, 같은 것이 있는 순열을 이해하고, 그 순열의 수를 구할 수 있다.",
+          "role": "핵심",
+          "step": 1,
+          "application": "1,0,2의 문자열을 제한 조건에 따라 센다."
+        },
+        {
+          "code": "[12확통01-02]",
+          "subject": "확률과 통계",
+          "domain": "확률과 통계-경우의 수",
+          "text": "중복조합을 이해하고, 중복조합의 수를 구할 수 있다.",
+          "role": "핵심",
+          "step": 2,
+          "application": "남은 같은 0을 일곱 자리에 배분한다."
+        }
+      ],
+      "first_idea": "각 주머니의 공 개수를 0,1,2의 문자열로 바꾸어 센다.",
+      "difficulty": "상",
+      "difficulty_reason": "양끝과 내부에서 필요한 빈 주머니 수가 달라 여러 경우를 나눠야 한다.",
+      "solution": [
+        "1이 여섯 개이면 2가 한 개, 0이 세 개이다. 2가 양끝에 있으면 바로 옆을 0으로 고정하여 $2\\binom86=56$개, 내부에 있으면 양옆을 0으로 고정하여 $8\\binom76=56$개이다. 합은 112개이다.",
+        "1이 네 개이면 2가 두 개, 0이 네 개이다. 네 개의 1 사이와 양끝의 다섯 틈에 2와 0을 넣는다. 두 개의 2가 서로 다른 틈에 놓인 경우, 선택한 틈 중 양끝 틈의 개수를 $e$라 하면 $e=0,1,2$이다. 필요한 0은 $4-e$개이고, 나머지 $e$개의 0을 2와 1에 의해 나뉜 일곱 자리에 넣을 수 있다. 따라서 $\\sum_{e=0}^2\\binom2e\\binom3{2-e}\\binom{e+6}{6}=3+42+28=73$개이다.",
+        "두 개의 2가 같은 틈에 놓이면 내부의 세 틈에서는 $0,2,0,2,0$을 기본으로 하여 남은 0 하나를 일곱 자리에 넣으므로 $3\\cdot7=21$개이다. 양끝의 두 틈에서는 $2,0,2,0$ 또는 $0,2,0,2$를 기본으로 하여 남은 0 두 개를 일곱 자리에 넣으므로 $2\\binom86=56$개이다.",
+        "따라서 전체 경우의 수는 $112+73+21+56=262$이다."
+      ],
+      "alternatives": [],
+      "comparison": null,
+      "solution_diagram": null,
+      "response_rates": [
+        {
+          "source_id": "MEGA-2026-odd-PROB",
+          "form": "odd",
+          "cohort": "PROB",
+          "correct_pct": 4.0,
+          "provider_difficulty": "최상"
+        },
+        {
+          "source_id": "MEGA-2026-even-PROB",
+          "form": "even",
+          "cohort": "PROB",
+          "correct_pct": 3.0,
+          "provider_difficulty": "최상"
+        }
+      ],
+      "official_viewer": {
+        "mode": "external_link_only",
+        "official_page_url": "https://www.ebsi.co.kr/ebs/xip/xipa/retrieveSCVMainInfo.ebs?irecord=202511133&targetCd=D300",
+        "pdf_url": null,
+        "forms": {
+          "odd": {
+            "page": 12,
+            "form_page": 12,
+            "bbox_pt": [
+              435.0,
+              159.0,
+              755.0,
+              337.0
+            ]
+          },
+          "even": {
+            "page": 32,
+            "form_page": 12,
+            "bbox_pt": [
+              435.0,
+              159.0,
+              755.0,
+              337.0
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "CSAT-2026-MATH-CALC-23",
+      "section": "CALC",
+      "number": 23,
+      "title": "삼각함수의 기본 극한",
+      "points": 2,
+      "response_type": "객관식",
+      "forms": {
+        "odd": {
+          "name": "홀수형",
+          "source_page": 13,
+          "form_page": 13,
+          "bbox_pt": [
+            87.0,
+            275.0,
+            367.5,
+            334.5
+          ],
+          "choice_order_in_odd": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "official_answer": 3
+        },
+        "even": {
+          "name": "짝수형",
+          "source_page": 33,
+          "form_page": 13,
+          "bbox_pt": [
+            87.0,
+            275.0,
+            367.5,
+            334.5
+          ],
+          "choice_order_in_odd": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "official_answer": 3
+        }
+      },
+      "choices": [
+        "$1$",
+        "$2$",
+        "$3$",
+        "$4$",
+        "$5$"
+      ],
+      "figure_description": "",
+      "answer_value": "$3$",
+      "standards": [
+        "[12미적02-04]"
+      ],
+      "standard_steps": [
+        {
+          "code": "[12미적02-04]",
+          "subject": "미적분",
+          "domain": "미분법 - 여러 가지 함수의 미분",
+          "text": "삼각함수의 극한을 구할 수 있다.",
+          "role": "핵심",
+          "step": 1,
+          "application": "삼각함수의 기본 극한을 적용한다."
+        }
+      ],
+      "first_idea": "tan의 기본 극한을 쓴다.",
+      "difficulty": "하",
+      "difficulty_reason": "기본 극한과 상수배 계산이다.",
+      "solution": [
+        "$\\displaystyle\\frac{\\tan6x}{2x}=3\\frac{\\sin6x}{6x}\\frac1{\\cos6x}\\to3$이다."
+      ],
+      "alternatives": [],
+      "comparison": null,
+      "solution_diagram": null,
+      "response_rates": [
+        {
+          "source_id": "MEGA-2026-odd-CALC",
+          "form": "odd",
+          "cohort": "CALC",
+          "correct_pct": 96.0,
+          "provider_difficulty": "하"
+        },
+        {
+          "source_id": "MEGA-2026-even-CALC",
+          "form": "even",
+          "cohort": "CALC",
+          "correct_pct": 96.0,
+          "provider_difficulty": "하"
+        }
+      ],
+      "official_viewer": {
+        "mode": "external_link_only",
+        "official_page_url": "https://www.ebsi.co.kr/ebs/xip/xipa/retrieveSCVMainInfo.ebs?irecord=202511133&targetCd=D300",
+        "pdf_url": null,
+        "forms": {
+          "odd": {
+            "page": 13,
+            "form_page": 13,
+            "bbox_pt": [
+              87.0,
+              275.0,
+              367.5,
+              334.5
+            ]
+          },
+          "even": {
+            "page": 33,
+            "form_page": 13,
+            "bbox_pt": [
+              87.0,
+              275.0,
+              367.5,
+              334.5
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "CSAT-2026-MATH-CALC-24",
+      "section": "CALC",
+      "number": 24,
+      "title": "근호 안 삼각식의 치환적분",
+      "points": 3,
+      "response_type": "객관식",
+      "forms": {
+        "odd": {
+          "name": "홀수형",
+          "source_page": 13,
+          "form_page": 13,
+          "bbox_pt": [
+            435.5,
+            231.0,
+            721.0,
+            308.0
+          ],
+          "choice_order_in_odd": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "official_answer": 4
+        },
+        "even": {
+          "name": "짝수형",
+          "source_page": 33,
+          "form_page": 13,
+          "bbox_pt": [
+            435.5,
+            231.0,
+            721.0,
+            308.0
+          ],
+          "choice_order_in_odd": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "official_answer": 4
+        }
+      },
+      "choices": [
+        "$\\frac16$",
+        "$\\frac13$",
+        "$\\frac12$",
+        "$\\frac23$",
+        "$\\frac56$"
+      ],
+      "figure_description": "",
+      "answer_value": "$\\frac23$",
+      "standards": [
+        "[12미적03-01]"
+      ],
+      "standard_steps": [
+        {
+          "code": "[12미적03-01]",
+          "subject": "미적분",
+          "domain": "해석-적분법",
+          "text": "치환적분법을 이해하고, 이를 활용할 수 있다.",
+          "role": "핵심",
+          "step": 1,
+          "application": "u=sin x로 치환한다."
+        }
+      ],
+      "first_idea": "근호 안을 sin x cos²x로 정리한다.",
+      "difficulty": "하",
+      "difficulty_reason": "적분구간에서 cos의 부호를 확인한 뒤 치환한다.",
+      "solution": [
+        "$0\\le x\\le\\pi/2$에서 $\\cos x\\ge0$이므로 피적분함수는 $\\sqrt{\\sin x}\\cos x$이다. $u=\\sin x$로 치환하면 $\\int_0^1\\sqrt u\\,du=2/3$이다."
+      ],
+      "alternatives": [],
+      "comparison": null,
+      "solution_diagram": null,
+      "response_rates": [
+        {
+          "source_id": "MEGA-2026-odd-CALC",
+          "form": "odd",
+          "cohort": "CALC",
+          "correct_pct": 83.0,
+          "provider_difficulty": "중하"
+        },
+        {
+          "source_id": "MEGA-2026-even-CALC",
+          "form": "even",
+          "cohort": "CALC",
+          "correct_pct": 83.0,
+          "provider_difficulty": "중하"
+        }
+      ],
+      "official_viewer": {
+        "mode": "external_link_only",
+        "official_page_url": "https://www.ebsi.co.kr/ebs/xip/xipa/retrieveSCVMainInfo.ebs?irecord=202511133&targetCd=D300",
+        "pdf_url": null,
+        "forms": {
+          "odd": {
+            "page": 13,
+            "form_page": 13,
+            "bbox_pt": [
+              435.5,
+              231.0,
+              721.0,
+              308.0
+            ]
+          },
+          "even": {
+            "page": 33,
+            "form_page": 13,
+            "bbox_pt": [
+              435.5,
+              231.0,
+              721.0,
+              308.0
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "CSAT-2026-MATH-CALC-25",
+      "section": "CALC",
+      "number": 25,
+      "title": "샌드위치 정리와 수열의 극한",
+      "points": 3,
+      "response_type": "객관식",
+      "forms": {
+        "odd": {
+          "name": "홀수형",
+          "source_page": 14,
+          "form_page": 14,
+          "bbox_pt": [
+            87.0,
+            158.5,
+            372.5,
+            306.0
+          ],
+          "choice_order_in_odd": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "official_answer": 3
+        },
+        "even": {
+          "name": "짝수형",
+          "source_page": 34,
+          "form_page": 14,
+          "bbox_pt": [
+            87.0,
+            158.5,
+            372.5,
+            306.0
+          ],
+          "choice_order_in_odd": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "official_answer": 3
+        }
+      },
+      "choices": [
+        "$\\frac12$",
+        "$\\frac32$",
+        "$\\frac52$",
+        "$\\frac72$",
+        "$\\frac92$"
+      ],
+      "figure_description": "",
+      "answer_value": "$\\frac52$",
+      "standards": [
+        "[12미적01-02]"
+      ],
+      "standard_steps": [
+        {
+          "code": "[12미적01-02]",
+          "subject": "미적분",
+          "domain": "해석-수열의 극한",
+          "text": "수열의 극한에 대한 기본 성질을 이해하고, 이를 이용하여 극한값을 구할 수 있다.",
+          "role": "핵심",
+          "step": 1,
+          "application": "샌드위치 정리로 a_n/n의 극한을 구한다."
+        }
+      ],
+      "first_idea": "부등식을 n으로 나눠 a_n/n의 극한을 구한다.",
+      "difficulty": "하",
+      "difficulty_reason": "양쪽 극한이 같고 유리식의 극한으로 이어진다.",
+      "solution": [
+        "$\\sqrt{9-5/n^2}+2<a_n/n<5+1/n$이므로 $a_n/n\\to5$이다.",
+        "주어진 식의 분자·분모를 $n^2$으로 나누면 극한은 $(5+0)^2/(5+5-0)=5/2$이다."
+      ],
+      "alternatives": [],
+      "comparison": null,
+      "solution_diagram": null,
+      "response_rates": [
+        {
+          "source_id": "MEGA-2026-odd-CALC",
+          "form": "odd",
+          "cohort": "CALC",
+          "correct_pct": 91.0,
+          "provider_difficulty": "하"
+        },
+        {
+          "source_id": "MEGA-2026-even-CALC",
+          "form": "even",
+          "cohort": "CALC",
+          "correct_pct": 91.0,
+          "provider_difficulty": "하"
+        }
+      ],
+      "official_viewer": {
+        "mode": "external_link_only",
+        "official_page_url": "https://www.ebsi.co.kr/ebs/xip/xipa/retrieveSCVMainInfo.ebs?irecord=202511133&targetCd=D300",
+        "pdf_url": null,
+        "forms": {
+          "odd": {
+            "page": 14,
+            "form_page": 14,
+            "bbox_pt": [
+              87.0,
+              158.5,
+              372.5,
+              306.0
+            ]
+          },
+          "even": {
+            "page": 34,
+            "form_page": 14,
+            "bbox_pt": [
+              87.0,
+              158.5,
+              372.5,
+              306.0
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "CSAT-2026-MATH-CALC-26",
+      "section": "CALC",
+      "number": 26,
+      "title": "정삼각형 단면의 부피",
+      "points": 3,
+      "response_type": "객관식",
+      "forms": {
+        "odd": {
+          "name": "홀수형",
+          "source_page": 14,
+          "form_page": 14,
+          "bbox_pt": [
+            435.5,
+            157.5,
+            745.5,
+            498.0
+          ],
+          "choice_order_in_odd": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "official_answer": 1
+        },
+        "even": {
+          "name": "짝수형",
+          "source_page": 34,
+          "form_page": 14,
+          "bbox_pt": [
+            435.5,
+            157.5,
+            745.5,
+            498.0
+          ],
+          "choice_order_in_odd": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "official_answer": 1
+        }
+      },
+      "choices": [
+        "$\\frac{\\sqrt3(3+8\\ln2)}{16}$",
+        "$\\frac{\\sqrt3(5+12\\ln2)}{24}$",
+        "$\\frac{\\sqrt3(1+12\\ln2)}{16}$",
+        "$\\frac{\\sqrt3(1+2\\ln2)}4$",
+        "$\\frac{\\sqrt3(1+9\\ln2)}{12}$"
+      ],
+      "figure_description": "x=1과 x=2 사이 곡선 아래의 밑면 선분들을 한 변으로 하는 정삼각형 단면이 표시되어 있다.",
+      "answer_value": "$\\frac{\\sqrt3(3+8\\ln2)}{16}$",
+      "standards": [
+        "[12미적03-02]",
+        "[12미적03-06]"
+      ],
+      "standard_steps": [
+        {
+          "code": "[12미적03-02]",
+          "subject": "미적분",
+          "domain": "해석-적분법",
+          "text": "부분적분법을 이해하고, 이를 활용할 수 있다.",
+          "role": "핵심",
+          "step": 2,
+          "application": "x ln x를 부분적분한다."
+        },
+        {
+          "code": "[12미적03-06]",
+          "subject": "미적분",
+          "domain": "해석-적분법",
+          "text": "입체도형의 부피를 구할 수 있다.",
+          "role": "핵심",
+          "step": 1,
+          "application": "단면적의 적분으로 부피를 표현한다."
+        }
+      ],
+      "first_idea": "정삼각형의 넓이로 단면적을 세운다.",
+      "difficulty": "중",
+      "difficulty_reason": "단면의 부피와 로그함수의 부분적분을 결합한다.",
+      "solution": [
+        "$V=\\frac{\\sqrt3}{4}\\int_1^2(x+x\\ln x)\\,dx$이다.",
+        "$\\int(x+x\\ln x)\\,dx=x^2/4+(x^2/2)\\ln x+C$이므로 $V=\\frac{\\sqrt3}{4}(3/4+2\\ln2)=\\frac{\\sqrt3(3+8\\ln2)}{16}$이다."
+      ],
+      "alternatives": [],
+      "comparison": null,
+      "solution_diagram": null,
+      "response_rates": [
+        {
+          "source_id": "MEGA-2026-odd-CALC",
+          "form": "odd",
+          "cohort": "CALC",
+          "correct_pct": 85.0,
+          "provider_difficulty": "중하"
+        },
+        {
+          "source_id": "MEGA-2026-even-CALC",
+          "form": "even",
+          "cohort": "CALC",
+          "correct_pct": 85.0,
+          "provider_difficulty": "중하"
+        }
+      ],
+      "official_viewer": {
+        "mode": "external_link_only",
+        "official_page_url": "https://www.ebsi.co.kr/ebs/xip/xipa/retrieveSCVMainInfo.ebs?irecord=202511133&targetCd=D300",
+        "pdf_url": null,
+        "forms": {
+          "odd": {
+            "page": 14,
+            "form_page": 14,
+            "bbox_pt": [
+              435.5,
+              157.5,
+              745.5,
+              498.0
+            ]
+          },
+          "even": {
+            "page": 34,
+            "form_page": 14,
+            "bbox_pt": [
+              435.5,
+              157.5,
+              745.5,
+              498.0
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "CSAT-2026-MATH-CALC-27",
+      "section": "CALC",
+      "number": 27,
+      "title": "매개변수 곡선의 접선",
+      "points": 3,
+      "response_type": "객관식",
+      "forms": {
+        "odd": {
+          "name": "홀수형",
+          "source_page": 15,
+          "form_page": 15,
+          "bbox_pt": [
+            87.0,
+            159.0,
+            403.5,
+            332.0
+          ],
+          "choice_order_in_odd": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "official_answer": 2
+        },
+        "even": {
+          "name": "짝수형",
+          "source_page": 35,
+          "form_page": 15,
+          "bbox_pt": [
+            87.0,
+            159.0,
+            403.5,
+            332.0
+          ],
+          "choice_order_in_odd": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "official_answer": 2
+        }
+      },
+      "choices": [
+        "$\\frac{3\\pi-4}{\\pi+4}$",
+        "$\\frac{3\\pi-2}{\\pi+6}$",
+        "$\\frac{3\\pi}{\\pi+8}$",
+        "$\\frac{3\\pi+2}{\\pi+10}$",
+        "$\\frac{3\\pi+4}{\\pi+12}$"
+      ],
+      "figure_description": "",
+      "answer_value": "$\\frac{3\\pi-2}{\\pi+6}$",
+      "standards": [
+        "[12미적02-08]"
+      ],
+      "standard_steps": [
+        {
+          "code": "[12미적02-08]",
+          "subject": "미적분",
+          "domain": "해석-미분법",
+          "text": "매개변수로 나타낸 함수를 미분할 수 있다.",
+          "role": "핵심",
+          "step": 2,
+          "application": "매개변수로 주어진 x,y를 미분한다."
+        }
+      ],
+      "first_idea": "y-3x를 먼저 계산하면 t가 정해진다.",
+      "difficulty": "중",
+      "difficulty_reason": "삼각함수의 제곱을 소거하고 매개변수 미분을 적용한다.",
+      "solution": [
+        "$y-3x=-5e^{4t}$이므로 $-5e^{4t}=-5e$, 즉 $t=1/4$이다.",
+        "$dx/dt=e^{4t}\\{4(1+\\sin^2\\pi t)+\\pi\\sin2\\pi t\\}$이고 $dy/dt=e^{4t}\\{4(1-3\\cos^2\\pi t)+3\\pi\\sin2\\pi t\\}$이다.",
+        "$t=1/4$에서 각각 $e(6+\\pi)$, $e(-2+3\\pi)$이므로 기울기는 $(3\\pi-2)/(\\pi+6)$이다."
+      ],
+      "alternatives": [],
+      "comparison": null,
+      "solution_diagram": null,
+      "response_rates": [
+        {
+          "source_id": "MEGA-2026-odd-CALC",
+          "form": "odd",
+          "cohort": "CALC",
+          "correct_pct": 81.0,
+          "provider_difficulty": "중하"
+        },
+        {
+          "source_id": "MEGA-2026-even-CALC",
+          "form": "even",
+          "cohort": "CALC",
+          "correct_pct": 81.0,
+          "provider_difficulty": "중하"
+        }
+      ],
+      "official_viewer": {
+        "mode": "external_link_only",
+        "official_page_url": "https://www.ebsi.co.kr/ebs/xip/xipa/retrieveSCVMainInfo.ebs?irecord=202511133&targetCd=D300",
+        "pdf_url": null,
+        "forms": {
+          "odd": {
+            "page": 15,
+            "form_page": 15,
+            "bbox_pt": [
+              87.0,
+              159.0,
+              403.5,
+              332.0
+            ]
+          },
+          "even": {
+            "page": 35,
+            "form_page": 15,
+            "bbox_pt": [
+              87.0,
+              159.0,
+              403.5,
+              332.0
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "CSAT-2026-MATH-CALC-28",
+      "section": "CALC",
+      "number": 28,
+      "title": "접선의 절편과 역함수 적분",
+      "points": 4,
+      "response_type": "객관식",
+      "forms": {
+        "odd": {
+          "name": "홀수형",
+          "source_page": 15,
+          "form_page": 15,
+          "bbox_pt": [
+            435.5,
+            159.0,
+            741.0,
+            388.5
+          ],
+          "choice_order_in_odd": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "official_answer": 5
+        },
+        "even": {
+          "name": "짝수형",
+          "source_page": 35,
+          "form_page": 15,
+          "bbox_pt": [
+            435.5,
+            159.0,
+            741.0,
+            388.5
+          ],
+          "choice_order_in_odd": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "official_answer": 5
+        }
+      },
+      "choices": [
+        "$\\frac{161}{12}+\\ln3$",
+        "$\\frac{40}3+\\ln3$",
+        "$\\frac{53}4+\\ln2$",
+        "$\\frac{79}6+\\ln2$",
+        "$\\frac{157}{12}+\\ln2$"
+      ],
+      "figure_description": "",
+      "answer_value": "$\\frac{157}{12}+\\ln2$",
+      "standards": [
+        "[12미적02-11]",
+        "[12미적03-01]",
+        "[12미적03-02]"
+      ],
+      "standard_steps": [
+        {
+          "code": "[12미적02-11]",
+          "subject": "미적분",
+          "domain": "해석-미분법",
+          "text": "접선의 방정식을 구할 수 있다.",
+          "role": "핵심",
+          "step": 1,
+          "application": "접선의 y절편과 수선의 발 사이 거리를 구한다."
+        },
+        {
+          "code": "[12미적03-01]",
+          "subject": "미적분",
+          "domain": "해석-적분법",
+          "text": "치환적분법을 이해하고, 이를 활용할 수 있다.",
+          "role": "핵심",
+          "step": 2,
+          "application": "t에서 s로 적분 변수를 바꾼다."
+        },
+        {
+          "code": "[12미적03-02]",
+          "subject": "미적분",
+          "domain": "해석-적분법",
+          "text": "부분적분법을 이해하고, 이를 활용할 수 있다.",
+          "role": "핵심",
+          "step": 2,
+          "application": "역함수 적분을 부분적분한다."
+        }
+      ],
+      "first_idea": "두 y절편 사이의 거리는 s f′(s)이다.",
+      "difficulty": "상",
+      "difficulty_reason": "기하 조건을 역함수 관계로 바꾸고 적분 변수를 바꾼다.",
+      "solution": [
+        "$f\\prime(s)=s^2/(s+1)>0$이므로 두 점 사이의 거리는 $t=sf\\prime(s)=s^3/(s+1)$이다. 이 식은 $s>0$에서 증가하여 역함수 $s=g(t)$를 갖는다.",
+        "$t=1/2,27/4$에 대응하는 $s$는 각각 $1,3$이다. 따라서 부분적분으로 $\\int_{1/2}^{27/4}g(t)\\,dt=[st]_1^3-\\int_1^3\\frac{s^3}{s+1}\\,ds$이다.",
+        "$s^3/(s+1)=s^2-s+1-1/(s+1)$이므로 결과는 $79/4-(20/3-\\ln2)=157/12+\\ln2$이다."
+      ],
+      "alternatives": [],
+      "comparison": null,
+      "solution_diagram": null,
+      "response_rates": [
+        {
+          "source_id": "MEGA-2026-odd-CALC",
+          "form": "odd",
+          "cohort": "CALC",
+          "correct_pct": 39.0,
+          "provider_difficulty": "상"
+        },
+        {
+          "source_id": "MEGA-2026-even-CALC",
+          "form": "even",
+          "cohort": "CALC",
+          "correct_pct": 37.0,
+          "provider_difficulty": "상"
+        }
+      ],
+      "official_viewer": {
+        "mode": "external_link_only",
+        "official_page_url": "https://www.ebsi.co.kr/ebs/xip/xipa/retrieveSCVMainInfo.ebs?irecord=202511133&targetCd=D300",
+        "pdf_url": null,
+        "forms": {
+          "odd": {
+            "page": 15,
+            "form_page": 15,
+            "bbox_pt": [
+              435.5,
+              159.0,
+              741.0,
+              388.5
+            ]
+          },
+          "even": {
+            "page": 35,
+            "form_page": 15,
+            "bbox_pt": [
+              435.5,
+              159.0,
+              741.0,
+              388.5
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "CSAT-2026-MATH-CALC-29",
+      "section": "CALC",
+      "number": 29,
+      "title": "등차수열과 등비급수의 결합",
+      "points": 4,
+      "response_type": "단답형",
+      "forms": {
+        "odd": {
+          "name": "홀수형",
+          "source_page": 16,
+          "form_page": 16,
+          "bbox_pt": [
+            86.0,
+            181.5,
+            406.5,
+            491.5
+          ],
+          "choice_order_in_odd": [],
+          "official_answer": 97
+        },
+        "even": {
+          "name": "짝수형",
+          "source_page": 36,
+          "form_page": 16,
+          "bbox_pt": [
+            86.0,
+            181.5,
+            406.5,
+            491.5
+          ],
+          "choice_order_in_odd": [],
+          "official_answer": 97
+        }
+      },
+      "choices": [],
+      "figure_description": "",
+      "answer_value": "$97$",
+      "standards": [
+        "[12미적01-04]",
+        "[12미적01-05]"
+      ],
+      "standard_steps": [
+        {
+          "code": "[12미적01-04]",
+          "subject": "미적분",
+          "domain": "해석-수열의 극한",
+          "text": "급수의 수렴, 발산의 뜻을 알고, 이를 판별할 수 있다.",
+          "role": "핵심",
+          "step": 2,
+          "application": "소거되는 부분합의 극한으로 급수를 계산한다."
+        },
+        {
+          "code": "[12미적01-05]",
+          "subject": "미적분",
+          "domain": "해석-수열의 극한",
+          "text": "등비급수의 뜻을 알고, 그 합을 구할 수 있다.",
+          "role": "핵심",
+          "step": 3,
+          "application": "짝수번째 항의 등비급수 합을 구한다."
+        }
+      ],
+      "first_idea": "연속한 등비수열 세 항의 관계를 적용한다.",
+      "difficulty": "상",
+      "difficulty_reason": "첫째항 결정, 급수의 소거, 정수 k의 범위 결정을 거친다.",
+      "solution": [
+        "$a_n=na$로 놓으면 $b_{k+1}=1/a-1$, $b_{k+2}=1/(2a)-1$, $b_{k+3}=1/(3a)-1$이다. 등비수열의 관계에서 $(1/(2a)-1)^2=(1/a-1)(1/(3a)-1)$이고 정리하면 $a=1/4$이다.",
+        "연속한 세 항은 $3,1,1/3$이므로 공비는 $1/3$이고 $b_1=3^{k+1}$이다. $\\sum b_n=3^{k+2}/2$이며 $\\sum1/(a_na_{n+1})=16\\sum(1/n-1/(n+1))=16$이다.",
+        "$16<3^{k+2}/2<46$을 만족하는 자연수는 $k=2$뿐이다. $b_2=9$이므로 $\\sum b_{2n}=9/(1-1/9)=81/8$이다. $a_2=1/2$이므로 값은 $81/16$이고 $p+q=97$이다."
+      ],
+      "alternatives": [],
+      "comparison": null,
+      "solution_diagram": null,
+      "response_rates": [
+        {
+          "source_id": "MEGA-2026-odd-CALC",
+          "form": "odd",
+          "cohort": "CALC",
+          "correct_pct": 41.0,
+          "provider_difficulty": "상"
+        },
+        {
+          "source_id": "MEGA-2026-even-CALC",
+          "form": "even",
+          "cohort": "CALC",
+          "correct_pct": 40.0,
+          "provider_difficulty": "상"
+        }
+      ],
+      "official_viewer": {
+        "mode": "external_link_only",
+        "official_page_url": "https://www.ebsi.co.kr/ebs/xip/xipa/retrieveSCVMainInfo.ebs?irecord=202511133&targetCd=D300",
+        "pdf_url": null,
+        "forms": {
+          "odd": {
+            "page": 16,
+            "form_page": 16,
+            "bbox_pt": [
+              86.0,
+              181.5,
+              406.5,
+              491.5
+            ]
+          },
+          "even": {
+            "page": 36,
+            "form_page": 16,
+            "bbox_pt": [
+              86.0,
+              181.5,
+              406.5,
+              491.5
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "CSAT-2026-MATH-CALC-30",
+      "section": "CALC",
+      "number": 30,
+      "title": "역함수 그래프와 교점 개수",
+      "points": 4,
+      "response_type": "단답형",
+      "forms": {
+        "odd": {
+          "name": "홀수형",
+          "source_page": 16,
+          "form_page": 16,
+          "bbox_pt": [
+            435.0,
+            159.0,
+            755.0,
+            412.5
+          ],
+          "choice_order_in_odd": [],
+          "official_answer": 11
+        },
+        "even": {
+          "name": "짝수형",
+          "source_page": 36,
+          "form_page": 16,
+          "bbox_pt": [
+            435.0,
+            159.0,
+            755.0,
+            412.5
+          ],
+          "choice_order_in_odd": [],
+          "official_answer": 11
+        }
+      },
+      "choices": [],
+      "figure_description": "",
+      "answer_value": "$11$",
+      "standards": [
+        "[12미적02-02]",
+        "[12미적02-12]",
+        "[12미적02-13]"
+      ],
+      "standard_steps": [
+        {
+          "code": "[12미적02-02]",
+          "subject": "미적분",
+          "domain": "미분법 - 여러 가지 함수의 미분",
+          "text": "지수함수와 로그함수를 미분할 수 있다.",
+          "role": "핵심",
+          "step": 3,
+          "application": "지수함수로 표현된 기울기 함수를 미분한다."
+        },
+        {
+          "code": "[12미적02-12]",
+          "subject": "미적분",
+          "domain": "해석-미분법",
+          "text": "함수의 그래프의 개형을 그릴 수 있다.",
+          "role": "핵심",
+          "step": 2,
+          "application": "기울기 함수의 증가·감소를 해석한다."
+        },
+        {
+          "code": "[12미적02-13]",
+          "subject": "미적분",
+          "domain": "해석-미분법",
+          "text": "방정식과 부등식에 대한 문제를 해결할 수 있다.",
+          "role": "핵심",
+          "step": 4,
+          "application": "매개변수에 따른 교점 개수를 결정한다."
+        }
+      ],
+      "first_idea": "증가성과 연속성으로 역함수의 부호를 정한 뒤 기울기를 함수로 본다.",
+      "difficulty": "상",
+      "difficulty_reason": "여러 구간의 교점 수와 불연속 경계에서의 실제 개수를 구별해야 한다.",
+      "solution": [
+        "$h=f^{-1}$라 하면 증가성과 연속성에서 $h(x)=x(5-x^2)/2$ $(|x|\\le1)$, $h(x)=e^{x-1}+1$ $(x>1)$, $h(x)=-e^{-x-1}-1$ $(x<-1)$이다.",
+        "교점을 $y=t$로 나타내면 $t=m(h(t)-1)$이다. $m=0$이면 $t=0$ 하나다. $t>0$에서 $h(t)=1$인 점을 $r$라 할 때, $t/(h(t)-1)$은 $(0,r)$에서 $0$부터 $-\\infty$까지, $(r,\\infty)$에서 $+\\infty$부터 $0$까지 감소한다. 내부 구간의 도함수 분자는 $t^3-1$이고 외부 구간은 $e^{t-1}(1-t)$이므로 이 감소성을 확인할 수 있다.",
+        "$t<0$에서는 양의 기울기만 생긴다. $u=-t>1$이면 기울기는 $u/(e^{u-1}+2)$이고 $0<u\\le1$에서도 $u$에 따라 증가한다. $u>1$에서는 $(u-1)e^{u-1}=2$를 만족하는 유일한 $u_0$에서 최댓값 $b$를 갖는다.",
+        "$w=u_0-1>0$이라 하면 $we^w=2$, $b=u_0/(e^w+2)=w/2$이다. 따라서 $\\ln b=-w=-2b$이다. $m<0$에서 $g=1$, $m=0$에서 $g=1$, $0<m<b$에서 $g=3$, $m=b$에서 $g=2$, $m>b$에서 $g=1$이다.",
+        "불연속점은 $a=0,b$이며 구하는 값은 $1\\cdot3+2\\cdot(-2)^2=11$이다."
+      ],
+      "alternatives": [],
+      "comparison": null,
+      "solution_diagram": null,
+      "response_rates": [
+        {
+          "source_id": "MEGA-2026-odd-CALC",
+          "form": "odd",
+          "cohort": "CALC",
+          "correct_pct": 6.0,
+          "provider_difficulty": "최상"
+        },
+        {
+          "source_id": "MEGA-2026-even-CALC",
+          "form": "even",
+          "cohort": "CALC",
+          "correct_pct": 5.0,
+          "provider_difficulty": "최상"
+        }
+      ],
+      "official_viewer": {
+        "mode": "external_link_only",
+        "official_page_url": "https://www.ebsi.co.kr/ebs/xip/xipa/retrieveSCVMainInfo.ebs?irecord=202511133&targetCd=D300",
+        "pdf_url": null,
+        "forms": {
+          "odd": {
+            "page": 16,
+            "form_page": 16,
+            "bbox_pt": [
+              435.0,
+              159.0,
+              755.0,
+              412.5
+            ]
+          },
+          "even": {
+            "page": 36,
+            "form_page": 16,
+            "bbox_pt": [
+              435.0,
+              159.0,
+              755.0,
+              412.5
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "CSAT-2026-MATH-GEO-23",
+      "section": "GEO",
+      "number": 23,
+      "title": "벡터의 성분합",
+      "points": 2,
+      "response_type": "객관식",
+      "forms": {
+        "odd": {
+          "name": "홀수형",
+          "source_page": 17,
+          "form_page": 17,
+          "bbox_pt": [
+            87.0,
+            272.0,
+            367.5,
+            343.0
+          ],
+          "choice_order_in_odd": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "official_answer": 3
+        },
+        "even": {
+          "name": "짝수형",
+          "source_page": 37,
+          "form_page": 17,
+          "bbox_pt": [
+            87.0,
+            272.0,
+            367.5,
+            343.0
+          ],
+          "choice_order_in_odd": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "official_answer": 3
+        }
+      },
+      "choices": [
+        "$1$",
+        "$2$",
+        "$3$",
+        "$4$",
+        "$5$"
+      ],
+      "figure_description": "",
+      "answer_value": "$3$",
+      "standards": [
+        "[12기하02-02]"
+      ],
+      "standard_steps": [
+        {
+          "code": "[12기하02-02]",
+          "subject": "기하",
+          "domain": "기하-평면벡터",
+          "text": "벡터의 덧셈, 뺄셈, 실수배를 할 수 있다.",
+          "role": "핵심",
+          "step": 1,
+          "application": "벡터 덧셈을 성분별로 계산한다."
+        }
+      ],
+      "first_idea": "성분끼리 더한다.",
+      "difficulty": "하",
+      "difficulty_reason": "벡터의 덧셈을 직접 적용한다.",
+      "solution": [
+        "$\\vec a+\\vec b=(3,0)$이므로 성분의 합은 $3$이다."
+      ],
+      "alternatives": [],
+      "comparison": null,
+      "solution_diagram": null,
+      "response_rates": [
+        {
+          "source_id": "MEGA-2026-odd-GEO",
+          "form": "odd",
+          "cohort": "GEO",
+          "correct_pct": 95.0,
+          "provider_difficulty": "하"
+        },
+        {
+          "source_id": "MEGA-2026-even-GEO",
+          "form": "even",
+          "cohort": "GEO",
+          "correct_pct": 95.0,
+          "provider_difficulty": "하"
+        }
+      ],
+      "official_viewer": {
+        "mode": "external_link_only",
+        "official_page_url": "https://www.ebsi.co.kr/ebs/xip/xipa/retrieveSCVMainInfo.ebs?irecord=202511133&targetCd=D300",
+        "pdf_url": null,
+        "forms": {
+          "odd": {
+            "page": 17,
+            "form_page": 17,
+            "bbox_pt": [
+              87.0,
+              272.0,
+              367.5,
+              343.0
+            ]
+          },
+          "even": {
+            "page": 37,
+            "form_page": 17,
+            "bbox_pt": [
+              87.0,
+              272.0,
+              367.5,
+              343.0
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "CSAT-2026-MATH-GEO-24",
+      "section": "GEO",
+      "number": 24,
+      "title": "포물선의 초점과 준선",
+      "points": 3,
+      "response_type": "객관식",
+      "forms": {
+        "odd": {
+          "name": "홀수형",
+          "source_page": 17,
+          "form_page": 17,
+          "bbox_pt": [
+            435.5,
+            229.5,
+            750.0,
+            275.5
+          ],
+          "choice_order_in_odd": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "official_answer": 1
+        },
+        "even": {
+          "name": "짝수형",
+          "source_page": 37,
+          "form_page": 17,
+          "bbox_pt": [
+            435.5,
+            229.5,
+            750.0,
+            275.5
+          ],
+          "choice_order_in_odd": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "official_answer": 1
+        }
+      },
+      "choices": [
+        "$6$",
+        "$7$",
+        "$8$",
+        "$9$",
+        "$10$"
+      ],
+      "figure_description": "",
+      "answer_value": "$6$",
+      "standards": [
+        "[12기하01-01]"
+      ],
+      "standard_steps": [
+        {
+          "code": "[12기하01-01]",
+          "subject": "기하",
+          "domain": "기하-이차곡선",
+          "text": "포물선의 뜻을 알고, 포물선의 방정식을 구할 수 있다.",
+          "role": "핵심",
+          "step": 1,
+          "application": "포물선 표준형에서 초점과 준선을 구한다."
+        }
+      ],
+      "first_idea": "4p=12이므로 p=3이다.",
+      "difficulty": "하",
+      "difficulty_reason": "표준형에서 초점과 준선을 구한다.",
+      "solution": [
+        "꼭짓점은 $(2,0)$이고 $p=3$이다. 초점은 $(5,0)$, 준선은 $x=-1$이므로 거리는 $6$이다."
+      ],
+      "alternatives": [],
+      "comparison": null,
+      "solution_diagram": null,
+      "response_rates": [
+        {
+          "source_id": "MEGA-2026-odd-GEO",
+          "form": "odd",
+          "cohort": "GEO",
+          "correct_pct": 91.0,
+          "provider_difficulty": "하"
+        },
+        {
+          "source_id": "MEGA-2026-even-GEO",
+          "form": "even",
+          "cohort": "GEO",
+          "correct_pct": 90.0,
+          "provider_difficulty": "하"
+        }
+      ],
+      "official_viewer": {
+        "mode": "external_link_only",
+        "official_page_url": "https://www.ebsi.co.kr/ebs/xip/xipa/retrieveSCVMainInfo.ebs?irecord=202511133&targetCd=D300",
+        "pdf_url": null,
+        "forms": {
+          "odd": {
+            "page": 17,
+            "form_page": 17,
+            "bbox_pt": [
+              435.5,
+              229.5,
+              750.0,
+              275.5
+            ]
+          },
+          "even": {
+            "page": 37,
+            "form_page": 17,
+            "bbox_pt": [
+              435.5,
+              229.5,
+              750.0,
+              275.5
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "CSAT-2026-MATH-GEO-25",
+      "section": "GEO",
+      "number": 25,
+      "title": "공간의 대칭이동과 거리",
+      "points": 3,
+      "response_type": "객관식",
+      "forms": {
+        "odd": {
+          "name": "홀수형",
+          "source_page": 18,
+          "form_page": 18,
+          "bbox_pt": [
+            87.0,
+            157.5,
+            398.0,
+            256.5
+          ],
+          "choice_order_in_odd": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "official_answer": 5
+        },
+        "even": {
+          "name": "짝수형",
+          "source_page": 38,
+          "form_page": 18,
+          "bbox_pt": [
+            87.0,
+            157.5,
+            398.0,
+            256.5
+          ],
+          "choice_order_in_odd": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "official_answer": 5
+        }
+      },
+      "choices": [
+        "$\\sqrt{21}$",
+        "$\\sqrt{22}$",
+        "$\\sqrt{23}$",
+        "$2\\sqrt6$",
+        "$5$"
+      ],
+      "figure_description": "",
+      "answer_value": "$5$",
+      "standards": [
+        "[12기하03-04]",
+        "[12기하03-05]"
+      ],
+      "standard_steps": [
+        {
+          "code": "[12기하03-04]",
+          "subject": "기하",
+          "domain": "기하-공간도형과 공간좌표",
+          "text": "좌표공간에서 점의 좌표를 구할 수 있다.",
+          "role": "핵심",
+          "step": 1,
+          "application": "대칭이동한 점의 공간좌표를 구한다."
+        },
+        {
+          "code": "[12기하03-05]",
+          "subject": "기하",
+          "domain": "기하-공간도형과 공간좌표",
+          "text": "좌표공간에서 두 점 사이의 거리를 구할 수 있다.",
+          "role": "핵심",
+          "step": 1,
+          "application": "두 점 사이의 거리 공식을 적용한다."
+        }
+      ],
+      "first_idea": "대칭이동에서 바뀌는 좌표의 부호를 구별한다.",
+      "difficulty": "하",
+      "difficulty_reason": "좌표를 구한 뒤 거리 공식을 적용한다.",
+      "solution": [
+        "$B=(-3,-3/2,-2)$, $C=(-3,3/2,2)$이다. 따라서 $BC=\\sqrt{0^2+3^2+4^2}=5$이다."
+      ],
+      "alternatives": [],
+      "comparison": null,
+      "solution_diagram": null,
+      "response_rates": [
+        {
+          "source_id": "MEGA-2026-odd-GEO",
+          "form": "odd",
+          "cohort": "GEO",
+          "correct_pct": 90.0,
+          "provider_difficulty": "하"
+        },
+        {
+          "source_id": "MEGA-2026-even-GEO",
+          "form": "even",
+          "cohort": "GEO",
+          "correct_pct": 91.0,
+          "provider_difficulty": "하"
+        }
+      ],
+      "official_viewer": {
+        "mode": "external_link_only",
+        "official_page_url": "https://www.ebsi.co.kr/ebs/xip/xipa/retrieveSCVMainInfo.ebs?irecord=202511133&targetCd=D300",
+        "pdf_url": null,
+        "forms": {
+          "odd": {
+            "page": 18,
+            "form_page": 18,
+            "bbox_pt": [
+              87.0,
+              157.5,
+              398.0,
+              256.5
+            ]
+          },
+          "even": {
+            "page": 38,
+            "form_page": 18,
+            "bbox_pt": [
+              87.0,
+              157.5,
+              398.0,
+              256.5
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "CSAT-2026-MATH-GEO-26",
+      "section": "GEO",
+      "number": 26,
+      "title": "쌍곡선의 접선과 초점거리",
+      "points": 3,
+      "response_type": "객관식",
+      "forms": {
+        "odd": {
+          "name": "홀수형",
+          "source_page": 18,
+          "form_page": 18,
+          "bbox_pt": [
+            435.5,
+            164.5,
+            755.0,
+            301.5
+          ],
+          "choice_order_in_odd": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "official_answer": 2
+        },
+        "even": {
+          "name": "짝수형",
+          "source_page": 38,
+          "form_page": 18,
+          "bbox_pt": [
+            435.5,
+            164.5,
+            755.0,
+            301.5
+          ],
+          "choice_order_in_odd": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "official_answer": 2
+        }
+      },
+      "choices": [
+        "$\\sqrt3$",
+        "$\\frac{4\\sqrt3}3$",
+        "$\\frac{5\\sqrt3}3$",
+        "$2\\sqrt3$",
+        "$\\frac{7\\sqrt3}3$"
+      ],
+      "figure_description": "",
+      "answer_value": "$\\frac{4\\sqrt3}3$",
+      "standards": [
+        "[12기하01-03]",
+        "[12기하01-04]"
+      ],
+      "standard_steps": [
+        {
+          "code": "[12기하01-03]",
+          "subject": "기하",
+          "domain": "기하-이차곡선",
+          "text": "쌍곡선의 뜻을 알고, 쌍곡선의 방정식을 구할 수 있다.",
+          "role": "핵심",
+          "step": 1,
+          "application": "세로축 쌍곡선의 초점좌표를 구한다."
+        },
+        {
+          "code": "[12기하01-04]",
+          "subject": "기하",
+          "domain": "기하-이차곡선",
+          "text": "이차곡선과 직선의 위치 관계를 이해하고, 접선의 방정식을 구할 수 있다.",
+          "role": "핵심",
+          "step": 1,
+          "application": "이차곡선의 접선 방정식을 구한다."
+        }
+      ],
+      "first_idea": "접선의 y절편과 두 초점의 y좌표를 구한다.",
+      "difficulty": "중",
+      "difficulty_reason": "세로축 쌍곡선임을 확인하고 거리의 곱을 계산한다.",
+      "solution": [
+        "접선은 $x/a-\\sqrt2y/a=-1$이므로 $P=(0,a/\\sqrt2)$이다. 두 초점은 $(0,\\sqrt2a)$, $(0,-\\sqrt2a)$이다.",
+        "$PF\\cdot PF\\prime=(\\sqrt2a-a/\\sqrt2)(\\sqrt2a+a/\\sqrt2)=3a^2/2=8$이므로 $a=4\\sqrt3/3$이다."
+      ],
+      "alternatives": [],
+      "comparison": null,
+      "solution_diagram": null,
+      "response_rates": [
+        {
+          "source_id": "MEGA-2026-odd-GEO",
+          "form": "odd",
+          "cohort": "GEO",
+          "correct_pct": 87.0,
+          "provider_difficulty": "중하"
+        },
+        {
+          "source_id": "MEGA-2026-even-GEO",
+          "form": "even",
+          "cohort": "GEO",
+          "correct_pct": 85.0,
+          "provider_difficulty": "중하"
+        }
+      ],
+      "official_viewer": {
+        "mode": "external_link_only",
+        "official_page_url": "https://www.ebsi.co.kr/ebs/xip/xipa/retrieveSCVMainInfo.ebs?irecord=202511133&targetCd=D300",
+        "pdf_url": null,
+        "forms": {
+          "odd": {
+            "page": 18,
+            "form_page": 18,
+            "bbox_pt": [
+              435.5,
+              164.5,
+              755.0,
+              301.5
+            ]
+          },
+          "even": {
+            "page": 38,
+            "form_page": 18,
+            "bbox_pt": [
+              435.5,
+              164.5,
+              755.0,
+              301.5
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "CSAT-2026-MATH-GEO-27",
+      "section": "GEO",
+      "number": 27,
+      "title": "원기둥의 단면 넓이",
+      "points": 3,
+      "response_type": "객관식",
+      "forms": {
+        "odd": {
+          "name": "홀수형",
+          "source_page": 19,
+          "form_page": 19,
+          "bbox_pt": [
+            87.0,
+            159.0,
+            397.0,
+            538.5
+          ],
+          "choice_order_in_odd": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "official_answer": 4
+        },
+        "even": {
+          "name": "짝수형",
+          "source_page": 39,
+          "form_page": 19,
+          "bbox_pt": [
+            87.0,
+            159.0,
+            397.0,
+            538.5
+          ],
+          "choice_order_in_odd": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "official_answer": 4
+        }
+      },
+      "choices": [
+        "$3\\sqrt2$",
+        "$\\sqrt{19}$",
+        "$2\\sqrt5$",
+        "$\\sqrt{21}$",
+        "$\\sqrt{22}$"
+      ],
+      "figure_description": "아래 원의 지름 AB와 위 원의 현 CD를 이은 사각형 ABCD가 그려져 있고 D의 수선의 발 H가 아래 밑면 안에 표시된다.",
+      "answer_value": "$\\sqrt{21}$",
+      "standards": [
+        "[12기하03-02]",
+        "[12기하03-03]"
+      ],
+      "standard_steps": [
+        {
+          "code": "[12기하03-02]",
+          "subject": "기하",
+          "domain": "기하-공간도형과 공간좌표",
+          "text": "삼수선의 정리를 이해하고, 이를 활용할 수 있다.",
+          "role": "핵심",
+          "step": 2,
+          "application": "수직 높이와 밑면 거리를 결합한다."
+        },
+        {
+          "code": "[12기하03-03]",
+          "subject": "기하",
+          "domain": "기하-공간도형과 공간좌표",
+          "text": "정사영의 뜻을 알고, 이를 구할 수 있다.",
+          "role": "핵심",
+          "step": 1,
+          "application": "위 밑면의 현을 아래 밑면에 정사영한다."
+        }
+      ],
+      "first_idea": "평행한 밑면에 놓인 두 현이 만드는 사다리꼴을 본다.",
+      "difficulty": "중",
+      "difficulty_reason": "원 위의 현 길이와 단면 넓이를 공간의 높이로 연결한다.",
+      "solution": [
+        "$AB$는 밑면 원의 지름이다. 사각형 $ABCD$에서 $AB\\parallel CD$이고 $AD=BC$이므로 등변사다리꼴이다. $C,D$를 아래 밑면으로 정사영한 현의 길이도 $3$이다. 원의 중심에서 그 현까지의 거리는 $\\sqrt{(5/2)^2-(3/2)^2}=2$이다.",
+        "원기둥의 높이를 $h$라 하면 사다리꼴의 높이는 $\\sqrt{h^2+4}$이고 넓이는 $4\\sqrt{h^2+4}$이다. 삼각형 $ABH$의 넓이는 $5\\cdot2/2=5$이다.",
+        "$4\\sqrt{h^2+4}=4\\cdot5$이므로 $h^2=21$, $h=\\sqrt{21}$이다."
+      ],
+      "alternatives": [],
+      "comparison": null,
+      "solution_diagram": null,
+      "response_rates": [
+        {
+          "source_id": "MEGA-2026-odd-GEO",
+          "form": "odd",
+          "cohort": "GEO",
+          "correct_pct": 80.0,
+          "provider_difficulty": "중하"
+        },
+        {
+          "source_id": "MEGA-2026-even-GEO",
+          "form": "even",
+          "cohort": "GEO",
+          "correct_pct": 78.0,
+          "provider_difficulty": "중"
+        }
+      ],
+      "official_viewer": {
+        "mode": "external_link_only",
+        "official_page_url": "https://www.ebsi.co.kr/ebs/xip/xipa/retrieveSCVMainInfo.ebs?irecord=202511133&targetCd=D300",
+        "pdf_url": null,
+        "forms": {
+          "odd": {
+            "page": 19,
+            "form_page": 19,
+            "bbox_pt": [
+              87.0,
+              159.0,
+              397.0,
+              538.5
+            ]
+          },
+          "even": {
+            "page": 39,
+            "form_page": 19,
+            "bbox_pt": [
+              87.0,
+              159.0,
+              397.0,
+              538.5
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "CSAT-2026-MATH-GEO-28",
+      "section": "GEO",
+      "number": 28,
+      "title": "구 위의 직각 조건과 정사영",
+      "points": 4,
+      "response_type": "객관식",
+      "forms": {
+        "odd": {
+          "name": "홀수형",
+          "source_page": 19,
+          "form_page": 19,
+          "bbox_pt": [
+            435.5,
+            158.0,
+            755.0,
+            594.0
+          ],
+          "choice_order_in_odd": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "official_answer": 4
+        },
+        "even": {
+          "name": "짝수형",
+          "source_page": 39,
+          "form_page": 19,
+          "bbox_pt": [
+            435.5,
+            158.0,
+            755.0,
+            594.0
+          ],
+          "choice_order_in_odd": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "official_answer": 4
+        }
+      },
+      "choices": [
+        "$\\frac\\pi7$",
+        "$\\frac\\pi6$",
+        "$\\frac\\pi5$",
+        "$\\frac\\pi4$",
+        "$\\frac\\pi3$"
+      ],
+      "figure_description": "CD 위에 수선의 발 H가 있고 삼각형 ABH 안의 무게중심 G를 중심으로 한 구가 평면 ACD에 접하는 모습이다.",
+      "answer_value": "$\\frac\\pi4$",
+      "standards": [
+        "[12기하03-02]",
+        "[12기하03-03]",
+        "[12기하03-07]"
+      ],
+      "standard_steps": [
+        {
+          "code": "[12기하03-02]",
+          "subject": "기하",
+          "domain": "기하-공간도형과 공간좌표",
+          "text": "삼수선의 정리를 이해하고, 이를 활용할 수 있다.",
+          "role": "핵심",
+          "step": 2,
+          "application": "평면에 접하는 구의 반지름을 단면의 수선으로 구한다."
+        },
+        {
+          "code": "[12기하03-03]",
+          "subject": "기하",
+          "domain": "기하-공간도형과 공간좌표",
+          "text": "정사영의 뜻을 알고, 이를 구할 수 있다.",
+          "role": "핵심",
+          "step": 4,
+          "application": "삼각형의 넓이비로 정사영 배율을 구한다."
+        },
+        {
+          "code": "[12기하03-07]",
+          "subject": "기하",
+          "domain": "기하-공간도형과 공간좌표",
+          "text": "구의 방정식을 구할 수 있다.",
+          "role": "핵심",
+          "step": 3,
+          "application": "구 위 직각조건으로 절단원의 반지름을 구한다."
+        }
+      ],
+      "first_idea": "직각 조건으로 구를 자르는 원의 평면을 찾는다.",
+      "difficulty": "상",
+      "difficulty_reason": "삼수선, 무게중심, 구의 접함과 절단원 정사영을 결합한다.",
+      "solution": [
+        "$H=(0,0,0)$, $C=(-2,0,0)$, $D=(2,0,0)$, $B=(0,4,0)$로 놓을 수 있다. $AH=AB=4$와 평면의 수직 조건에서 $A=(0,2,2\\sqrt3)$이다. 따라서 $G=(0,2,2\\sqrt3/3)$이다.",
+        "$x=0$인 평면에서 $ACD$의 단면은 $AH$이다. $G$에서 $AH$까지의 거리는 $2\\sqrt3/3$이므로 구의 반지름은 $r=2\\sqrt3/3$이다. $AG=4\\sqrt3/3$이다.",
+        "$AP\\perp GP$이고 $GP=r$이므로 $P$에서 직선 $AG$에 내린 수선의 발을 $E$라 하면 $GE=r^2/AG=1/\\sqrt3$이다. 따라서 $T$는 $AG$에 수직인 평면 $z=\\sqrt3$에 놓인 반지름 $\\sqrt{r^2-GE^2}=1$인 원이다.",
+        "$ABC$의 $xy$평면 위 정사영 삼각형은 $(0,2),(0,4),(-2,0)$으로 넓이가 $2$이다. 한편 $AB=4$, $AC=2\\sqrt5$, $BC=2\\sqrt5$이므로 삼각형 $ABC$의 넓이는 $\\frac12\\cdot4\\cdot\\sqrt{20-4}=8$이다. 두 평면의 각의 코사인은 $2/8=1/4$이다.",
+        "따라서 $T$의 정사영 넓이는 $\\pi\\cdot1^2\\cdot1/4=\\pi/4$이다."
+      ],
+      "alternatives": [],
+      "comparison": null,
+      "solution_diagram": null,
+      "response_rates": [
+        {
+          "source_id": "MEGA-2026-odd-GEO",
+          "form": "odd",
+          "cohort": "GEO",
+          "correct_pct": 50.0,
+          "provider_difficulty": "중상"
+        },
+        {
+          "source_id": "MEGA-2026-even-GEO",
+          "form": "even",
+          "cohort": "GEO",
+          "correct_pct": 49.0,
+          "provider_difficulty": "상"
+        }
+      ],
+      "official_viewer": {
+        "mode": "external_link_only",
+        "official_page_url": "https://www.ebsi.co.kr/ebs/xip/xipa/retrieveSCVMainInfo.ebs?irecord=202511133&targetCd=D300",
+        "pdf_url": null,
+        "forms": {
+          "odd": {
+            "page": 19,
+            "form_page": 19,
+            "bbox_pt": [
+              435.5,
+              158.0,
+              755.0,
+              594.0
+            ]
+          },
+          "even": {
+            "page": 39,
+            "form_page": 19,
+            "bbox_pt": [
+              435.5,
+              158.0,
+              755.0,
+              594.0
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "CSAT-2026-MATH-GEO-29",
+      "section": "GEO",
+      "number": 29,
+      "title": "포물선과 타원의 정의",
+      "points": 4,
+      "response_type": "단답형",
+      "forms": {
+        "odd": {
+          "name": "홀수형",
+          "source_page": 20,
+          "form_page": 20,
+          "bbox_pt": [
+            86.0,
+            181.5,
+            395.5,
+            561.0
+          ],
+          "choice_order_in_odd": [],
+          "official_answer": 360
+        },
+        "even": {
+          "name": "짝수형",
+          "source_page": 40,
+          "form_page": 20,
+          "bbox_pt": [
+            86.0,
+            181.5,
+            395.5,
+            561.0
+          ],
+          "choice_order_in_odd": [],
+          "official_answer": 360
+        }
+      },
+      "choices": [],
+      "figure_description": "포물선 위의 A와 준선 위의 H가 같은 높이이고, 두 점과 F를 지나는 타원이 왼쪽으로 길게 놓여 있다. 타원의 오른쪽 초점 B가 원점과 F 사이에 표시된다.",
+      "answer_value": "$360$",
+      "standards": [
+        "[12기하01-01]",
+        "[12기하01-02]"
+      ],
+      "standard_steps": [
+        {
+          "code": "[12기하01-01]",
+          "subject": "기하",
+          "domain": "기하-이차곡선",
+          "text": "포물선의 뜻을 알고, 포물선의 방정식을 구할 수 있다.",
+          "role": "핵심",
+          "step": 1,
+          "application": "포물선의 초점·준선 등거리를 적용한다."
+        },
+        {
+          "code": "[12기하01-02]",
+          "subject": "기하",
+          "domain": "기하-이차곡선",
+          "text": "타원의 뜻을 알고, 타원의 방정식을 구할 수 있다.",
+          "role": "핵심",
+          "step": 2,
+          "application": "타원에서 두 초점까지 거리의 합을 적용한다."
+        }
+      ],
+      "first_idea": "같은 높이에 있는 타원의 두 점 A,H의 대칭성을 쓴다.",
+      "difficulty": "상",
+      "difficulty_reason": "두 이차곡선의 거리 조건과 삼각형의 둘레·넓이를 결합한다.",
+      "solution": [
+        "$A=(x,y)$, $H=(-p,y)$라 놓고 $s=x+p=AH$라 하자. 포물선의 정의에서 $AF=s$이다. 타원의 중심의 $x$좌표는 $(x-p)/2$이고 오른쪽 꼭짓점은 $F=(p,0)$이다. 따라서 장축 길이는 $2a=3p-x=4p-s$이다.",
+        "두 초점을 $B,B\\prime$이라 하면 대칭성으로 $AB\\prime=HB$이다. 따라서 $AB+HB=2a=4p-s$이고 삼각형 $AHB$의 둘레는 $4p$이다. $4p=p+27$에서 $p=9$이다.",
+        "삼각형의 넓이는 $sy/2=2p+12=30$이므로 $sy=60$이다. 포물선에서 $y^2=36x=36(s-9)$이므로 $s^2(s-9)=100$이다. $s>9$에서 좌변은 엄격히 증가하고 $s=10$이 식을 만족하므로 $s=10$, $y=6$이다.",
+        "$H=(-9,6)$, $F=(9,0)$이므로 $k^2=18^2+6^2=360$이다."
+      ],
+      "alternatives": [],
+      "comparison": null,
+      "solution_diagram": null,
+      "response_rates": [
+        {
+          "source_id": "MEGA-2026-odd-GEO",
+          "form": "odd",
+          "cohort": "GEO",
+          "correct_pct": 20.0,
+          "provider_difficulty": "최상"
+        },
+        {
+          "source_id": "MEGA-2026-even-GEO",
+          "form": "even",
+          "cohort": "GEO",
+          "correct_pct": 18.0,
+          "provider_difficulty": "최상"
+        }
+      ],
+      "official_viewer": {
+        "mode": "external_link_only",
+        "official_page_url": "https://www.ebsi.co.kr/ebs/xip/xipa/retrieveSCVMainInfo.ebs?irecord=202511133&targetCd=D300",
+        "pdf_url": null,
+        "forms": {
+          "odd": {
+            "page": 20,
+            "form_page": 20,
+            "bbox_pt": [
+              86.0,
+              181.5,
+              395.5,
+              561.0
+            ]
+          },
+          "even": {
+            "page": 40,
+            "form_page": 20,
+            "bbox_pt": [
+              86.0,
+              181.5,
+              395.5,
+              561.0
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "CSAT-2026-MATH-GEO-30",
+      "section": "GEO",
+      "number": 30,
+      "title": "원 위의 점과 내적 조건",
+      "points": 4,
+      "response_type": "단답형",
+      "forms": {
+        "odd": {
+          "name": "홀수형",
+          "source_page": 20,
+          "form_page": 20,
+          "bbox_pt": [
+            435.0,
+            157.5,
+            743.5,
+            310.0
+          ],
+          "choice_order_in_odd": [],
+          "official_answer": 221
+        },
+        "even": {
+          "name": "짝수형",
+          "source_page": 40,
+          "form_page": 20,
+          "bbox_pt": [
+            435.0,
+            157.5,
+            743.5,
+            310.0
+          ],
+          "choice_order_in_odd": [],
+          "official_answer": 221
+        }
+      },
+      "choices": [],
+      "figure_description": "",
+      "answer_value": "$221$",
+      "standards": [
+        "[12기하02-03]",
+        "[12기하02-04]",
+        "[12기하02-05]"
+      ],
+      "standard_steps": [
+        {
+          "code": "[12기하02-03]",
+          "subject": "기하",
+          "domain": "기하-평면벡터",
+          "text": "위치벡터의 뜻을 알고, 평면벡터와 좌표의 대응을 이해한다.",
+          "role": "핵심",
+          "step": 1,
+          "application": "직각인 두 벡터를 좌표로 나타낸다."
+        },
+        {
+          "code": "[12기하02-04]",
+          "subject": "기하",
+          "domain": "기하-평면벡터",
+          "text": "두 평면벡터의 내적의 뜻을 알고, 이를 구할 수 있다.",
+          "role": "핵심",
+          "step": 2,
+          "application": "주어진 내적 관계를 전개한다."
+        },
+        {
+          "code": "[12기하02-05]",
+          "subject": "기하",
+          "domain": "기하-평면벡터",
+          "text": "좌표평면에서 벡터를 이용하여 직선과 원의 방정식을 구할 수 있다.",
+          "role": "핵심",
+          "step": 2,
+          "application": "원 위 점의 방정식과 직선 조건을 연립한다."
+        }
+      ],
+      "first_idea": "지름에 대한 원주각으로 PA와 PB를 좌표축으로 잡는다.",
+      "difficulty": "상",
+      "difficulty_reason": "내적 조건과 원의 방정식에서 제외해야 할 교점을 구분한다.",
+      "solution": [
+        "$\\angle APB=90^\\circ$이고 $PA^2=AB^2-PB^2=200-196=4$이다. $P=(0,0)$, $A=(2,0)$, $B=(0,14)$로 잡는다.",
+        "$Q=(x,y)$는 중심 $(1,7)$, 반지름 $\\sqrt{50}$인 원 위에 있으므로 $x^2+y^2=2x+14y$이다. 내적 조건은 $2x+14y+196=2(x^2+y^2)$이므로 $x+7y=98$이다.",
+        "$y=14-x/7$을 원의 식에 대입하면 $x(50x-196)=0$이다. $x=0$은 $Q=B$여서 제외된다. 따라서 $x=98/25$, $y=336/25$이다.",
+        "$|\\overrightarrow{PA}\\cdot\\overrightarrow{QB}|=|(2,0)\\cdot(-98/25,14-336/25)|=196/25$이므로 $p+q=25+196=221$이다."
+      ],
+      "alternatives": [],
+      "comparison": null,
+      "solution_diagram": null,
+      "response_rates": [
+        {
+          "source_id": "MEGA-2026-odd-GEO",
+          "form": "odd",
+          "cohort": "GEO",
+          "correct_pct": 8.0,
+          "provider_difficulty": "최상"
+        },
+        {
+          "source_id": "MEGA-2026-even-GEO",
+          "form": "even",
+          "cohort": "GEO",
+          "correct_pct": 7.0,
+          "provider_difficulty": "최상"
+        }
+      ],
+      "official_viewer": {
+        "mode": "external_link_only",
+        "official_page_url": "https://www.ebsi.co.kr/ebs/xip/xipa/retrieveSCVMainInfo.ebs?irecord=202511133&targetCd=D300",
+        "pdf_url": null,
+        "forms": {
+          "odd": {
+            "page": 20,
+            "form_page": 20,
+            "bbox_pt": [
+              435.0,
+              157.5,
+              743.5,
+              310.0
+            ]
+          },
+          "even": {
+            "page": 40,
+            "form_page": 20,
+            "bbox_pt": [
+              435.0,
+              157.5,
+              743.5,
+              310.0
+            ]
+          }
+        }
+      }
+    }
+  ]
+}

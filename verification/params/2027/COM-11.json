@@ -1,0 +1,37 @@
+{
+  "item_id": "COM-11",
+  "full_id": "CSAT-2027-MATH-COM-11",
+  "module": "common_a",
+  "formal_class": "model_to_answer",
+  "primary_theorems": [
+    "CSAT2027.Common.q11_tangent_algebra",
+    "CSAT2027.RoundTwo.CommonA.q11_tangent_polynomial"
+  ],
+  "supporting_lemmas": [],
+  "formal_from": "기존 대수 정리는 $f(1)=-4$, $2f(1)+f'(1)=7$이 이미 주어졌을 때 마지막 연산을 증명했다.",
+  "formal_new": "새 정리는 임의의 실수계수 다항식 $p$에 대해 $x=1$에서의 접선식 $p(1)+(x^2p(x))'|_{x=1}(x-1)=7x-11$이 모든 $x$에서 성립한다고 두었다. 접점의 값과 기울기를 그 항등식에서 얻고 다항식의 곱을 직접 미분해 $p'(1)=15$를 증명했다. 한 함수 예시에만 성립하는 검산과 구별된다.",
+  "formal_gap": "원문의 ‘접선의 방정식’을 미분계수로 쓴 접선식의 함수 항등식으로 옮겼다. 이 정의에 따른 모형부터 답까지의 연결은 모두 증명했다.",
+  "model_limits": "원문에서 곱하는 거듭제곱, 접선 기울기·절편, 접점과 미분계수의 입력을 읽는다. 기호함수의 일반 곱미분과 실제로 조건을 만족하는 일차다항식 한 예를 따로 검사한다.",
+  "model_inputs": {
+    "power": 2,
+    "line_slope": 7,
+    "line_intercept": -11,
+    "point_x": 1
+  },
+  "numeric_result": "15",
+  "anchor": {
+    "path": "contact_value",
+    "expected": "-4",
+    "wrong": "7"
+  },
+  "mutation": {
+    "patch": {
+      "line_slope": 8
+    },
+    "outcome": "recomputed",
+    "answer": "14",
+    "reason": "접선의 기울기와 접점의 높이가 함께 바뀐다."
+  },
+  "extra_mutations": [],
+  "alternatives": []
+}

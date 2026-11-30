@@ -1,0 +1,46 @@
+{
+  "item_id": "COM-14",
+  "full_id": "CSAT-2027-MATH-COM-14",
+  "module": "common_a",
+  "formal_class": "partial",
+  "primary_theorems": [
+    "CSAT2027.Common.q14_centroid_algebra",
+    "CSAT2027.Common.q14_power_algebra"
+  ],
+  "supporting_lemmas": [],
+  "formal_from": "기존 정리는 첫 교점 좌표와 둘째 직선·무게중심에서 얻은 두 일차식에서 $R$을 구한다. 이어 정수 지수식 $a^6=r+2$를 가정하면 답이 $7/2$임을 보인다.",
+  "formal_new": "추가 Lean 정리는 없다. 원문 수치에서 평행이동과 직선·무게중심의 식을 다시 구성했다. 계산에서 밑의 범위, 정의역, 실제 두 교점, 세 꼭짓점이 한 직선에 있지 않음을 함께 확인했다.",
+  "formal_gap": "$g$가 증가하므로 음의 기울기의 각 직선과 많아야 한 번 만난다는 사실, 로그식과 거듭제곱식의 동치, 두 점이 실제 교점이라는 사실은 기존 Lean 증명의 시작점 앞에 있다. 본문의 증가성 설명과 정확한 값의 역대입으로 보완했다.",
+  "model_limits": "좌표·평행이동량·세 직선의 계수와 지수를 읽는다. 첫 교점이 평행이동한 점이 되는지 검사하고, 둘째 점과 밑을 구한 뒤 원래 식을 확인한다. 밑이 1보다 작은 경우의 교점 개수는 지원하지 않는다.",
+  "model_inputs": {
+    "condition_snippet": "$(a>1)$, $f(x)=\\log_a(x-4)+1$, $g(x)=\\log_a(x+2)+2$, 위의 점 P$(5,1)$, 기울기가 $-\\frac16$, 직선 $y=-2x+11$, 무게중심이 직선 $y=2x$, $a^6$의 값"
+  },
+  "numeric_result": "7/2",
+  "anchor": {
+    "path": "log_exponent",
+    "expected": "6",
+    "wrong": "8"
+  },
+  "mutation": {
+    "snippet_replace": [
+      "$(a>1)$",
+      "$(0<a<1)$"
+    ],
+    "outcome": "unknown",
+    "reason": "두 그래프의 반대 증감으로 교점 유일성을 보였으므로 바뀐 범위는 같은 모형으로 판정하지 않는다."
+  },
+  "extra_mutations": [],
+  "alternatives": [
+    {
+      "id": "alt-COM-14-1",
+      "title": "밑에 관계없이 정해지는 교점과 일차식 이용하기",
+      "claim": "밑 a에 관계없이 진수가 1인 점 P(5,1)과 Q(3,2)의 선형 관계와 무게중심 조건으로 R(3/2, 8) 및 a^6=7/2를 도출한다.",
+      "scope": "partial",
+      "lean_theorems": [
+        "CSAT2027.Common.q14_centroid_algebra",
+        "CSAT2027.Common.q14_power_algebra"
+      ],
+      "sympy_check": "alt-COM-14-1"
+    }
+  ]
+}

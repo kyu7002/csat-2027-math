@@ -1,0 +1,35 @@
+{
+  "item_id": "COM-10",
+  "full_id": "CSAT-2027-MATH-COM-10",
+  "module": "common_a",
+  "formal_class": "partial",
+  "primary_theorems": [
+    "CSAT2027.Common.q10_side_squared",
+    "CSAT2027.Common.q10_positive_length"
+  ],
+  "supporting_lemmas": [],
+  "formal_from": "기존 정리는 양의 비례상수, $3:4$의 변 길이와 코사인법칙 식, 사인법칙에서 환원한 $\\overline{AB}^2=544/9$에서 $\\overline{BC}^2=32$와 양의 길이를 증명했다.",
+  "formal_new": "이번에는 새 Lean 정리를 추가하지 않았다. 원문에 적힌 변의 비, 코사인, 원 넓이에서 두 제곱식을 독립적으로 계산하고 삼각형 부등식과 원 조건을 정확한 값으로 다시 확인했다.",
+  "formal_gap": "평면의 세 점과 외접원에서 사인법칙·코사인법칙의 두 식을 얻는 과정과 삼각형의 기하학적 존재는 기존 Lean 정리의 가정 밖이다. 수학Ⅰ의 두 법칙으로 연결을 서술하고 계산으로 조건을 확인했다.",
+  "model_limits": "두 삼각법칙은 모형에 직접 옮겼고 원문에서 비, 코사인, 원 넓이의 계수를 읽는다. 각의 범위와 삼각형의 존재를 길이 부등식으로 점검한다.",
+  "model_inputs": {
+    "condition_snippet": "$\\sin A:\\sin B=3:4$, $\\cos C=\\frac13$, 외접원의 넓이가 $17\\pi$"
+  },
+  "numeric_result": "4*sqrt(2)",
+  "anchor": {
+    "path": "scale_sq",
+    "expected": "17",
+    "wrong": "25"
+  },
+  "mutation": {
+    "snippet_replace": [
+      "$17\\pi$",
+      "$34\\pi$"
+    ],
+    "outcome": "recomputed",
+    "answer": "8",
+    "reason": "외접원 넓이를 두 배로 늘리면 닮은 삼각형의 각 변은 원래의 √2배가 된다."
+  },
+  "extra_mutations": [],
+  "alternatives": []
+}

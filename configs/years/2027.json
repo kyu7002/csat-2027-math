@@ -1,0 +1,178 @@
+{
+  "exam_year": 2027,
+  "exam_name": "2027학년도 대학수학능력시험 수학 영역",
+  "short_title": "2027학년도 대학수학능력시험",
+  "subtitle": "총평과 전 문항 해설",
+  "author": "CSAT Math Open Edition",
+  "running_header": "2027학년도 대학수학능력시험",
+  "id_prefix": "CSAT-2027-MATH-",
+  "canonical_form": "odd",
+  "data_file": "data/years/2027.json",
+  "output_prefix": "csat-2027",
+  "curriculum": {
+    "revision": 2015,
+    "catalog": "data/curriculum/standards_2015.csv",
+    "core_subjects": {
+      "COM": [
+        "수학Ⅰ",
+        "수학Ⅱ"
+      ],
+      "PROB": [
+        "확률과 통계"
+      ],
+      "CALC": [
+        "미적분"
+      ],
+      "GEO": [
+        "기하"
+      ]
+    },
+    "section_points": {
+      "COM": 74,
+      "PROB": 26,
+      "CALC": 26,
+      "GEO": 26
+    },
+    "expected_standards_count": 213,
+    "expected_verified_standards_count": 6
+  },
+  "sections": [
+    {
+      "code": "COM",
+      "name": "공통",
+      "start_number": 1,
+      "end_number": 22
+    },
+    {
+      "code": "PROB",
+      "name": "확률과 통계",
+      "start_number": 23,
+      "end_number": 30
+    },
+    {
+      "code": "CALC",
+      "name": "미적분",
+      "start_number": 23,
+      "end_number": 30
+    },
+    {
+      "code": "GEO",
+      "name": "기하",
+      "start_number": 23,
+      "end_number": 30
+    }
+  ],
+  "source_document": {
+    "official_page_url": "https://www.suneung.re.kr/boardCnts/list.do?boardID=1500234&m=0403&s=suneung",
+    "question_pdf_url": "https://cdn2.kice.re.kr/27dae-suneung/27DaeSuneung_2.pdf",
+    "answer_pdf_url": "https://cdn2.kice.re.kr/27dae-suneung/27DaeSuneung_2a.pdf",
+    "question_pdf": "27DaeSuneung_2.pdf",
+    "key_pdf": "27DaeSuneung_2a.pdf",
+    "even_page_offset": 20,
+    "pdf_viewer_mode": "kice_pdfjs_cors",
+    "allowed_external_prefixes": [
+      "https://cdn2.kice.re.kr/",
+      "https://www.suneung.re.kr/",
+      "https://kyu7002.github.io/csat-2027-math/"
+    ]
+  },
+  "comparison_year": 2026,
+  "verification": {
+    "enabled": true,
+    "manifest": "verification/results/manifest_2027.json",
+    "params_dir": "verification/params/2027",
+    "lean_receipt": "verification/results/lean_receipt_2027.json"
+  },
+  "overview": {
+    "front_paragraphs": [
+      "홀수형 문제지의 공통 22문항과 선택과목별 8문항을 모두 실었다. 실제 시험에서는 공통 22문항과 자신이 선택한 과목의 8문항을 푼다. 만점은 100점이다.",
+      "이 공개판에는 공통과 선택과목의 46문항을 실었다. 기본 풀이 앞의 ‘다른 풀이’ 링크를 누르면 같은 문제를 푸는 다른 방법으로 이동한다. 심화 증명은 해당 문항 바로 다음 쪽에 있다."
+    ],
+    "general_paragraphs": [
+      "공통 22문항 가운데 11문항은 전년의 같은 번호와 풀이 난도가 비슷했다. 앞부분에서는 정의와 기본 공식을 바로 쓰는 문제가 많았다. 21번은 왼쪽 구간의 최댓값과 오른쪽 구간의 최솟값을 구한 뒤, 두 후보 가운데 양수 조건을 만족하는 경우를 찾아야 했다. 22번은 두 주기 조건에서 세 항씩 반복된다는 사실을 이끌어 내면 합을 구할 수 있었다.",
+      "선택과목에서는 확률과 통계 30번과 미적분 30번의 홀수형 정답률이 올해도 한 자릿수였다. 확률과 통계는 한 시행에서 두 사건이 함께 일어나는 경우를 세는 문제였고, 미적분은 미분가능 조건과 적분 조건으로 함수의 부호를 정하는 문제였다. 기하 30번은 두 구가 만나는 원을 찾아 그 정사영의 넓이를 구해야 했다."
+    ],
+    "has_comparison_table": true,
+    "comparison_notes": [
+      "올해와 전년의 같은 번호를 짝지어 풀이에 쓰는 개념과 계산량을 비교하고, 경우를 몇 가지로 나누어야 하는지 살폈다. 각 해설의 난도는 기본 공식만으로 풀리면 ‘하’, 다른 조건을 한 번 더 써야 하면 ‘중’, 여러 조건을 종합해야 하면 ‘상’으로 보았다."
+    ],
+    "area_paragraphs": {
+      "COM": [
+        "1번은 두 세제곱근의 몫을 정리하고, 2번은 주어진 극한식이 미분계수임을 알아보면 풀린다. 같은 3점이라도 4번은 그래프에서 좌극한과 우극한을 읽는 문제였고, 7번은 극소 조건으로 계수를 정한 뒤 도함수의 부호까지 살펴야 했다.",
+        "13번 ㄷ은 등식이 성립하는 값을 찾아 결론에 대입하는 문제였다. 어느 선택과목에서나 전년 13번보다 정답률이 낮았다. 15번은 전년처럼 매개변수에 따라 경우를 나눌 필요는 없었지만, $x$가 어느 쪽에서 0으로 가도 제곱한 값은 양수인 채로 0에 가까워진다는 점을 짚어야 했다. 정답률은 미적분 선택자에게서만 올랐다."
+      ],
+      "PROB": [
+        "24번은 확률의 덧셈정리에 주어진 값을 바로 대입할 수 있었다. 전년 24번에서는 먼저 조건부확률로 두 사건이 함께 일어날 확률을 구해야 했다. 26번은 주사위 두 눈의 곱이 5보다 작거나 28보다 큰 경우를 세면 계산이 짧아졌다.",
+        "28번은 이웃할 수 없는 두 수를 찾은 뒤, 그 두 수가 적힌 카드를 어느 틈에 넣을 수 있는지 세는 문제였다. 29번은 전년의 이항분포와 정규근사 대신 분산과 이차식의 최솟값을 이용했다. 올해는 정규분포로 근사하는 과정이 빠져 풀이가 짧아졌지만, 정답률은 낮아졌다. 30번에서는 한 번에 뽑은 카드 세 장이 두 사건의 조건을 모두 만족할 수 있다는 점이 중요했다."
+      ],
+      "CALC": [
+        "23번은 로그함수의 기본 극한, 24번은 부분적분을 쓰면 풀렸다. 25번에서는 공비가 음수일 가능성까지 따져야 했다. 3점인 27번은 전년보다 계산이 길었다. 음함수의 미분법으로 두 접선의 기울기를 각각 구하고, 두 접선의 교점을 이용해 삼각형의 넓이까지 구해야 했다.",
+        "28번은 수평선이 그래프와 한 점에서 만나는 조건을, 29번은 수열이 극한값 1 또는 −1의 어느 쪽에서 가까워지는지를 묻는다. 두 문항 모두 풀이 난도는 전년과 비슷하다고 보았지만 정답률은 낮아졌다. 두 해 모두 정답률이 한 자릿수였던 30번에서는 좌우 미분계수와 두 정적분의 부호를 함께 살펴야 했다."
+      ],
+      "GEO": [
+        "23번은 벡터의 성분을 계산하고, 24번은 초점과 꼭짓점의 위치로 포물선의 방정식을 구하는 문제였다. 27번에서는 밑면에 내린 수선의 발부터 찾으면 밑면에서 잰 거리와 기둥의 높이로 공간 속 삼각형의 높이를 구할 수 있었다.",
+        "28번은 전년의 공간도형 문제와 달리 좌표평면에서 풀 수 있었다. 다만 고정된 점에서 내린 수선의 발이 삼각형의 변 위에 있는지 확인해야 했다. 29번에서는 포물선의 정의로 구한 길이를 쌍곡선의 두 초점까지의 거리 차와 연결했다. 30번에서는 두 구가 만나는 원의 넓이와 두 평면이 이루는 각을 모두 구해야 했다. 풀이 단계가 늘어난 29번과 30번에서 정답률은 올랐다."
+      ]
+    },
+    "rate_tables": {
+      "COM": [
+        13,
+        15
+      ],
+      "PROB": [
+        24,
+        26,
+        28,
+        29,
+        30
+      ],
+      "CALC": [
+        25,
+        27,
+        28,
+        29,
+        30
+      ],
+      "GEO": [
+        27,
+        28,
+        29,
+        30
+      ]
+    }
+  },
+  "print_layout": {
+    "two_column": true,
+    "keep_stem_with_basic": [
+      "COM-05"
+    ],
+    "spread_methods": [
+      "alt-COM-20-1",
+      "alt-CALC-30-1"
+    ],
+    "separate_tail_methods": [
+      "alt-PROB-29-1"
+    ],
+    "across_column_methods": [
+      "alt-CALC-29-1"
+    ],
+    "sentence_step_splits": [
+      "CALC-29"
+    ],
+    "line_keep_rules": {
+      "COM-07": [
+        "(\\$[^$]+\\$을 대입하면)$"
+      ],
+      "COM-11": [
+        "(\\$[^$]+\\$이다\\.)$"
+      ],
+      "COM-09": [
+        "$v \\( t \\) > 0$",
+        "$v \\( t \\) < 0$"
+      ],
+      "COM-10": [
+        "$\\( k > 0 \\)$"
+      ]
+    }
+  }
+}
