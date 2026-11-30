@@ -13,13 +13,13 @@ description: 2027·2026학년도 수능 수학 공개 해설 및 Lean/SymPy 검�
 
 1. **원문 비복제 원칙**:
    - 공개 저장소(`configs/`, `data/`, `verification/`, `assets/`, `templates/`, `src/`, `tests/`)에는 평가원 시험지 PDF, 원문 문제 발췌 이미지, 문항 지문 전체 전사를 절대 포함하지 않습니다.
-   - PDF는 문항 번호와 평가원 공식 페이지 링크(`#official-ref`)만 수록하며, 웹은 사용자가 `'문제 보기'`를 누를 때만 공식 PDF 좌표를 화면에 렌더링합니다.
+   - PDF는 문항 번호와 공식 페이지 링크(`#official-ref`)만 수록하며, 웹은 문항 화면을 열면 공식 PDF 좌표를 사용자 브라우저에서 직접 렌더링합니다.
 2. **검증 범위 구분 원칙 (`model_to_answer` vs `partial`)**:
    - 4점 19문항의 검증 결과는 전부 동일한 수준으로 표기하지 않습니다.
    - `model_to_answer`(10문항: `COM-09, 11, 12, 13, 20, 22, PROB-28, 29, 30, CALC-29`)는 수학적 모형에서 최종 답까지 Lean으로 형식화되었습니다.
    - `partial`(9문항: `COM-10, 14, 15, 21, CALC-28, 30, GEO-28, 29, 30`)은 핵심 대수·계산 단계를 Lean으로 증명하고 자연어 전사/기하 공리는 `formal_gap`과 SymPy 검산으로 구분 명시합니다.
 3. **학년도 설정 분리 원칙**:
-   - 과목 구성, 배점, 교육과정 카탈로그, 공식 PDF URL/뷰어 정책(`kice_pdfjs_cors` / `external_link_only`), 인쇄 레이아웃 규칙은 `configs/years/<year>.json`에서만 읽습니다.
+   - 과목 구성, 배점, 교육과정 카탈로그, 공식 PDF URL/뷰어 정책(`kice_pdfjs_cors` / `ebsi_pdfjs_cors` / `external_link_only`), 인쇄 레이아웃 규칙은 `configs/years/<year>.json`에서만 읽습니다.
 
 ---
 

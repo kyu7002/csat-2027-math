@@ -478,14 +478,13 @@ def test_t2_f6_06_internal_review_phrases_in_pdf_caught_by_qa(
 def test_t2_f7_01_com07_com09_odd_even_toggle_switches_page_without_refetch(
     repo_root: Path, live_network: bool
 ) -> None:
-    """T2-F7-01: COM-07·COM-09 홀/짝 전환 시 페이지/정답 즉시 변경 및 PDF 재다운로드 0건."""
+    """T2-F7-01: COM-07·COM-09 자동 렌더 후 홀/짝 전환 시 페이지·정답 즉시 변경 및 PDF 재다운로드 0건."""
     built = ctx.ensure_built_artifacts(2027, "web")
     with ctx.serve_static_dir(built["site"]) as base_url, ctx.mock_kice_cors_server() as mock_kice:
         with ctx.launch_playwright_page() as page:
             ctx.attach_kice_route_if_local(page, mock_kice, live_network)
             for item_id, odd_ans, even_ans in (("COM-07", "②", "④"), ("COM-09", "④", "②")):
                 page.goto(f"{base_url}/2027/{item_id}/index.html", wait_until="networkidle")
-                page.get_by_role("button", name=re.compile("문제 보기")).click()
                 page.wait_for_function(
                     """() => {
                         const c = document.querySelector('canvas.viewer-canvas');
@@ -518,7 +517,7 @@ def test_t2_f7_01_com07_com09_odd_even_toggle_switches_page_without_refetch(
 @pytest.mark.f7
 @pytest.mark.requires_browser
 def test_t2_f7_02_kice_pdf_404_or_offline_shows_graceful_fallback(repo_root: Path) -> None:
-    """T2-F7-02: KICE PDF 404/네트워크 차단 시 크래시 없이 fallback 안내 및 공식 링크 표시."""
+    """T2-F7-02: KICE PDF 404/네트워크 차단 시 크래시·큰 빈칸 없이 컴팩트 안내, HTML 선택지 및 공식 링크 유지."""
     built = ctx.ensure_built_artifacts(2027, "web")
     with ctx.serve_static_dir(built["site"]) as base_url, ctx.mock_kice_cors_server(fail_404=True) as mock_404:
         with ctx.launch_playwright_page() as page:
@@ -526,7 +525,6 @@ def test_t2_f7_02_kice_pdf_404_or_offline_shows_graceful_fallback(repo_root: Pat
             page.on("pageerror", lambda e: page_errors.append(str(e)))
             ctx.attach_kice_route_if_local(page, mock_404, live=False)
             page.goto(f"{base_url}/2027/COM-09/index.html", wait_until="networkidle")
-            page.get_by_role("button", name=re.compile("문제 보기")).click()
             page.wait_for_function(
                 "() => { const s = document.querySelector('.viewer-status'); return Boolean(s && !s.hidden && s.textContent.includes('불러오지 못했습니다')); }",
                 timeout=15000,
@@ -535,6 +533,10 @@ def test_t2_f7_02_kice_pdf_404_or_offline_shows_graceful_fallback(repo_root: Pat
             assert page.locator("canvas.viewer-canvas").first.evaluate(
                 "c => Boolean(c.hidden && !c.dataset.renderedForm)"
             )
+            wrap_box = page.locator(".viewer-canvas-wrap").first.bounding_box()
+            assert wrap_box is not None and wrap_box["height"] < 120
+            choices_box = page.locator('.choices-list[data-choices-form="odd"]').first.bounding_box()
+            assert choices_box is not None and choices_box["height"] > 15
             assert page.locator("a[href*='27DaeSuneung_2.pdf']").count() >= 1
             assert page.locator("a[href*='suneung.re.kr']").count() >= 1
 
@@ -543,7 +545,7 @@ def test_t2_f7_02_kice_pdf_404_or_offline_shows_graceful_fallback(repo_root: Pat
 @pytest.mark.f7
 @pytest.mark.requires_browser
 def test_t2_f7_03_kice_cors_missing_content_range_zero_206_errors(repo_root: Path) -> None:
-    """T2-F7-03: Content-Range 미노출 CORS 서버에서 PDF.js 실제 요청/렌더 및 206 오류 0건."""
+    """T2-F7-03: Content-Range 미노출 CORS 서버에서 클릭 없이 자동 요청/렌더 및 206 오류 0건."""
     built = ctx.ensure_built_artifacts(2027, "web")
     with ctx.serve_static_dir(built["site"]) as base_url, ctx.mock_kice_cors_server() as mock_kice:
         with ctx.launch_playwright_page() as page:
@@ -554,7 +556,6 @@ def test_t2_f7_03_kice_cors_missing_content_range_zero_206_errors(repo_root: Pat
             )
             ctx.attach_kice_route_if_local(page, mock_kice, live=False)
             page.goto(f"{base_url}/2027/COM-09/index.html", wait_until="networkidle")
-            page.get_by_role("button", name=re.compile("문제 보기")).click()
             page.wait_for_function(
                 """() => {
                     const c = document.querySelector('canvas.viewer-canvas');
@@ -575,7 +576,7 @@ def test_t2_f7_03_kice_cors_missing_content_range_zero_206_errors(repo_root: Pat
                 }"""
             )
             assert non_white > 50, f"Canvas rendered blank (non_white={non_white})"
-            assert len(mock_kice["requests"]) >= 1, "Expected PDF.js HTTP request to mock KICE CORS server"
+            assert len(mock_kice["requests"]) == 1, "Expected single HTTP request to mock KICE CORS server"
             assert not any("Content-Range" in e or "206" in e for e in console_errors), (
                 f"Range/CORS console errors: {console_errors}"
             )

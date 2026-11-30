@@ -427,9 +427,9 @@ def test_t2_f4_03_2026_missing_crop_key_no_keyerror(repo_root: Path, tmp_path: P
 @pytest.mark.f4
 @pytest.mark.requires_browser
 def test_t2_f4_04_2026_external_link_only_zero_pdfjs_requests(
-    repo_root: Path, tmp_path: Path
+    repo_root: Path, tmp_path: Path, live_network: bool
 ) -> None:
-    """T2-F4-04: 2026 웹(external_link_only) 열람 시 26DaeSuneung/PDF.js 요청 0건."""
+    """T2-F4-04: 2026 웹 열람 시 EBSi 홀수형 공식 PDF 자동 크롭 렌더(짝수형 선행 요청 0건) 및 공식 링크 유지."""
     iso = ctx.create_isolated_repo(tmp_path, "iso_t2_f4_04")
     out_dir = tmp_path / "dist26_web"
     proc = ctx.run_cli(
@@ -438,12 +438,21 @@ def test_t2_f4_04_2026_external_link_only_zero_pdfjs_requests(
     )
     assert proc.returncode == 0
     site_dir = out_dir / "site"
-    with ctx.serve_static_dir(site_dir) as base_url:
+    with ctx.serve_static_dir(site_dir) as base_url, ctx.mock_kice_cors_server() as mock_kice:
         with ctx.launch_playwright_page() as page:
+            ctx.attach_kice_route_if_local(page, mock_kice, live_network)
             reqs: list[str] = []
             page.on("request", lambda r: reqs.append(r.url))
             page.goto(f"{base_url}/2026/GEO-28/index.html", wait_until="networkidle")
-            assert not any("26DaeSuneung" in u or "pdf.min.mjs" in u for u in reqs)
+            page.wait_for_function(
+                """() => {
+                    const c = document.querySelector('canvas.viewer-canvas');
+                    return Boolean(c && !c.hidden && c.dataset.renderedForm === 'odd' && c.dataset.renderedPage === '19');
+                }""",
+                timeout=15000,
+            )
+            assert any("live_main_paper_1_math" in u for u in reqs)
+            assert not any("live_main_paper_2_math" in u or "27DaeSuneung" in u for u in reqs)
             assert page.locator("a[href*='ebsi.co.kr'], a[href*='suneung.re.kr']").count() >= 1
 
 

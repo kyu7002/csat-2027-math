@@ -22,7 +22,7 @@ async function copyPlainText(text) {
       await navigator.clipboard.writeText(text);
       return true;
     } catch {
-      // Fallback below if clipboard permission is blocked in non-secure context
+      // 비보안 컨텍스트 등에서 클립보드 권한 차단 시 아래 폴백 실행
     }
   }
   const textarea = document.createElement("textarea");
@@ -99,12 +99,36 @@ function initCodeTabs() {
   }
 }
 
+function initExternalFormChoiceToggle(container) {
+  const formButtons = Array.from(container.querySelectorAll("[data-form-btn]"));
+  const choiceLists = Array.from(container.querySelectorAll("[data-choices-form]"));
+  if (!formButtons.length || !choiceLists.length) return;
+
+  for (const btn of formButtons) {
+    btn.addEventListener("click", () => {
+      const targetForm = btn.dataset.formBtn || "odd";
+      for (const b of formButtons) {
+        const isMatch = b.dataset.formBtn === targetForm;
+        b.classList.toggle("active", isMatch);
+        b.setAttribute("aria-pressed", isMatch ? "true" : "false");
+      }
+      for (const listEl of choiceLists) {
+        listEl.hidden = listEl.dataset.choicesForm !== targetForm;
+      }
+    });
+  }
+}
+
 async function initViewerIfPresent() {
   const viewerEl = document.querySelector(".pdf-viewer-card");
   if (!viewerEl) return;
-  const mod = await import("./pdf_viewer.js");
-  if (typeof mod.initPdfViewer === "function") {
-    mod.initPdfViewer(viewerEl);
+  if (viewerEl.querySelector("script.viewer-config")) {
+    const mod = await import("./pdf_viewer.js");
+    if (typeof mod.initPdfViewer === "function") {
+      mod.initPdfViewer(viewerEl);
+    }
+  } else {
+    initExternalFormChoiceToggle(viewerEl);
   }
 }
 

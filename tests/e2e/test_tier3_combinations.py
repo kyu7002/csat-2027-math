@@ -126,8 +126,10 @@ def test_t3_03_cli_build_allowlist_and_workflows_alignment(
 @pytest.mark.f7
 @pytest.mark.requires_typst
 @pytest.mark.requires_browser
-def test_t3_04_2026_config_cli_typst_web_integration(repo_root: Path, tmp_path: Path) -> None:
-    """T3-04 (F3 x F4 x F6 x F7): 2026 빌드 -> external_link_only 웹 동작 & ebsi PDF 링크 일치."""
+def test_t3_04_2026_config_cli_typst_web_integration(
+    repo_root: Path, tmp_path: Path, live_network: bool
+) -> None:
+    """T3-04 (F3 x F4 x F6 x F7): 2026 빌드 -> Typst PDF 공식 링크 유지 & 웹 EBSi 자동 크롭 동작."""
     ctx.check_typst_available()
     iso = ctx.create_isolated_repo(tmp_path, "iso_t3_04")
     out_dir = tmp_path / "dist_t3_04"
@@ -145,15 +147,25 @@ def test_t3_04_2026_config_cli_typst_web_integration(repo_root: Path, tmp_path: 
         try:
             uris = [lk.get("uri", "") for pg in doc for lk in pg.get_links() if lk.get("uri")]
             assert any("ebsi.co.kr" in u or "suneung.re.kr" in u for u in uris)
+            assert not any("live_main_paper" in u for u in uris)
         finally:
             doc.close()
 
-    with ctx.serve_static_dir(out_dir / "site") as base_url:
+    with ctx.serve_static_dir(out_dir / "site") as base_url, ctx.mock_kice_cors_server() as mock_kice:
         with ctx.launch_playwright_page() as page:
+            ctx.attach_kice_route_if_local(page, mock_kice, live_network)
             reqs: list[str] = []
             page.on("request", lambda r: reqs.append(r.url))
             page.goto(f"{base_url}/2026/GEO-28/index.html", wait_until="networkidle")
-            assert not any("pdf.min.mjs" in u for u in reqs)
+            page.wait_for_function(
+                """() => {
+                    const c = document.querySelector('canvas.viewer-canvas');
+                    return Boolean(c && !c.hidden && c.dataset.renderedForm === 'odd' && c.width > 0);
+                }""",
+                timeout=15000,
+            )
+            assert any("pdf.min.mjs" in u for u in reqs)
+            assert page.locator("a[href*='ebsi.co.kr']").count() >= 1
 
 
 @pytest.mark.tier3

@@ -1,4 +1,4 @@
-"""정적 웹 사이트 빌더 및 KICE 온디맨드 PDF.js 뷰어 HTML 생성기."""
+"""정적 웹 사이트 빌더, 공식 PDF 자동 크롭 뷰어 및 검색/AI 안내 산출물 생성기."""
 
 from __future__ import annotations
 
@@ -29,6 +29,10 @@ from csat_math.config import (
 )
 
 GITHUB_REPO_URL = "https://github.com/kyu7002/csat-2027-math"
+PUBLIC_SITE_URL = "https://kyu7002.github.io/csat-2027-math"
+PDFJS_VIEWER_MODES = {"kice_pdfjs_cors", "ebsi_pdfjs_cors", "form_pdfjs_cors"}
+NOINDEX_MARKER = 'content="noindex"'
+
 MATH_BLOCK_RE = re.compile(r"\$\$(.+?)\$\$|\$([^$\n]+?)\$", re.DOTALL)
 BOLD_RE = re.compile(r"\*\*(.+?)\*\*")
 TABLE_SEP_RE = re.compile(r"^\|(?:\s*:?-{2,}:?\s*\|)+\s*$")
@@ -61,6 +65,85 @@ def _github_blob_url(commit_sha: str, rel_path: str) -> str:
 
 def _esc(text: Any) -> str:
     return html.escape(str(text), quote=True)
+
+
+def _normalize_site_url(raw_url: str | None) -> str:
+    cleaned = (raw_url or "").strip().rstrip("/")
+    return cleaned or PUBLIC_SITE_URL
+
+
+def _canonical_dir_url(site_url: str, rel_dir: str = "") -> str:
+    base = _normalize_site_url(site_url)
+    clean_rel = rel_dir.strip("/")
+    if not clean_rel:
+        return f"{base}/"
+    return f"{base}/{clean_rel}/"
+
+
+def _clean_plain_summary(text: str | None, max_len: int = 145) -> str:
+    """메타 설명(description/OG)용으로 마크다운·LaTeX 기호를 읽기 쉬운 한국어 평문으로 정돈한다."""
+    if not text:
+        return ""
+    s = str(text)
+    s = BOLD_RE.sub(r"\1", s)
+    s = re.sub(r"`([^`]+)`", r"\1", s)
+    s = re.sub(r"\\frac\s*\{([^{}]+)\}\s*\{([^{}]+)\}", r"(\1)/(\2)", s)
+    s = re.sub(r"\\sqrt\s*\{([^{}]+)\}", r"√(\1)", s)
+    s = re.sub(r"\\sqrt\s*([0-9A-Za-z])", r"√\1", s)
+    replacements = (
+        ("\\cdot", "·"),
+        ("\\times", "×"),
+        ("\\le", "≤"),
+        ("\\leq", "≤"),
+        ("\\ge", "≥"),
+        ("\\geq", "≥"),
+        ("\\ne", "≠"),
+        ("\\neq", "≠"),
+        ("\\pi", "π"),
+        ("\\alpha", "α"),
+        ("\\beta", "β"),
+        ("\\theta", "θ"),
+        ("\\left", ""),
+        ("\\right", ""),
+        ("$$", ""),
+        ("$", ""),
+        ("{", ""),
+        ("}", ""),
+        ("\\", ""),
+    )
+    for src_tok, dst_tok in replacements:
+        s = s.replace(src_tok, dst_tok)
+    s = re.sub(r"\s+", " ", s).strip()
+    if len(s) <= max_len:
+        return s
+    cut = s[: max_len - 1].rsplit(" ", 1)[0].rstrip(".,· ")
+    return f"{cut}…"
+
+
+def _render_seo_meta(
+    *,
+    title: str,
+    description: str,
+    canonical_url: str,
+    og_type: str = "website",
+    noindex: bool = False,
+) -> str:
+    lines = []
+    if noindex:
+        lines.append('  <meta name="robots" content="noindex" />')
+    lines.extend(
+        [
+            f'  <meta name="description" content="{_esc(description)}" />',
+            f'  <link rel="canonical" href="{_esc(canonical_url)}" />',
+            f'  <meta property="og:type" content="{_esc(og_type)}" />',
+            '  <meta property="og:site_name" content="수능 수학 공개 해설" />',
+            '  <meta property="og:locale" content="ko_KR" />',
+            f'  <meta property="og:title" content="{_esc(title)}" />',
+            f'  <meta property="og:description" content="{_esc(description)}" />',
+            f'  <meta property="og:url" content="{_esc(canonical_url)}" />',
+        ]
+    )
+    return "\n".join(lines)
 
 
 def _format_answer_choice(row: dict[str, Any], form_key: str) -> str:
@@ -167,7 +250,7 @@ def render_prose_html(text: str | None) -> str:
             for i, h_cell in enumerate(headers):
                 al = aligns[i] if i < len(aligns) else "left"
                 ths.append(
-                    f'<th style="text-align:{al}">{_format_inline_text(h_cell, math_tokens, token_prefix=token_prefix)}</th>'
+                    f'<th scope="col" style="text-align:{al}">{_format_inline_text(h_cell, math_tokens, token_prefix=token_prefix)}</th>'
                 )
             body_rows = []
             for row_line in lines[2:]:
@@ -190,7 +273,6 @@ def render_prose_html(text: str | None) -> str:
             continue
 
         inline_html = _format_inline_text(block, math_tokens, token_prefix=token_prefix)
-        # 단독 display math 블록이 <p>로 이중 래핑되는 경우 정리
         if re.fullmatch(r'<div class="math-display">\$\$[\s\S]*\$\$</div>', inline_html):
             rendered_blocks.append(inline_html)
         else:
@@ -577,97 +659,167 @@ def _render_diagram_html(diag: dict[str, Any] | None, base_path: str) -> str:
     )
 
 
-def _render_viewer_card(cfg: dict[str, Any], row: dict[str, Any]) -> str:
-    viewer = row.get("official_viewer") or {}
-    src_doc = cfg["source_document"]
-    mode = viewer.get("mode") or src_doc.get("pdf_viewer_mode", "external_link_only")
-    official_page_url = viewer.get("official_page_url") or src_doc["official_page_url"]
-    pdf_url = viewer.get("pdf_url") or src_doc.get("question_pdf_url")
+def _render_choices_html(row: dict[str, Any]) -> str:
+    choices = row.get("choices") or []
+    if not choices:
+        return ""
 
-    odd_meta = (viewer.get("forms") or {}).get("odd") or {
-        "page": row["forms"]["odd"]["source_page"],
-        "form_page": row["forms"]["odd"]["form_page"],
-        "bbox_pt": row["forms"]["odd"]["bbox_pt"],
-    }
-    even_meta = (viewer.get("forms") or {}).get("even") or {
-        "page": row["forms"]["even"]["source_page"],
-        "form_page": row["forms"]["even"]["form_page"],
-        "bbox_pt": row["forms"]["even"]["bbox_pt"],
-    }
+    odd_order = row["forms"]["odd"].get("choice_order_in_odd") or list(range(1, len(choices) + 1))
+    even_order = row["forms"]["even"].get("choice_order_in_odd") or list(odd_order)
 
-    choices_html = ""
-    if row["choices"]:
+    lists_out: list[str] = []
+    for form_key, order, is_hidden in (("odd", odd_order, False), ("even", even_order, True)):
         li_items = []
-        for idx, choice in enumerate(row["choices"], start=1):
+        for idx, odd_pos in enumerate(order, start=1):
+            choice_raw = choices[int(odd_pos) - 1]
             li_items.append(
                 f'<li class="choice-item"><span>{CIRCLE_NUMBERS[idx - 1]}</span>'
-                f'<span>{render_prose_html(choice)}</span></li>'
+                f'<span class="choice-item-body">{render_prose_html(choice_raw)}</span></li>'
             )
-        choices_html = f'<ul class="choices-list" aria-label="선지">{"".join(li_items)}</ul>'
+        hidden_attr = " hidden" if is_hidden else ""
+        form_kor = "홀수형" if form_key == "odd" else "짝수형"
+        lists_out.append(
+            f'<ol class="choices-list" data-choices-form="{form_key}" aria-label="{form_kor} 선택지"{hidden_attr}>'
+            f'{"".join(li_items)}'
+            "</ol>"
+        )
+    return "".join(lists_out)
 
-    odd_even_diff = row["forms"]["odd"]["official_answer"] != row["forms"]["even"]["official_answer"]
+
+def _resolve_viewer_mode_and_forms(
+    cfg: dict[str, Any],
+    row: dict[str, Any],
+) -> tuple[str, str, str | None, dict[str, dict[str, Any]]]:
+    src_doc = cfg["source_document"]
+    viewer = row.get("official_viewer") or {}
+    cfg_mode = src_doc.get("pdf_viewer_mode") or "external_link_only"
+    if cfg_mode in PDFJS_VIEWER_MODES or cfg_mode == "external_link_only":
+        mode = cfg_mode
+    else:
+        mode = viewer.get("mode") or cfg_mode
+
+    official_page_url = src_doc.get("official_page_url") or viewer.get("official_page_url") or ""
+    default_pdf_url = viewer.get("pdf_url") or src_doc.get("question_pdf_url")
+    form_pdf_urls = src_doc.get("form_pdf_urls") or {}
+    page_field = src_doc.get("pdf_page_field") or ("form_page" if form_pdf_urls else "source_page")
+
+    forms_payload: dict[str, dict[str, Any]] = {}
+    for form_key in ("odd", "even"):
+        f_row = row["forms"][form_key]
+        v_form = ((viewer.get("forms") or {}).get(form_key)) or {}
+        form_page = int(f_row["form_page"])
+        source_page = int(f_row["source_page"])
+        if page_field == "form_page":
+            render_page = form_page
+        else:
+            render_page = int(v_form.get("page") or source_page)
+        bbox_pt = v_form.get("bbox_pt") or f_row["bbox_pt"]
+        form_pdf_url = form_pdf_urls.get(form_key) or default_pdf_url
+
+        meta: dict[str, Any] = {
+            "page": render_page,
+            "direct_page": render_page,
+            "form_page": form_page,
+            "source_page": source_page,
+            "bbox_pt": bbox_pt,
+            "answer_label": _format_answer_choice(row, form_key),
+        }
+        if form_pdf_url:
+            meta["pdf_url"] = form_pdf_url
+        forms_payload[form_key] = meta
+
+    return mode, official_page_url, default_pdf_url, forms_payload
+
+
+def _render_viewer_card(year: int, sec_name: str, cfg: dict[str, Any], row: dict[str, Any]) -> str:
+    mode, official_page_url, default_pdf_url, forms_payload = _resolve_viewer_mode_and_forms(cfg, row)
+    odd_meta = forms_payload["odd"]
+    even_meta = forms_payload["even"]
+    choices_html = _render_choices_html(row)
+
+    odd_even_diff = (
+        row["forms"]["odd"]["official_answer"] != row["forms"]["even"]["official_answer"]
+        or (row["forms"]["odd"].get("choice_order_in_odd") != row["forms"]["even"].get("choice_order_in_odd"))
+    )
     odd_even_banner = ""
     if odd_even_diff:
         odd_even_banner = (
-            '<div class="badge badge-warm" style="margin-bottom:0.65rem;">'
-            f'홀·짝 선지 배치 상이 (홀 {_esc(_format_answer_choice(row, "odd"))} / '
+            '<div class="badge-row" style="margin-bottom:0.55rem;">'
+            '<span class="badge badge-warm">'
+            f'홀·짝 선지 순서 상이 (홀 {_esc(_format_answer_choice(row, "odd"))} · '
             f'짝 {_esc(_format_answer_choice(row, "even"))})'
-            "</div>"
+            "</span></div>"
         )
 
-    if mode == "kice_pdfjs_cors" and pdf_url:
-        viewer_payload = {
+    portal_label = "평가원 기출 자료실 ↗" if "suneung.re.kr" in official_page_url else "공식 기출 자료실 ↗"
+    has_pdf_urls = bool(odd_meta.get("pdf_url") or default_pdf_url)
+
+    if mode in PDFJS_VIEWER_MODES and has_pdf_urls:
+        viewer_payload: dict[str, Any] = {
             "mode": mode,
-            "pdf_url": pdf_url,
             "official_page_url": official_page_url,
-            "forms": {
-                "odd": odd_meta,
-                "even": even_meta,
-            },
+            "forms": forms_payload,
         }
+        if default_pdf_url:
+            viewer_payload["pdf_url"] = default_pdf_url
         json_payload = json.dumps(viewer_payload, ensure_ascii=False).replace("</", "<\\/")
+        odd_pdf_url = odd_meta.get("pdf_url") or default_pdf_url or ""
+        canvas_label = f"{year}학년도 {sec_name} {row['number']}번 공식 시험지 문항 영역"
+
         return (
-            '<section class="pdf-viewer-card" aria-label="평가원 원문 문제 보기">'
+            '<section class="pdf-viewer-card" aria-label="공식 시험지 문제">'
             '<script type="application/json" class="viewer-config">'
             f"{json_payload}"
             "</script>"
             '<div class="viewer-header">'
-            '<h2 class="viewer-title">원문 문제 보기 (평가원 공식 PDF)</h2>'
-            f'<span class="badge">홀수형 {odd_meta["form_page"]}쪽 · 짝수형 {even_meta["form_page"]}쪽</span>'
-            "</div>"
-            f"{odd_even_banner}"
-            '<div class="viewer-controls">'
-            '<button type="button" class="btn btn-primary btn-view-problem" aria-expanded="false">문제 보기</button>'
+            '<h2 class="viewer-title">문제</h2>'
+            '<div class="viewer-controls" role="group" aria-label="문제지 형 선택">'
             f'<button type="button" class="btn btn-tab active" data-form-btn="odd" aria-pressed="true">홀수형 ({odd_meta["form_page"]}쪽)</button>'
             f'<button type="button" class="btn btn-tab" data-form-btn="even" aria-pressed="false">짝수형 ({even_meta["form_page"]}쪽)</button>'
             "</div>"
+            "</div>"
+            f"{odd_even_banner}"
             '<div class="viewer-canvas-wrap">'
-            '<div class="viewer-status">상단 <strong>문제 보기</strong> 버튼을 누르면 평가원 공식 CDN에서 해당 문항 영역만 화면에 표시합니다. (초기 로드 시 PDF를 내려받지 않습니다.)</div>'
-            '<canvas class="viewer-canvas" hidden></canvas>'
+            '<div class="viewer-status">'
+            '<span class="viewer-status-text">문제 이미지를 불러오는 중…</span>'
+            '<button type="button" class="btn btn-tab btn-retry-problem" hidden>다시 시도</button>'
+            "</div>"
+            f'<canvas class="viewer-canvas" role="img" aria-label="{_esc(canvas_label)}" hidden></canvas>'
             "</div>"
             f"{choices_html}"
             '<div class="viewer-links">'
-            f'<a class="viewer-direct-page-link" href="{_esc(pdf_url)}#page={odd_meta["page"]}" target="_blank" rel="noopener noreferrer">'
-            f'원본 PDF 홀수형 {odd_meta["page"]}쪽 열기 ↗</a>'
-            f'<a href="{_esc(official_page_url)}" target="_blank" rel="noopener noreferrer">평가원 공식 기출 자료실 ↗</a>'
+            f'<a class="viewer-direct-page-link" href="{_esc(odd_pdf_url)}#page={odd_meta["direct_page"]}" target="_blank" rel="noopener noreferrer">'
+            f'원본 PDF 홀수형 {odd_meta["form_page"]}쪽 ↗</a>'
+            f'<a href="{_esc(official_page_url)}" target="_blank" rel="noopener noreferrer">{portal_label}</a>'
             "</div>"
             "</section>"
         )
 
-    # external_link_only (예: 2026학년도)
+    # external_link_only 폴백 모드
+    form_tabs_html = ""
+    if choices_html and odd_even_diff:
+        form_tabs_html = (
+            '<div class="viewer-controls" role="group" aria-label="선택지 형 전환">'
+            f'<button type="button" class="btn btn-tab active" data-form-btn="odd" aria-pressed="true">홀수형 ({odd_meta["form_page"]}쪽)</button>'
+            f'<button type="button" class="btn btn-tab" data-form-btn="even" aria-pressed="false">짝수형 ({even_meta["form_page"]}쪽)</button>'
+            "</div>"
+        )
+    else:
+        form_tabs_html = f'<span class="badge">홀수형 {odd_meta["form_page"]}쪽 · 짝수형 {even_meta["form_page"]}쪽</span>'
+
     return (
         '<section class="pdf-viewer-card" aria-label="공식 기출 문제 안내">'
         '<div class="viewer-header">'
-        '<h2 class="viewer-title">원문 문제 안내 (공식 기출 자료)</h2>'
-        f'<span class="badge">홀수형 {odd_meta["form_page"]}쪽 · 짝수형 {even_meta["form_page"]}쪽</span>'
+        '<h2 class="viewer-title">문제 안내</h2>'
+        f"{form_tabs_html}"
         "</div>"
         f"{odd_even_banner}"
-        '<p class="prose-body" style="font-size:0.92rem;color:var(--quiet);margin-top:0;">'
-        "이 학년도는 원문 PDF 직접 임베드 대신 공식 기출 자료실 링크를 제공합니다. 아래 링크에서 해당 쪽의 원문 문제를 확인하세요."
+        '<p class="prose-body" style="font-size:0.9rem;color:var(--quiet);margin:0;">'
+        "원문 시험지는 아래 공식 기출 자료실 링크에서 확인할 수 있습니다."
         "</p>"
         f"{choices_html}"
         '<div class="viewer-links">'
-        f'<a class="btn btn-primary" href="{_esc(official_page_url)}" target="_blank" rel="noopener noreferrer">공식 기출 자료실에서 원문 보기 ↗</a>'
+        f'<a href="{_esc(official_page_url)}" target="_blank" rel="noopener noreferrer">{portal_label}</a>'
         "</div>"
         "</section>"
     )
@@ -703,13 +855,12 @@ def _render_verification_panel(
     badge_cls = f"badge-scope-{ver['formal_class']}" if ver["formal_class"] in ("model_to_answer", "partial") else "badge"
     status_cls = "badge-status-passed" if ver["status"] == "passed" else "badge-status-pending"
 
-    # 선택 번호 vs 수학적 답 분리 비교
     odd_choice = _format_answer_choice(row, "odd")
     even_choice = _format_answer_choice(row, "even")
     math_ans = str(ver["exact_math_answer"])
     choice_table = (
         '<div class="table-wrap"><table class="data-table">'
-        "<thead><tr><th>구분</th><th>값</th><th>비고</th></tr></thead>"
+        '<thead><tr><th scope="col">구분</th><th scope="col">값</th><th scope="col">비고</th></tr></thead>'
         "<tbody>"
         f"<tr><td>수학적 계산 답</td><td>{render_prose_html(math_ans)}</td><td>SymPy/해설 정본 값</td></tr>"
         f"<tr><td>정본 데이터 값</td><td>{render_prose_html(row.get('answer_value', ''))}</td><td><code>answer_value</code></td></tr>"
@@ -718,7 +869,6 @@ def _render_verification_panel(
         "</tbody></table></div>"
     )
 
-    # 범위 & 가정
     scope_html = ""
     if ver["scope_summary"]:
         scope_html += f'<div class="prose-body" style="margin-top:0.5rem;"><strong>검증 범위 설명:</strong> {render_prose_html(ver["scope_summary"])}</div>'
@@ -735,7 +885,6 @@ def _render_verification_panel(
         li_a = "".join(f"<li>{render_prose_html(a)}</li>" for a in ver["assumptions"])
         scope_html += f'<div style="margin-top:0.5rem;"><strong>가정 및 형식화 범위 밖(formal_gap):</strong><ul>{li_a}</ul></div>'
 
-    # SymPy 검산 체크
     sympy_checks_html = ""
     if ver.get("sympy_checks"):
         sc_rows = []
@@ -750,11 +899,10 @@ def _render_verification_panel(
             sympy_checks_html = (
                 '<div style="margin-top:0.75rem;"><strong>SymPy 기호 검산 항목</strong>'
                 '<div class="table-wrap"><table class="data-table">'
-                "<thead><tr><th>검산 항목</th><th>상태</th><th>내용</th></tr></thead>"
+                '<thead><tr><th scope="col">검산 항목</th><th scope="col">상태</th><th scope="col">내용</th></tr></thead>'
                 f"<tbody>{''.join(sc_rows)}</tbody></table></div></div>"
             )
 
-    # 정리 목록
     theorems_html = ""
     if ver["primary_theorems"]:
         li_t = "".join(_format_theorem_entry(t) for t in ver["primary_theorems"])
@@ -763,7 +911,6 @@ def _render_verification_panel(
         li_l = "".join(_format_theorem_entry(t) for t in ver["supporting_lemmas"])
         theorems_html += f'<details class="meta-details" style="margin-top:0.5rem;"><summary>보조 레마 ({len(ver["supporting_lemmas"])}개)</summary><div class="meta-body"><ul>{li_l}</ul></div></details>'
 
-    # 별해별 주장/범위 연결 표
     alts_claims_html = ""
     if ver["alternatives_claims"]:
         rows_html = []
@@ -784,11 +931,10 @@ def _render_verification_panel(
         alts_claims_html = (
             '<div style="margin-top:0.75rem;"><strong>별해별 주장·검증 범위 연결</strong>'
             '<div class="table-wrap"><table class="data-table">'
-            "<thead><tr><th>별해 ID</th><th>수학적 주장</th><th>범위</th><th>SymPy 검산</th><th>연결 Lean 정리</th></tr></thead>"
+            '<thead><tr><th scope="col">별해 ID</th><th scope="col">수학적 주장</th><th scope="col">범위</th><th scope="col">SymPy 검산</th><th scope="col">연결 Lean 정리</th></tr></thead>'
             f"<tbody>{''.join(rows_html)}</tbody></table></div></div>"
         )
 
-    # 분수 테스트 요약
     frac_html = ""
     if ver.get("fraction_checks"):
         fc = ver["fraction_checks"]
@@ -810,7 +956,7 @@ def _render_verification_panel(
                 f'<summary><span>독립 분수 입력 회귀 테스트 ({fc.get("case_count", len(fc["cases"]))}건)</span>'
                 f'<span class="badge badge-status-passed">{_esc(fc.get("status", "passed"))}</span></summary>'
                 '<div class="meta-body"><div class="table-wrap"><table class="data-table">'
-                "<thead><tr><th>케이스</th><th>입력 조건</th><th>직접 판정</th><th>결과/거부 사유</th><th>일치</th></tr></thead>"
+                '<thead><tr><th scope="col">케이스</th><th scope="col">입력 조건</th><th scope="col">직접 판정</th><th scope="col">결과/거부 사유</th><th scope="col">일치</th></tr></thead>'
                 f"<tbody>{''.join(case_rows)}</tbody></table></div></div></details>"
             )
         else:
@@ -821,8 +967,7 @@ def _render_verification_panel(
                 "</div>"
             )
 
-    # 소스 코드 탭 (Lean + SymPy + 파라미터)
-    code_entries: list[tuple[str, str, str, str]] = []  # (tab_id, label, rel_path, source_text)
+    code_entries: list[tuple[str, str, str, str]] = []
     for idx, rel in enumerate(ver["lean_sources"]):
         fpath = base / rel
         if fpath.is_file():
@@ -863,7 +1008,7 @@ def _render_verification_panel(
             )
         code_tabs_html = (
             f'<div data-tab-group="verify-{_esc(short_id)}">'
-            f'<div class="code-tabs" role="tablist">{"".join(tab_btns)}</div>'
+            f'<div class="code-tabs" aria-label="검증 소스 코드 파일 선택">{"".join(tab_btns)}</div>'
             f'{"".join(tab_panels)}'
             "</div>"
         )
@@ -881,7 +1026,7 @@ def _render_verification_panel(
     return (
         '<details class="verification-details" data-testid="verification-panel">'
         "<summary>"
-        "<span>4점 수학적 검증 근거 · Lean 4 &amp; SymPy</span>"
+        "<span>4점 검증 범위 · Lean 4 &amp; SymPy</span>"
         '<span class="verify-summary-bar">'
         f'<span class="badge {badge_cls}">{_esc(ver["scope_label"])}</span>'
         f'<span class="badge {status_cls}">{_esc(ver["status"])}</span>'
@@ -914,9 +1059,10 @@ def _render_item_page(
     prev_row: dict[str, Any] | None,
     next_row: dict[str, Any] | None,
     ver: dict[str, Any] | None,
-    available_years: list[int],
     base: Path,
     commit_sha: str,
+    site_url: str,
+    preview: bool,
     item_template: str,
 ) -> str:
     short_id = item_short_id(row)
@@ -924,32 +1070,26 @@ def _render_item_page(
     base_path = "../.."
 
     nav_links = [
-        f'<a class="nav-pill" href="{base_path}/index.html">전체 홈</a>',
-        f'<a class="nav-pill" href="../index.html">{year} 목차</a>',
-        f'<a class="nav-pill" href="../index.html#quick-answers">빠른 정답표</a>',
+        '<a class="nav-pill" href="../../">홈</a>',
+        f'<a class="nav-pill active" href="../">{year} 목차</a>',
+        f'<a class="nav-pill" href="{_esc(GITHUB_REPO_URL)}" target="_blank" rel="noopener noreferrer">GitHub</a>',
     ]
-    for yr in available_years:
-        cls = " active" if yr == year else ""
-        nav_links.append(f'<a class="nav-pill{cls}" href="{base_path}/{yr}/index.html">{yr}학년도</a>')
 
     prev_link = (
-        f'<a class="btn" href="../{item_short_id(prev_row)}/index.html">← {item_short_id(prev_row)}</a>'
+        f'<a class="btn" href="../{item_short_id(prev_row)}/">← {item_short_id(prev_row)}</a>'
         if prev_row
         else '<span></span>'
     )
     next_link = (
-        f'<a class="btn" href="../{item_short_id(next_row)}/index.html">{item_short_id(next_row)} →</a>'
+        f'<a class="btn" href="../{item_short_id(next_row)}/">{item_short_id(next_row)} →</a>'
         if next_row
         else '<span></span>'
     )
 
-    standards_badges = "".join(
-        f'<span class="badge">{_esc(code)}</span>' for code in row.get("standards") or []
-    )
     scope_badge = ""
     if ver:
         bcls = f"badge-scope-{ver['formal_class']}" if ver["formal_class"] in ("model_to_answer", "partial") else "badge"
-        scope_badge = f'<span class="badge {bcls}">검증 범위: {_esc(ver["scope_label"])}</span>'
+        scope_badge = f' · <span class="badge {bcls}">검증 {_esc(ver["scope_label"])}</span>'
 
     # 기본 풀이 단계 + 도해
     step_labels = row.get("step_labels") or []
@@ -995,7 +1135,7 @@ def _render_item_page(
             claim_badge = f'<span class="badge badge-accent">{_esc(ac.get("scope") or "검증 연결")}</span>'
             if ac.get("claim"):
                 claim_box = (
-                    '<div class="first-idea-box" style="margin-top:0.75rem;">'
+                    '<div class="first-idea-box" style="margin-top:0.5rem;">'
                     f'<span class="box-label">검증 연결 ({_esc(alt_id)})</span>'
                     f'<div class="prose-body">{render_prose_html(ac["claim"])}</div>'
                     "</div>"
@@ -1010,7 +1150,7 @@ def _render_item_page(
             "</details>"
         )
 
-    # 심화 증명 (해당 문제 바로 뒤 배치)
+    # 심화 증명 (유효한 제목 계층: h2 -> h3)
     deep_dive_html = ""
     proof = row.get("deep_dive")
     if proof:
@@ -1019,7 +1159,7 @@ def _render_item_page(
         for sec_idx, (sec_t, sec_b) in enumerate(proof.get("sections") or [], start=1):
             sec_blocks.append(
                 '<div class="deep-dive-section">'
-                f"<h4>{_esc(sec_t)}</h4>"
+                f"<h3>{_esc(sec_t)}</h3>"
                 f'<div class="prose-body">{render_prose_html(sec_b)}</div>'
                 "</div>"
             )
@@ -1028,12 +1168,11 @@ def _render_item_page(
         deep_dive_html = (
             '<section class="card deep-dive-card" aria-label="심화 증명">'
             '<span class="box-label">심화 증명</span>'
-            f'<h3 style="margin:0.15rem 0 0.5rem;">{_esc(proof["title"])}</h3>'
+            f'<h2 class="deep-dive-heading">{_esc(proof["title"])}</h2>'
             f'{"".join(sec_blocks)}'
             "</section>"
         )
 
-    # 지도 메모 & 전년 비교
     teaching_html = ""
     if row.get("teaching_note"):
         teaching_html = (
@@ -1059,7 +1198,10 @@ def _render_item_page(
             "</div>"
         )
 
-    # 성취기준 & 정답률 (접힘 부가 정보)
+    # 성취기준 & 정답률 & 난도 근거 (필요할 때 여는 부가 메타데이터, 정적 HTML 보존)
+    standards_badges = "".join(
+        f'<span class="badge">{_esc(code)}</span>' for code in row.get("standards") or []
+    )
     std_rows = []
     for st in row.get("standard_steps") or []:
         std_rows.append(
@@ -1075,14 +1217,16 @@ def _render_item_page(
         )
     meta_html = (
         '<details class="meta-details">'
-        "<summary><span>성취기준 적용 및 정답률 정보</span><span class='badge'>2015 개정 교육과정</span></summary>"
+        "<summary><span>성취기준·정답률 및 출제 메모</span><span class=\"badge\">2015 개정 교육과정</span></summary>"
         '<div class="meta-body">'
-        '<div class="table-wrap"><table class="data-table">'
-        "<thead><tr><th>코드</th><th>과목</th><th>역할</th><th>적용</th></tr></thead>"
+        f'<p class="prose-body" style="margin:0 0 0.6rem;color:var(--quiet);">{_esc(row["difficulty_reason"])}</p>'
+        + (f'<div class="badge-row" style="margin-bottom:0.6rem;">{standards_badges}</div>' if standards_badges else "")
+        + '<div class="table-wrap"><table class="data-table">'
+        '<thead><tr><th scope="col">코드</th><th scope="col">과목</th><th scope="col">역할</th><th scope="col">적용</th></tr></thead>'
         f"<tbody>{''.join(std_rows)}</tbody></table></div>"
         + (
             '<div class="table-wrap"><table class="data-table">'
-            "<thead><tr><th>형</th><th>응시 집단</th><th>예상 정답률</th><th>체감 난도</th></tr></thead>"
+            '<thead><tr><th scope="col">형</th><th scope="col">응시 집단</th><th scope="col">예상 정답률</th><th scope="col">체감 난도</th></tr></thead>'
             f"<tbody>{''.join(rate_rows)}</tbody></table></div>"
             if rate_rows
             else ""
@@ -1092,44 +1236,41 @@ def _render_item_page(
 
     odd_ans_str = _format_answer_choice(row, "odd")
     even_ans_str = _format_answer_choice(row, "even")
-    forms_answer_text = (
-        f"홀수형 {odd_ans_str} · 짝수형 {even_ans_str}"
-        if odd_ans_str != even_ans_str
-        else f"홀·짝 공통 {odd_ans_str}"
-    )
+    if odd_ans_str != even_ans_str:
+        forms_answer_html = (
+            f'<span data-active-form-answer>홀수형 정답 {_esc(odd_ans_str)}</span>'
+            f' · <span>홀 {_esc(odd_ans_str)} / 짝 {_esc(even_ans_str)}</span>'
+        )
+    else:
+        forms_answer_html = f"홀·짝 공통 {_esc(odd_ans_str)}"
 
     main_html = (
         '<div class="item-nav-bar">'
         f"{prev_link}"
-        f'<a class="nav-pill" href="../index.html#quick-answers">{year} 빠른 정답표 바로 가기</a>'
+        f'<a class="nav-pill" href="../#sec-{_esc(row["section"])}">{_esc(sec_name)} 목록</a>'
         f"{next_link}"
         "</div>"
         '<article class="card item-header">'
-        '<div class="item-header-meta">'
-        f'<div class="badge-row"><span class="badge badge-accent">{_esc(sec_name)} {row["number"]}번</span>'
-        f'<span class="badge">{row["points"]}점</span>'
-        f'<span class="badge">난도 {_esc(row["difficulty"])}</span>'
-        f'<span class="badge">{_esc(row["response_type"])}</span>'
-        f"{scope_badge}</div>"
-        f'<div class="badge-row">{standards_badges}</div>'
+        '<div class="item-eyebrow">'
+        f'<span class="item-eyebrow-primary">{year}학년도 · {_esc(sec_name)} {row["number"]}번</span>'
+        f'<span>{row["points"]}점 · {_esc(row["response_type"])} · 난도 {_esc(row["difficulty"])}{scope_badge}</span>'
         "</div>"
         f'<h1 class="item-title">{_esc(row["title"])}</h1>'
-        f'<p style="margin:0;color:var(--quiet);font-size:0.92rem;">{_esc(row["difficulty_reason"])}</p>'
         "</article>"
         '<div class="item-workspace">'
-        f'<div class="viewer-column">{_render_viewer_card(cfg, row)}</div>'
+        f'<div class="viewer-column">{_render_viewer_card(year, sec_name, cfg, row)}</div>'
         '<div class="solution-column">'
         '<section class="card" aria-label="기본 풀이">'
-        '<div class="answer-box">'
-        f'<div class="answer-main">정답: {render_prose_html(row["answer_value"])}</div>'
-        f'<div class="answer-forms">{_esc(forms_answer_text)}</div>'
-        "</div>"
         '<div class="first-idea-box">'
         '<span class="box-label">첫 단서</span>'
         f'<div class="prose-body">{render_prose_html(row["first_idea"])}</div>'
         "</div>"
-        '<h2 style="font-size:1.08rem;margin:0.5rem 0 0.25rem;">기본 풀이</h2>'
+        '<h2 class="section-subhead">기본 풀이</h2>'
         f'{"".join(steps_html)}'
+        '<div class="answer-box">'
+        f'<div class="answer-main">정답: {render_prose_html(row["answer_value"])}</div>'
+        f'<div class="answer-forms">{forms_answer_html}</div>'
+        "</div>"
         "</section>"
         f'{"".join(alts_html)}'
         f"{deep_dive_html}"
@@ -1141,27 +1282,60 @@ def _render_item_page(
         "</div>"
     )
 
+    official_src_url = cfg["source_document"]["official_page_url"]
+    src_link_label = "평가원 기출 자료실 ↗" if "suneung.re.kr" in official_src_url else "공식 기출 출처 ↗"
     footer_html = (
         '<div class="footer-links">'
-        f'<a href="{base_path}/index.html">전체 홈</a>'
-        f'<a href="../index.html">{year}학년도 목차</a>'
-        f'<a href="{_esc(cfg["source_document"]["official_page_url"])}" target="_blank" rel="noopener noreferrer">공식 기출 출처 ↗</a>'
-        f'<a href="{_esc(GITHUB_REPO_URL)}" target="_blank" rel="noopener noreferrer">GitHub 저장소 ↗</a>'
+        '<a href="../../">홈</a>'
+        f'<a href="../">{year}학년도 목차</a>'
+        f'<a href="{_esc(official_src_url)}" target="_blank" rel="noopener noreferrer">{src_link_label}</a>'
+        f'<a href="{_esc(GITHUB_REPO_URL)}" target="_blank" rel="noopener noreferrer">GitHub</a>'
         "</div>"
-        "<div>자체 해설·자체 도해 SVG 및 수학적 검증 코드 공개판 · 원문 시험지 PDF는 공식 출처에서만 브라우저로 직접 표시합니다.</div>"
+        "<div>자체 해설·자체 도해 SVG 및 수학적 검증 코드 공개판 · 원문 시험지 PDF는 공식 출처에서 브라우저로 직접 표시합니다.</div>"
+    )
+
+    raw_page_title = f"{year}학년도 수능 수학 {sec_name} {row['number']}번 — {row['title']} | 공개 해설"
+    idea_summary = _clean_plain_summary(row["first_idea"], max_len=85)
+    ver_note = f" Lean 4·SymPy {ver['scope_label']} 검증 포함." if ver else ""
+    raw_desc = (
+        f"{year}학년도 수능 수학 {sec_name} {row['number']}번({row['title']}, {row['points']}점) 풀이."
+        f" 첫 단서: {idea_summary}{ver_note}"
+    )
+    canonical_url = _canonical_dir_url(site_url, f"{year}/{short_id}")
+    seo_meta = _render_seo_meta(
+        title=raw_page_title,
+        description=raw_desc,
+        canonical_url=canonical_url,
+        og_type="article",
+        noindex=preview,
     )
 
     return _render_template(
         item_template,
         {
-            "PAGE_TITLE": _esc(f"{year} 수능 수학 {sec_name} {row['number']}번 · {row['title']}"),
+            "PAGE_TITLE": _esc(raw_page_title),
+            "SEO_META": seo_meta,
             "BASE_PATH": base_path,
-            "EXAM_YEAR": f"{year}학년도",
+            "HOME_HREF": "../../",
             "TOP_NAV": "".join(nav_links),
             "MAIN_CONTENT": main_html,
             "FOOTER_CONTENT": footer_html,
         },
     )
+
+
+def _render_section_jump_bar(cfg: dict[str, Any], rows: list[dict[str, Any]]) -> str:
+    present_codes = {r["section"] for r in rows}
+    links = []
+    for sec in cfg["sections"]:
+        if sec["code"] not in present_codes:
+            continue
+        links.append(
+            f'<a class="subject-jump" href="#sec-{_esc(sec["code"])}">'
+            f'{_esc(sec["name"])} {sec["start_number"]}~{sec["end_number"]}</a>'
+        )
+    links.append('<a class="subject-jump" href="#quick-answers">빠른 정답표</a>')
+    return f'<nav class="subject-jump-nav" aria-label="과목 바로가기">{"".join(links)}</nav>'
 
 
 def _render_year_summary_sections(
@@ -1171,23 +1345,60 @@ def _render_year_summary_sections(
     manifest_index: dict[str, dict[str, Any]],
     link_prefix: str,
     ver_summary: dict[str, int],
+    *,
+    is_home: bool = False,
+    built_years: list[int] | None = None,
 ) -> str:
     overview = cfg.get("overview") or {}
-    intro_html = "".join(
-        f'<div class="prose-body">{render_prose_html(p)}</div>'
-        for p in [*(overview.get("front_paragraphs") or []), *(overview.get("general_paragraphs") or [])]
-    )
+    intro_paras = [*(overview.get("front_paragraphs") or []), *(overview.get("general_paragraphs") or [])]
+    intro_html = "".join(f'<div class="prose-body">{render_prose_html(p)}</div>' for p in intro_paras)
 
-    ver_badges = ""
+    ver_note_inline = ""
     if (cfg.get("verification") or {}).get("enabled"):
         m2a = ver_summary.get("model_to_answer", 0)
         part = ver_summary.get("partial", 0)
-        ver_badges = (
-            '<div class="badge-row" style="margin-top:0.75rem;">'
-            f'<span class="badge badge-scope-model_to_answer">4점 검증 · 모형→답 {m2a}문항</span>'
-            f'<span class="badge badge-scope-partial">부분 정리 {part}문항</span>'
-            '<span class="badge">Lean 4 + SymPy + 분수 회귀</span>'
-            "</div>"
+        ver_note_inline = f" · 4점 검증(모형→답 {m2a} · 부분 정리 {part})"
+
+    section_jumps = _render_section_jump_bar(cfg, rows)
+
+    if is_home:
+        years_for_cta = sorted(built_years or [year], reverse=True)
+        cta_buttons = []
+        if 2027 in years_for_cta:
+            cta_buttons.append('<a class="btn btn-primary" href="./2027/">2027학년도 해설 읽기</a>')
+            for yr in years_for_cta:
+                if yr != 2027:
+                    cta_buttons.append(f'<a class="btn" href="./{yr}/">{yr}학년도 해설</a>')
+        else:
+            first_yr = years_for_cta[0]
+            cta_buttons.append(f'<a class="btn btn-primary" href="./{first_yr}/">{first_yr}학년도 해설 읽기</a>')
+            for yr in years_for_cta[1:]:
+                cta_buttons.append(f'<a class="btn" href="./{yr}/">{yr}학년도 해설</a>')
+
+        hero_html = (
+            '<section class="card hero-card">'
+            '<h1 class="hero-title">수능 수학 공개 해설</h1>'
+            f'<p class="hero-subtitle">{_esc(cfg["exam_name"])} {len(rows)}문항 풀이{ver_note_inline}</p>'
+            f'<div class="hero-actions">{"".join(cta_buttons)}</div>'
+            f"{section_jumps}"
+            "</section>"
+        )
+    else:
+        hero_html = (
+            '<section class="card hero-card">'
+            f'<h1 class="hero-title">{_esc(cfg["exam_name"])}</h1>'
+            f'<p class="hero-subtitle">{_esc(cfg.get("subtitle", ""))} · 총 {len(rows)}문항{ver_note_inline}</p>'
+            f"{section_jumps}"
+            "</section>"
+        )
+
+    overview_details_html = ""
+    if intro_html:
+        overview_details_html = (
+            '<details class="meta-details">'
+            f"<summary><span>{year}학년도 출제 경향 및 총평</span></summary>"
+            f'<div class="meta-body">{intro_html}</div>'
+            "</details>"
         )
 
     qa_cells = []
@@ -1196,7 +1407,7 @@ def _render_year_summary_sections(
         ans = _format_answer_summary(r)
         diff_cls = " odd-even-diff" if r["forms"]["odd"]["official_answer"] != r["forms"]["even"]["official_answer"] else ""
         qa_cells.append(
-            f'<a class="quick-answer-cell{diff_cls}" href="{_esc(link_prefix)}{_esc(sid)}/index.html">'
+            f'<a class="quick-answer-cell{diff_cls}" href="{_esc(link_prefix)}{_esc(sid)}/">'
             f'<span class="qa-num">{_esc(sid)}</span>'
             f'<span class="qa-ans">{_esc(ans)}</span>'
             f'<span class="qa-meta">{r["points"]}점 · {_esc(r["difficulty"])}</span>'
@@ -1208,10 +1419,16 @@ def _render_year_summary_sections(
         sec_rows = [r for r in rows if r["section"] == sec["code"]]
         if not sec_rows:
             continue
-        area_paras = "".join(
-            f'<div class="prose-body">{render_prose_html(p)}</div>'
-            for p in (overview.get("area_paragraphs") or {}).get(sec["code"], [])
-        )
+        area_paras_list = (overview.get("area_paragraphs") or {}).get(sec["code"], [])
+        area_html = ""
+        if area_paras_list:
+            area_inner = "".join(f'<div class="prose-body">{render_prose_html(p)}</div>' for p in area_paras_list)
+            area_html = (
+                '<details class="meta-details" style="margin-bottom:0.65rem;">'
+                f'<summary><span>{_esc(sec["name"])} 영역 해설 요약</span></summary>'
+                f'<div class="meta-body">{area_inner}</div>'
+                "</details>"
+            )
         cards = []
         for r in sec_rows:
             sid = item_short_id(r)
@@ -1223,37 +1440,33 @@ def _render_year_summary_sections(
             elif fclass == "partial":
                 fbadge = '<span class="badge badge-scope-partial">부분 정리</span>'
             cards.append(
-                f'<a class="item-card-link" href="{_esc(link_prefix)}{_esc(sid)}/index.html">'
+                f'<a class="item-card-link" href="{_esc(link_prefix)}{_esc(sid)}/">'
                 '<div class="item-card-top">'
                 f'<span><strong>{_esc(sid)}</strong> · {r["points"]}점 · 난도 {_esc(r["difficulty"])}</span>'
                 f"{fbadge}"
                 "</div>"
                 f'<div class="item-card-title">{_esc(r["title"])}</div>'
-                f'<div style="font-size:0.82rem;color:var(--quiet);">정답 {_esc(_format_answer_summary(r))}</div>'
+                f'<div style="font-size:0.81rem;color:var(--quiet);">정답 {_esc(_format_answer_summary(r))}</div>'
                 "</a>"
             )
         sec_blocks.append(
             f'<section id="sec-{_esc(sec["code"])}">'
             f'<h2 class="section-heading"><span>{_esc(sec["name"])} ({sec["start_number"]}~{sec["end_number"]}번)</span>'
-            f'<span style="font-size:0.85rem;color:var(--quiet);">{len(sec_rows)}문항</span></h2>'
-            f"{area_paras}"
-            f'<div class="item-list-grid" style="margin-top:0.75rem;">{"".join(cards)}</div>'
+            f'<span style="font-size:0.84rem;color:var(--quiet);">{len(sec_rows)}문항</span></h2>'
+            f"{area_html}"
+            f'<div class="item-list-grid">{"".join(cards)}</div>'
             "</section>"
         )
 
     return (
-        '<section class="card hero-card">'
-        f'<h1 class="hero-title">{_esc(cfg["exam_name"])}</h1>'
-        f'<p class="hero-subtitle">{_esc(cfg.get("subtitle", ""))} · 총 {len(rows)}문항</p>'
-        f"{intro_html}"
-        f"{ver_badges}"
-        "</section>"
+        f"{hero_html}"
         '<section class="card" id="quick-answers">'
-        '<h2 style="margin:0 0 0.3rem;font-size:1.15rem;">빠른 정답표</h2>'
-        '<p style="margin:0;color:var(--quiet);font-size:0.85rem;">각 문항을 누르면 해설 페이지로 바로 이동합니다. 홀수형·짝수형 정답 번호가 다른 문항은 강조 표시됩니다.</p>'
+        '<h2 style="margin:0 0 0.25rem;font-size:1.1rem;">빠른 정답표</h2>'
+        '<p style="margin:0;color:var(--quiet);font-size:0.84rem;">번호를 선택하면 해당 문항의 문제와 풀이로 바로 이동합니다. 홀수형·짝수형 정답이 다른 문항은 강조 표시됩니다.</p>'
         f'<div class="quick-answers-grid">{"".join(qa_cells)}</div>'
         "</section>"
         f'{"".join(sec_blocks)}'
+        f"{overview_details_html}"
     )
 
 
@@ -1304,13 +1517,234 @@ def _copy_static_assets(base: Path, out_dir: Path) -> None:
         _sync_tree(diagrams_src, assets_out / "diagrams")
 
 
-def _scan_forbidden_text(html_text: str, path: Path) -> None:
-    low = html_text.lower()
+def _scan_forbidden_text(text: str, path: Path) -> None:
+    low = text.lower()
     for token in FORBIDDEN_READER_TOKENS:
         if token in low:
             raise ValueError(f"웹 산출물에 금지된 내부 문자열({token})이 포함되었습니다: {path}")
-    if ("원문" + "발췌") in html_text:
+    if ("원문" + "발췌") in text:
         raise ValueError(f"웹 산출물에 금지된 비공개 이미지 경로가 포함되었습니다: {path}")
+
+
+def _is_indexable_html(path: Path) -> bool:
+    if not path.is_file():
+        return False
+    head_chunk = path.read_text(encoding="utf-8", errors="ignore")[:2048].lower()
+    return NOINDEX_MARKER not in head_chunk
+
+
+def _existing_year_rows(out_path: Path, year: int, all_rows: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    year_dir = out_path / str(year)
+    found = [r for r in all_rows if (year_dir / item_short_id(r) / "index.html").is_file()]
+    return found or list(all_rows)
+
+
+def _render_year_index_file(
+    *,
+    year: int,
+    cfg: dict[str, Any],
+    rows: list[dict[str, Any]],
+    manifest_index: dict[str, dict[str, Any]],
+    ver_summary: dict[str, int],
+    built_years: list[int],
+    year_tpl: str,
+    site_url: str,
+    preview: bool,
+    out_path: Path,
+) -> None:
+    year_nav = ['<a class="nav-pill" href="../">홈</a>']
+    for yr in sorted(built_years, reverse=True):
+        if yr == year:
+            year_nav.append(f'<a class="nav-pill active" href="./" aria-current="page">{yr}학년도</a>')
+        else:
+            year_nav.append(f'<a class="nav-pill" href="../{yr}/">{yr}학년도</a>')
+    year_nav.append(
+        f'<a class="nav-pill" href="{_esc(GITHUB_REPO_URL)}" target="_blank" rel="noopener noreferrer">GitHub</a>'
+    )
+
+    year_main = _render_year_summary_sections(
+        year=year,
+        cfg=cfg,
+        rows=rows,
+        manifest_index=manifest_index,
+        link_prefix="./",
+        ver_summary=ver_summary,
+        is_home=False,
+    )
+    official_src_url = cfg["source_document"]["official_page_url"]
+    src_link_label = "평가원 기출 자료실 ↗" if "suneung.re.kr" in official_src_url else "공식 기출 출처 ↗"
+    year_footer = (
+        '<div class="footer-links">'
+        '<a href="../">홈</a>'
+        f'<a href="{_esc(official_src_url)}" target="_blank" rel="noopener noreferrer">{src_link_label}</a>'
+        f'<a href="{_esc(GITHUB_REPO_URL)}" target="_blank" rel="noopener noreferrer">GitHub</a>'
+        "</div>"
+        "<div>자체 해설·자체 도해 SVG 및 수학적 검증 코드 공개판</div>"
+    )
+
+    raw_title = f"{cfg['exam_name']} — 해설 및 빠른 정답표"
+    if (cfg.get("verification") or {}).get("enabled"):
+        raw_desc = (
+            f"{year}학년도 대학수학능력시험 수학 영역 공통·확률과 통계·미적분·기하 {len(rows)}문항의 "
+            "빠른 정답표, 첫 단서, 기본 풀이, 별해와 4점 19문항 Lean 4·SymPy 검증 기록을 수록했습니다."
+        )
+    else:
+        raw_desc = (
+            f"{year}학년도 대학수학능력시험 수학 영역 공통·확률과 통계·미적분·기하 {len(rows)}문항의 "
+            "빠른 정답표, 첫 단서, 단계별 기본 풀이와 성취기준 분석을 수록했습니다."
+        )
+    canonical_url = _canonical_dir_url(site_url, str(year))
+    seo_meta = _render_seo_meta(
+        title=raw_title,
+        description=raw_desc,
+        canonical_url=canonical_url,
+        og_type="website",
+        noindex=preview,
+    )
+
+    year_html = _render_template(
+        year_tpl,
+        {
+            "PAGE_TITLE": _esc(raw_title),
+            "SEO_META": seo_meta,
+            "BASE_PATH": "..",
+            "HOME_HREF": "../",
+            "TOP_NAV": "".join(year_nav),
+            "MAIN_CONTENT": year_main,
+            "FOOTER_CONTENT": year_footer,
+        },
+    )
+    year_index_file = out_path / str(year) / "index.html"
+    _scan_forbidden_text(year_html, year_index_file)
+    year_index_file.write_text(year_html, encoding="utf-8")
+
+
+def _write_discovery_files(
+    *,
+    out_path: Path,
+    base: Path,
+    available_years: list[int],
+    site_url: str,
+) -> None:
+    """실제 생성된 공개 경로(noindex 제외)만으로 sitemap.xml, llms.txt, robots.txt를 작성한다."""
+    urls: list[str] = []
+    seen: set[str] = set()
+
+    def _add_url(u: str) -> None:
+        if u not in seen:
+            seen.add(u)
+            urls.append(u)
+
+    if _is_indexable_html(out_path / "index.html"):
+        _add_url(_canonical_dir_url(site_url))
+
+    indexable_years: list[int] = []
+    year_built_items: dict[int, dict[str, dict[str, Any]]] = {}
+
+    for yr in sorted(available_years, reverse=True):
+        yr_index = out_path / str(yr) / "index.html"
+        if not _is_indexable_html(yr_index):
+            continue
+        indexable_years.append(yr)
+        _add_url(_canonical_dir_url(site_url, str(yr)))
+
+        yr_data = load_year_data(yr, base)
+        item_map: dict[str, dict[str, Any]] = {}
+        for row in yr_data["items"]:
+            sid = item_short_id(row)
+            item_file = out_path / str(yr) / sid / "index.html"
+            if _is_indexable_html(item_file):
+                _add_url(_canonical_dir_url(site_url, f"{yr}/{sid}"))
+                item_map[sid] = row
+        year_built_items[yr] = item_map
+
+    sitemap_url = f"{_normalize_site_url(site_url)}/sitemap.xml"
+    url_entries = "\n".join(f"  <url><loc>{_esc(u)}</loc></url>" for u in urls)
+    sitemap_xml = (
+        '<?xml version="1.0" encoding="UTF-8"?>\n'
+        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+        f"{url_entries}\n"
+        "</urlset>\n"
+    )
+    sitemap_path = out_path / "sitemap.xml"
+    _scan_forbidden_text(sitemap_xml, sitemap_path)
+    sitemap_path.write_text(sitemap_xml, encoding="utf-8")
+
+    # llms.txt 작성 (실제 생성된 연도 및 대표 문항만 연결)
+    llms_lines = [
+        "# 수능 수학 공개 해설",
+        "",
+        "> 대학수학능력시험 수학 영역의 문항별 첫 단서·기본 풀이·별해·심화 증명과 2027학년도 4점 19문항의 Lean 4·SymPy 검증 코드를 정리한 공개 정적 웹입니다.",
+        "",
+        "자체 해설·자체 도해 SVG·검증 코드는 MIT License로 공개하며, 원문 시험지 저작권은 한국교육과정평가원에 있습니다. 공개 저장소와 웹 산출물에는 원문 시험지 파일이나 지문 전체 전사를 수록하지 않으며, 문항 화면에서 공식 출처 PDF를 사용자 브라우저로 직접 읽어 표시합니다.",
+        "",
+    ]
+
+    if indexable_years:
+        llms_lines.append("## 학년도별 목차")
+        llms_lines.append("")
+        for yr in indexable_years:
+            yr_cfg = load_year_config(yr, base)
+            item_cnt = len(year_built_items.get(yr, {}))
+            ver_desc = " (4점 19문항 Lean 4·SymPy 검증 포함)" if (yr_cfg.get("verification") or {}).get("enabled") else ""
+            llms_lines.append(
+                f"- [{yr}학년도 수능 수학 해설 목차]({_canonical_dir_url(site_url, str(yr))}): "
+                f"{yr_cfg['exam_name']} {item_cnt}문항 빠른 정답표 및 과목별 풀이{ver_desc}"
+            )
+        llms_lines.append("")
+
+    featured_candidates = [
+        (2027, "COM-09", "공통 9번", "홀짝 선지 대조 및 정적분 모형 검증"),
+        (2027, "COM-14", "공통 14번", "자체 도해 SVG와 단계별 좌표 풀이"),
+        (2027, "PROB-30", "확률과 통계 30번", "경우 분류 풀이와 전수 열거 검증"),
+        (2027, "CALC-30", "미적분 30번", "별해 및 심화 증명"),
+        (2027, "GEO-30", "기하 30번", "심화 증명 및 보조정리 형식화"),
+        (2026, "COM-07", "공통 7번", "홀수형·짝수형 선지 배치 전환"),
+        (2026, "GEO-28", "기하 28번", "2026학년도 기출 단계별 풀이"),
+    ]
+    featured_lines = []
+    for yr, sid, label, note in featured_candidates:
+        row_obj = year_built_items.get(yr, {}).get(sid)
+        if row_obj is not None:
+            featured_lines.append(
+                f"- [{yr}학년도 {label} · {row_obj['title']}]({_canonical_dir_url(site_url, f'{yr}/{sid}')}): {note}"
+            )
+
+    if featured_lines:
+        llms_lines.append("## 대표 해설")
+        llms_lines.append("")
+        llms_lines.extend(featured_lines)
+        llms_lines.append("")
+
+    llms_lines.extend(
+        [
+            "## 검증 범위 및 라이선스",
+            "",
+            f"- [GitHub 저장소]({GITHUB_REPO_URL}): 정본 해설 데이터, Typst·웹 템플릿, Lean 4 및 SymPy 검증 코드",
+            f"- [MIT License]({GITHUB_REPO_URL}/blob/main/LICENSE): 자체 해설·도해·코드 공개 라이선스",
+            f"- [외부 출처 및 의존성 고지 (NOTICE)]({GITHUB_REPO_URL}/blob/main/NOTICE.md): 평가원·교육부 출처 경계 및 서드파티 고지",
+            "- 2027학년도 4점 검증 구분: `model_to_answer`(10문항, 수학적 모형에서 최종 답까지 Lean 형식화)와 `partial`(9문항, 핵심 대수·기하 보조정리 Lean 증명 및 SymPy 검산, `formal_gap` 명시)로 범위를 구분합니다.",
+            f"- [사이트맵 (sitemap.xml)]({sitemap_url}): 공개된 정적 페이지 경로 목록",
+            "",
+        ]
+    )
+    llms_txt = "\n".join(llms_lines)
+    llms_path = out_path / "llms.txt"
+    _scan_forbidden_text(llms_txt, llms_path)
+    llms_path.write_text(llms_txt, encoding="utf-8")
+
+    # 프로젝트 경로 산출물로서의 robots.txt (호스트 루트 정책과 구분 명시)
+    robots_txt = (
+        "# 안내: 크롤러의 robots.txt 규칙은 호스트 루트(https://kyu7002.github.io/robots.txt)에서만 표준 적용됩니다.\n"
+        "# 이 파일은 프로젝트 경로 배포물에 포함된 참조용 산출물이며 사이트맵 URL을 연결합니다.\n"
+        "User-agent: *\n"
+        "Allow: /\n"
+        "\n"
+        f"Sitemap: {sitemap_url}\n"
+    )
+    robots_path = out_path / "robots.txt"
+    _scan_forbidden_text(robots_txt, robots_path)
+    robots_path.write_text(robots_txt, encoding="utf-8")
 
 
 def build_web(
@@ -1318,11 +1752,12 @@ def build_web(
     out_dir: Path,
     items: list[str] | None = None,
     commit_sha: str | None = None,
-    base_url: str = "",
+    base_url: str = PUBLIC_SITE_URL,
+    preview: bool = False,
     root: Path | None = None,
 ) -> Path:
     """학년도 정본 데이터와 검증 매니페스트로부터 정적 웹 사이트를 빌드한다."""
-    del base_url  # 모든 링크는 배포 루트 독립적인 상대 경로를 사용한다.
+    site_url = _normalize_site_url(base_url)
     base = repo_root(root)
     out_path = Path(out_dir)
     out_path.mkdir(parents=True, exist_ok=True)
@@ -1363,9 +1798,10 @@ def build_web(
             prev_row=prev_row,
             next_row=next_row,
             ver=ver,
-            available_years=available_years,
             base=base,
             commit_sha=resolved_sha,
+            site_url=site_url,
+            preview=preview,
             item_template=item_tpl,
         )
         item_out_dir = year_dir / sid
@@ -1374,102 +1810,112 @@ def build_web(
         _scan_forbidden_text(item_html, item_out_file)
         item_out_file.write_text(item_html, encoding="utf-8")
 
-    # 2. 학년도 메인 페이지 생성 (<out_dir>/<year>/index.html)
-    year_nav = [f'<a class="nav-pill" href="../index.html">전체 홈</a>']
-    for yr in available_years:
-        cls = " active" if yr == year else ""
-        year_nav.append(f'<a class="nav-pill{cls}" href="../{yr}/index.html">{yr}학년도</a>')
-    year_nav.append('<a class="nav-pill" href="#quick-answers">빠른 정답표</a>')
+    # 현재 out_path에 빌드된 학년도 집합 파악
+    built_years = sorted(
+        {yr for yr in available_years if yr == year or (out_path / str(yr) / "index.html").is_file()}
+    )
 
-    year_main = _render_year_summary_sections(
+    # 2. 현재 학년도 메인 페이지 생성 및 이미 빌드된 다른 학년도 목차의 연도 전환 네비게이션 동기화
+    _render_year_index_file(
         year=year,
         cfg=cfg,
         rows=rows,
         manifest_index=manifest_index,
-        link_prefix="./",
         ver_summary=ver_summary,
+        built_years=built_years,
+        year_tpl=year_tpl,
+        site_url=site_url,
+        preview=preview,
+        out_path=out_path,
     )
-    year_footer = (
-        '<div class="footer-links">'
-        '<a href="../index.html">전체 홈</a>'
-        f'<a href="{_esc(cfg["source_document"]["official_page_url"])}" target="_blank" rel="noopener noreferrer">공식 기출 출처 ↗</a>'
-        f'<a href="{_esc(GITHUB_REPO_URL)}" target="_blank" rel="noopener noreferrer">GitHub 저장소 ↗</a>'
-        "</div>"
-        "<div>자체 해설·자체 도해 SVG 및 수학적 검증 코드 공개판</div>"
-    )
-    year_html = _render_template(
-        year_tpl,
-        {
-            "PAGE_TITLE": _esc(f"{cfg['exam_name']} — 해설 및 빠른 정답표"),
-            "BASE_PATH": "..",
-            "EXAM_YEAR": f"{year}학년도",
-            "TOP_NAV": "".join(year_nav),
-            "MAIN_CONTENT": year_main,
-            "FOOTER_CONTENT": year_footer,
-        },
-    )
-    year_index_file = year_dir / "index.html"
-    _scan_forbidden_text(year_html, year_index_file)
-    year_index_file.write_text(year_html, encoding="utf-8")
 
-    # 3. 루트 포털 index.html 생성 (2027이 이미 빌드되었으면 2027 대표, 아니면 현재 year 대표)
-    primary_year = 2027 if (out_path / "2027" / "index.html").is_file() else year
+    if not preview:
+        for other_yr in built_years:
+            if other_yr == year:
+                continue
+            other_index = out_path / str(other_yr) / "index.html"
+            if not _is_indexable_html(other_index):
+                continue
+            o_cfg = load_year_config(other_yr, base)
+            o_data = load_year_data(other_yr, base)
+            o_rows = _existing_year_rows(out_path, other_yr, o_data["items"])
+            o_manifest = _load_manifest(o_cfg, base)
+            o_mindex = _index_manifest_items(o_manifest)
+            _validate_manifest_for_rows(other_yr, o_cfg, o_data["items"], o_manifest, o_mindex, base)
+            o_vsummary = _compute_verification_summary(o_rows, o_mindex)
+            _render_year_index_file(
+                year=other_yr,
+                cfg=o_cfg,
+                rows=o_rows,
+                manifest_index=o_mindex,
+                ver_summary=o_vsummary,
+                built_years=built_years,
+                year_tpl=year_tpl,
+                site_url=site_url,
+                preview=False,
+                out_path=out_path,
+            )
+
+    # 3. 루트 홈 index.html 생성 (2027이 빌드되어 있으면 2027 대표, 아니면 현재 year 대표)
+    primary_year = 2027 if 2027 in built_years else year
     if primary_year == year:
         p_cfg, p_rows, p_mindex, p_vsummary = cfg, rows, manifest_index, ver_summary
     else:
         p_cfg = load_year_config(primary_year, base)
         p_data = load_year_data(primary_year, base)
-        p_rows = p_data["items"]
+        p_rows = _existing_year_rows(out_path, primary_year, p_data["items"])
         p_manifest = _load_manifest(p_cfg, base)
         p_mindex = _index_manifest_items(p_manifest)
-        _validate_manifest_for_rows(primary_year, p_cfg, p_rows, p_manifest, p_mindex, base)
+        _validate_manifest_for_rows(primary_year, p_cfg, p_data["items"], p_manifest, p_mindex, base)
         p_vsummary = _compute_verification_summary(p_rows, p_mindex)
 
-    built_years = [yr for yr in available_years if (out_path / str(yr) / "index.html").is_file()]
-    root_nav = [f'<a class="nav-pill active" href="./index.html">홈</a>']
-    for yr in built_years:
-        root_nav.append(f'<a class="nav-pill" href="./{yr}/index.html">{yr}학년도</a>')
-    root_nav.append('<a class="nav-pill" href="#quick-answers">빠른 정답표</a>')
+    root_nav = []
+    for yr in sorted(built_years, reverse=True):
+        root_nav.append(f'<a class="nav-pill" href="./{yr}/">{yr}학년도</a>')
+    root_nav.append(
+        f'<a class="nav-pill" href="{_esc(GITHUB_REPO_URL)}" target="_blank" rel="noopener noreferrer">GitHub</a>'
+    )
 
-    year_switcher_cards = []
-    for yr in available_years:
-        yr_cfg = load_year_config(yr, base)
-        is_built = yr in built_years
-        href = f"./{yr}/index.html"
-        status_note = "빌드됨 · 전체 문항 보기" if is_built else "설정 준비됨"
-        year_switcher_cards.append(
-            f'<a class="item-card-link" href="{href}">'
-            f'<div class="item-card-top"><span><strong>{yr}학년도</strong></span><span class="badge">{_esc(status_note)}</span></div>'
-            f'<div class="item-card-title">{_esc(yr_cfg["exam_name"])}</div>'
-            "</a>"
-        )
-
-    root_main = (
-        '<section class="card">'
-        '<h2 style="margin:0 0 0.5rem;font-size:1.1rem;">학년도 선택</h2>'
-        f'<div class="item-list-grid">{"".join(year_switcher_cards)}</div>'
-        "</section>"
-        + _render_year_summary_sections(
-            year=primary_year,
-            cfg=p_cfg,
-            rows=p_rows,
-            manifest_index=p_mindex,
-            link_prefix=f"./{primary_year}/",
-            ver_summary=p_vsummary,
-        )
+    root_main = _render_year_summary_sections(
+        year=primary_year,
+        cfg=p_cfg,
+        rows=p_rows,
+        manifest_index=p_mindex,
+        link_prefix=f"./{primary_year}/",
+        ver_summary=p_vsummary,
+        is_home=True,
+        built_years=built_years,
     )
     root_footer = (
         '<div class="footer-links">'
-        + "".join(f'<a href="./{yr}/index.html">{yr}학년도 해설</a>' for yr in built_years)
-        + f'<a href="{_esc(GITHUB_REPO_URL)}" target="_blank" rel="noopener noreferrer">GitHub 저장소 ↗</a>'
-        "</div>"
+        + "".join(f'<a href="./{yr}/">{yr}학년도 해설</a>' for yr in sorted(built_years, reverse=True))
+        + f'<a href="{_esc(GITHUB_REPO_URL)}" target="_blank" rel="noopener noreferrer">GitHub</a>'
+        + "</div>"
         "<div>자체 해설·자체 도해 SVG·Lean 4 &amp; SymPy 검증 공개판</div>"
     )
+
+    years_label = "·".join(f"{yr}" for yr in sorted(built_years, reverse=True)) + "학년도"
+    root_title = f"수능 수학 공개 해설 — {p_cfg['exam_name']}"
+    root_desc = (
+        f"{years_label} 대학수학능력시험 수학 영역 공통·확률과 통계·미적분·기하 전 문항의 "
+        "첫 단서, 기본 풀이, 별해, 심화 증명과 Lean 4·SymPy 검증 범위를 제공하는 공개 해설입니다."
+    )
+    root_canonical = _canonical_dir_url(site_url)
+    root_seo_meta = _render_seo_meta(
+        title=root_title,
+        description=root_desc,
+        canonical_url=root_canonical,
+        og_type="website",
+        noindex=preview,
+    )
+
     root_html = _render_template(
         index_tpl,
         {
-            "PAGE_TITLE": _esc(f"{p_cfg['exam_name']} · 공개 해설 포털"),
+            "PAGE_TITLE": _esc(root_title),
+            "SEO_META": root_seo_meta,
             "BASE_PATH": ".",
+            "HOME_HREF": "./",
             "TOP_NAV": "".join(root_nav),
             "MAIN_CONTENT": root_main,
             "FOOTER_CONTENT": root_footer,
@@ -1478,5 +1924,22 @@ def build_web(
     root_index_file = out_path / "index.html"
     _scan_forbidden_text(root_html, root_index_file)
     root_index_file.write_text(root_html, encoding="utf-8")
+
+    # 4. 공개 빌드일 때만 sitemap.xml, llms.txt, robots.txt 생성 (미리보기는 제외)
+    if not preview:
+        _write_discovery_files(
+            out_path=out_path,
+            base=base,
+            available_years=available_years,
+            site_url=site_url,
+        )
+    elif (out_path / "sitemap.xml").is_file():
+        # 동일 디렉터리에 기존 공개 사이트맵이 있던 경우에도 noindex 미리보기 경로가 섞이지 않도록 재계산
+        _write_discovery_files(
+            out_path=out_path,
+            base=base,
+            available_years=available_years,
+            site_url=site_url,
+        )
 
     return out_path

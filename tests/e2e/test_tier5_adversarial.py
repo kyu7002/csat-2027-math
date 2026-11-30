@@ -307,21 +307,11 @@ def test_t5_04_multi_item_viewer_desktop_mobile_cache_and_pdfjs_assets(
                 )
                 page.on("pageerror", lambda exc: page_errs.append(str(exc)))
 
-                for item_id in target_items:
+                for idx, item_id in enumerate(target_items):
                     reqs_before = len(mock_kice["requests"])
                     resp = page.goto(f"{base_url}/2027/{item_id}/index.html", wait_until="networkidle")
                     assert resp is not None and resp.status == 200
-                    assert len(mock_kice["requests"]) == reqs_before, (
-                        f"{item_id}: PDF fetched eagerly before clicking view button"
-                    )
 
-                    if viewport[0] <= 390:
-                        overflow = page.evaluate(
-                            "() => document.documentElement.scrollWidth > window.innerWidth"
-                        )
-                        assert not overflow, f"{item_id}: mobile horizontal overflow"
-
-                    page.locator(".btn-view-problem").click()
                     page.wait_for_function(
                         """() => {
                             const c = document.querySelector('canvas.viewer-canvas');
@@ -329,9 +319,20 @@ def test_t5_04_multi_item_viewer_desktop_mobile_cache_and_pdfjs_assets(
                         }""",
                         timeout=15000,
                     )
+                    if viewport[0] <= 390:
+                        overflow = page.evaluate(
+                            "() => document.documentElement.scrollWidth > window.innerWidth"
+                        )
+                        assert not overflow, f"{item_id}: mobile horizontal overflow"
+
                     reqs_after_first = len(mock_kice["requests"])
                     if not live_network:
-                        assert reqs_after_first > reqs_before
+                        if idx == 0:
+                            assert reqs_after_first == reqs_before + 1
+                        else:
+                            assert reqs_after_first == reqs_before, (
+                                f"{item_id}: expected CacheStorage reuse on subsequent item navigation"
+                            )
 
                     page.locator('[data-form-btn="even"]').click()
                     page.wait_for_function(
@@ -342,14 +343,6 @@ def test_t5_04_multi_item_viewer_desktop_mobile_cache_and_pdfjs_assets(
                         timeout=15000,
                     )
                     page.locator('[data-form-btn="odd"]').click()
-                    page.wait_for_function(
-                        """() => {
-                            const c = document.querySelector('canvas.viewer-canvas');
-                            return Boolean(c && !c.hidden && c.dataset.renderedForm === 'odd' && c.width > 0);
-                        }""",
-                        timeout=15000,
-                    )
-                    page.locator(".btn-view-problem").click()
                     page.wait_for_function(
                         """() => {
                             const c = document.querySelector('canvas.viewer-canvas');

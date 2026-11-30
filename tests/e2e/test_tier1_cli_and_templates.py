@@ -171,7 +171,10 @@ def test_t1_f4_01_2026_config_separation_and_external_link_mode(repo_root: Path)
     assert cfg["exam_year"] == 2026
     assert cfg.get("comparison_year") is None
     src_doc = cfg["source_document"]
-    assert src_doc["pdf_viewer_mode"] == "external_link_only"
+    assert src_doc["pdf_viewer_mode"] == "ebsi_pdfjs_cors"
+    assert src_doc.get("pdf_page_field") == "form_page"
+    assert set(src_doc.get("form_pdf_urls") or {}) == {"odd", "even"}
+    assert src_doc.get("question_pdf_url") is None
     assert src_doc.get("question_pdf") == "26DaeSuneung_2a.pdf"
     assert src_doc.get("key_pdf") == "26DaeSuneung_2.pdf"
     prefixes = src_doc["allowed_external_prefixes"]

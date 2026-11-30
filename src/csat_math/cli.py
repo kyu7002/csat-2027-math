@@ -27,6 +27,7 @@ def _invoke_web_builder(
     out_dir: Path,
     commit_sha: str | None = None,
     item_ids: list[str] | None = None,
+    preview: bool = False,
     root: Path | None = None,
 ) -> dict[str, Any]:
     """M3 `web_builder` 모듈 연동 훅 (lazy import)."""
@@ -45,6 +46,7 @@ def _invoke_web_builder(
             out_dir=site_dir,
             items=item_ids,
             commit_sha=commit_sha,
+            preview=preview,
             root=root,
         )
         return {"site_dir": str(res)}
@@ -54,6 +56,7 @@ def _invoke_web_builder(
             out_dir=site_dir,
             items=item_ids,
             commit_sha=commit_sha,
+            preview=preview,
             root=root,
         )
         return {"site_dir": str(res)}
@@ -105,6 +108,7 @@ def _run_build_or_preview(args: argparse.Namespace, is_preview: bool) -> dict[st
             out_dir=out_dir,
             commit_sha=getattr(args, "commit_sha", None),
             item_ids=selected_ids,
+            preview=is_preview,
             root=base,
         )
     return summary

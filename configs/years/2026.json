@@ -66,12 +66,18 @@
     "official_page_url": "https://www.ebsi.co.kr/ebs/xip/xipa/retrieveSCVMainInfo.ebs?irecord=202511133&targetCd=D300",
     "question_pdf_url": null,
     "answer_pdf_url": null,
+    "form_pdf_urls": {
+      "odd": "https://wdown.ebsi.co.kr/W61001/01exam/20251113/go3/live_main_paper_1_math_9Q5HR738.pdf",
+      "even": "https://wdown.ebsi.co.kr/W61001/01exam/20251113/go3/live_main_paper_2_math_WHFY2P98.pdf"
+    },
     "question_pdf": "26DaeSuneung_2a.pdf",
     "key_pdf": "26DaeSuneung_2.pdf",
     "even_page_offset": 20,
-    "pdf_viewer_mode": "external_link_only",
+    "pdf_page_field": "form_page",
+    "pdf_viewer_mode": "ebsi_pdfjs_cors",
     "allowed_external_prefixes": [
       "https://www.ebsi.co.kr/",
+      "https://wdown.ebsi.co.kr/",
       "https://www.suneung.re.kr/",
       "https://kyu7002.github.io/csat-2027-math/"
     ]

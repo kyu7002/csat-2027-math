@@ -44,7 +44,7 @@
 | 구성요소 | 버전 | 라이선스 | 용도 |
 |---|---|---|---|
 | **KaTeX** | `0.16.x` (고정 번들) | MIT | 정적 웹 수식 조판 |
-| **pdfjs-dist** | `6.5.438` (필요 최소 파일 번들) | Apache-2.0 | 사용자 클릭 시에만 KICE 공식 PDF를 브라우저에서 읽어 지정 쪽/좌표 영역을 화면에 렌더링 |
+| **pdfjs-dist** | `6.5.438` (필요 최소 파일 번들) | Apache-2.0 | 평가원·EBSi 공식 PDF에서 해당 문항 영역을 브라우저에 표시 |
 
 ---
 
@@ -62,8 +62,8 @@
 1. **대학수학능력시험 기출 문제지·정답표 링크 및 좌표 참조 (한국교육과정평가원, KICE)**
    - 출처: 한국교육과정평가원 대학수학능력시험 공식 기출 자료실 (`https://www.suneung.re.kr/boardCnts/list.do?boardID=1500234&m=0403&s=suneung`)
    - 2027학년도 공식 PDF: `https://cdn2.kice.re.kr/27dae-suneung/27DaeSuneung_2.pdf` (문제지), `27DaeSuneung_2a.pdf` (정답표)
-   - 2026학년도 공식 자료: `https://www.ebsi.co.kr/ebs/xip/xipa/retrieveSCVMainInfo.ebs?irecord=202511133&targetCd=D300` (`external_link_only`)
-   - **원문 비복제 원칙**: 본 공개 저장소 및 Git 이력에는 평가원 시험지 PDF 파일, 원문 문제 발췌 이미지, 문항 전체 지문 전사(`stem`)를 포함하지 않습니다. PDF에는 문항 번호와 공식 페이지 링크를 표기하며, 웹에서는 사용자가 `'문제 보기'`를 누른 시점에만 평가원 공식 CDN에서 브라우저가 직접 문항 영역을 표시합니다.
+   - 2026학년도 공식 자료: `https://www.ebsi.co.kr/ebs/xip/xipa/retrieveSCVMainInfo.ebs?irecord=202511133&targetCd=D300` 및 EBSi 공식 문제지 PDF (`wdown.ebsi.co.kr`)
+   - **원문 비복제 원칙**: 본 공개 저장소 및 Git 이력에는 평가원 시험지 PDF 파일, 원문 문제 발췌 이미지, 문항 전체 지문 전사(`stem`)를 포함하지 않습니다. 해설 PDF에는 문항 번호와 공식 자료 링크를 표기합니다. 웹에서는 문항을 열 때 브라우저가 공식 문제지 PDF에서 해당 문제를 읽어 표시합니다.
 
 2. **2015 개정 수학과 교육과정 성취기준 (교육부)**
    - `data/curriculum/standards_2015.csv`는 교육부 고시 제2015-74호 및 제2020-236호 수학과 교육과정 성취기준 213건을 정리한 목록이며, 고시 원문 대조 표기를 병기했습니다.

@@ -4,6 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title><!--SLOT:PAGE_TITLE--></title>
+<!--SLOT:SEO_META-->
   <link rel="stylesheet" href="<!--SLOT:BASE_PATH-->/vendor/katex/katex.min.css" />
   <link rel="stylesheet" href="<!--SLOT:BASE_PATH-->/assets/styles.css" />
   <script defer src="<!--SLOT:BASE_PATH-->/vendor/katex/katex.min.js"></script>
@@ -11,19 +12,17 @@
   <script type="module" src="<!--SLOT:BASE_PATH-->/assets/app.js"></script>
 </head>
 <body data-base-path="<!--SLOT:BASE_PATH-->">
+  <a class="skip-link visually-hidden" href="#main-content">본문으로 건너뛰기</a>
   <header class="site-header">
     <div class="container header-inner">
-      <a class="brand" href="<!--SLOT:BASE_PATH-->/index.html">
-        <span>수능 수학 공개 해설</span>
-        <span class="brand-badge">Open Edition</span>
-      </a>
-      <nav class="top-nav" aria-label="학년도 및 주요 탐색">
+      <a class="brand" href="<!--SLOT:HOME_HREF-->">수능 수학 공개 해설</a>
+      <nav class="top-nav" aria-label="주요 탐색">
         <!--SLOT:TOP_NAV-->
       </nav>
     </div>
   </header>
 
-  <main class="container main-content">
+  <main id="main-content" class="container main-content">
     <!--SLOT:MAIN_CONTENT-->
   </main>
 

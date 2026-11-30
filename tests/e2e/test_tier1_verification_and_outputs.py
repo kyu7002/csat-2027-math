@@ -516,20 +516,28 @@ def test_t1_f7_01_static_site_url_routing_and_quick_table(repo_root: Path) -> No
 @pytest.mark.tier1
 @pytest.mark.f7
 @pytest.mark.requires_browser
-def test_t1_f7_02_initial_load_lazy_kice_pdf_zero_requests(repo_root: Path) -> None:
-    """T1-F7-02: /2027/COM-09/index.html 초기 로드 시 KICE PDF 및 pdf.min.mjs 요청 0건."""
+def test_t1_f7_02_initial_load_lazy_kice_pdf_zero_requests(
+    repo_root: Path, live_network: bool
+) -> None:
+    """T1-F7-02: /2027/COM-09/ 열람 시 클릭 없이 현재 형(홀수형) 공식 PDF만 1회 로드하고 타 학년도 PDF는 선행 다운로드하지 않음."""
     built = ctx.ensure_built_artifacts(2027, "web")
-    with ctx.serve_static_dir(built["site"]) as base_url:
+    with ctx.serve_static_dir(built["site"]) as base_url, ctx.mock_kice_cors_server() as mock_kice:
         with ctx.launch_playwright_page() as page:
+            ctx.attach_kice_route_if_local(page, mock_kice, live_network)
             seen_urls: list[str] = []
             page.on("request", lambda req: seen_urls.append(req.url))
-            page.goto(f"{base_url}/2027/COM-09/index.html", wait_until="networkidle")
-            assert not any("27DaeSuneung_2.pdf" in u for u in seen_urls), (
-                f"KICE PDF downloaded eagerly on initial load: {seen_urls}"
+            page.goto(f"{base_url}/2027/COM-09/", wait_until="networkidle")
+            page.wait_for_function(
+                """() => {
+                    const c = document.querySelector('canvas.viewer-canvas');
+                    return Boolean(c && !c.hidden && c.dataset.renderedForm === 'odd' && c.width > 0);
+                }""",
+                timeout=15000,
             )
-            assert not any("pdf.min.mjs" in u or "pdf.worker" in u for u in seen_urls), (
-                f"PDF.js loaded eagerly on initial load: {seen_urls}"
-            )
+            assert page.locator(".btn-view-problem").count() == 0
+            kice_hits = [u for u in seen_urls if "27DaeSuneung_2.pdf" in u]
+            assert len(kice_hits) == 1, f"Expected exactly 1 KICE PDF request on initial load, got {kice_hits}"
+            assert not any("wdown.ebsi.co.kr" in u or "27DaeSuneung_2a.pdf" in u for u in seen_urls)
 
 
 @pytest.mark.tier1
@@ -538,7 +546,7 @@ def test_t1_f7_02_initial_load_lazy_kice_pdf_zero_requests(repo_root: Path) -> N
 def test_t1_f7_03_click_show_problem_loads_pdfjs_and_crops_bbox(
     repo_root: Path, live_network: bool
 ) -> None:
-    """T1-F7-03: '문제 보기' 클릭 시 PDF.js 로드, KICE PDF 1회 요청, 비어 있지 않은 캔버스 렌더."""
+    """T1-F7-03: 문항 진입 즉시(클릭 없이) PDF.js 로드, 비공백 크롭 렌더 및 보조 공식 링크 유지."""
     built = ctx.ensure_built_artifacts(2027, "web")
     with ctx.serve_static_dir(built["site"]) as base_url, ctx.mock_kice_cors_server() as mock_kice:
         with ctx.launch_playwright_page() as page:
@@ -547,8 +555,6 @@ def test_t1_f7_03_click_show_problem_loads_pdfjs_and_crops_bbox(
             page.on("request", lambda r: req_urls.append(r.url))
             page.goto(f"{base_url}/2027/COM-09/index.html", wait_until="networkidle")
 
-            btn = page.get_by_role("button", name=re.compile("문제 보기"))
-            btn.click()
             canvas = page.locator("canvas.viewer-canvas").first
             canvas.wait_for(state="visible", timeout=15000)
             page.wait_for_function(
@@ -573,7 +579,7 @@ def test_t1_f7_03_click_show_problem_loads_pdfjs_and_crops_bbox(
             assert non_white > 50, f"Rendered KICE problem canvas appears blank (non_white={non_white})"
             assert any("pdf.min.mjs" in u or "pdfjs" in u for u in req_urls)
             if not live_network:
-                assert len(mock_kice["requests"]) >= 1
+                assert len(mock_kice["requests"]) == 1
             assert page.locator("a[href*='27DaeSuneung_2.pdf']").count() >= 1
 
 

@@ -37,8 +37,12 @@ def test_2026_config_differs_from_2027_and_handles_nulls() -> None:
     d26 = load_year_data(2026)
     d27 = load_year_data(2027)
 
-    assert cfg26["source_document"]["pdf_viewer_mode"] == "external_link_only"
+    assert cfg26["source_document"]["pdf_viewer_mode"] == "ebsi_pdfjs_cors"
     assert cfg27["source_document"]["pdf_viewer_mode"] == "kice_pdfjs_cors"
+    assert cfg26["source_document"]["pdf_page_field"] == "form_page"
+    assert cfg27["source_document"].get("pdf_page_field", "source_page") == "source_page"
+    assert set(cfg26["source_document"]["form_pdf_urls"]) == {"odd", "even"}
+    assert cfg26["source_document"]["question_pdf_url"] is None
     assert cfg26["comparison_year"] is None
     assert cfg27["comparison_year"] == 2026
     assert cfg26["source_document"]["question_pdf"] == "26DaeSuneung_2a.pdf"

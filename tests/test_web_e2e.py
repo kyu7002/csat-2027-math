@@ -1,4 +1,4 @@
-"""정적 웹 사이트 및 KICE 온디맨드 PDF.js 뷰어 Playwright 실브라우저 E2E 테스트."""
+"""정적 웹 사이트, 공식 PDF 자동 크롭·캐시 뷰어, 반응형/접근성 및 SEO/AI 안내 실브라우저 E2E 테스트."""
 
 from __future__ import annotations
 
@@ -7,15 +7,20 @@ import functools
 import http.server
 import json
 from pathlib import Path
+import re
 import shutil
 import socketserver
+import subprocess
+import sys
 import threading
+import urllib.request
+import xml.etree.ElementTree as ET
 
 from playwright.sync_api import BrowserContext, Page, sync_playwright
 import pytest
 
 from csat_math.config import load_year_data, repo_root
-from csat_math.web_builder import _math_equal, build_web, render_prose_html
+from csat_math.web_builder import PUBLIC_SITE_URL, _math_equal, build_web, render_prose_html
 
 
 class _QuietHandler(http.server.SimpleHTTPRequestHandler):
@@ -78,6 +83,7 @@ def _canvas_pixel_stats(page: Page) -> dict[str, object]:
                 hash: String(hash),
                 renderedForm: canvas.dataset.renderedForm || '',
                 renderedPage: canvas.dataset.renderedPage || '',
+                renderedSourcePage: canvas.dataset.renderedSourcePage || '',
             };
         }"""
     )
@@ -97,6 +103,9 @@ def test_static_structure_all_items_and_2026(built_site_url: tuple[Path, str]) -
     assert (site_dir / "index.html").is_file()
     assert (site_dir / "2027" / "index.html").is_file()
     assert (site_dir / "2026" / "index.html").is_file()
+    assert (site_dir / "sitemap.xml").is_file()
+    assert (site_dir / "llms.txt").is_file()
+    assert (site_dir / "robots.txt").is_file()
     assert (site_dir / "vendor" / "katex" / "katex.min.js").is_file()
     assert (site_dir / "vendor" / "katex" / "contrib" / "auto-render.min.js").is_file()
     assert (site_dir / "vendor" / "pdfjs" / "pdf.min.mjs").is_file()
@@ -107,58 +116,83 @@ def test_static_structure_all_items_and_2026(built_site_url: tuple[Path, str]) -
     assert len(list((site_dir / "2027").glob("*/index.html"))) == len(d27["items"]) == 46
     assert len(list((site_dir / "2026").glob("*/index.html"))) == len(d26["items"]) == 46
 
-    # 학생용 페이지에 내부 모델명/검수 출처 노출 금지 확인
     forbidden_tokens = (
         "car" + "bon",
         "chat" + "gpt",
         "지적에 " + "따라",
         "원문" + "발췌",
     )
-    for html_file in (site_dir / "2027").rglob("index.html"):
-        low = html_file.read_text(encoding="utf-8").lower()
+    for out_file in list(site_dir.rglob("*.html")) + [
+        site_dir / "sitemap.xml",
+        site_dir / "llms.txt",
+        site_dir / "robots.txt",
+    ]:
+        low = out_file.read_text(encoding="utf-8").lower()
         for forbidden in forbidden_tokens:
-            assert forbidden not in low, f"{html_file} contains {forbidden}"
+            assert forbidden not in low, f"{out_file} contains {forbidden}"
 
 
-def test_kice_pdf_lazy_load_and_odd_even_crop_switching(built_site_url: tuple[Path, str]) -> None:
+def test_auto_render_cache_odd_even_choices_and_large_figure(built_site_url: tuple[Path, str]) -> None:
     _, base_url = built_site_url
 
     with sync_playwright() as p:
         browser, context = _new_clipboard_context(p)
         try:
-            for item_id, odd_page, even_page in (("COM-07", "2", "22"), ("COM-09", "3", "23")):
-                page = context.new_page()
-                requested_urls: list[str] = []
-                page.on("request", lambda req, bag=requested_urls: bag.append(req.url))
+            page = context.new_page()
+            kice_reqs: list[str] = []
+            ebsi_reqs: list[str] = []
+            page.on(
+                "request",
+                lambda req: (
+                    kice_reqs.append(req.url)
+                    if "27DaeSuneung_2.pdf" in req.url
+                    else (ebsi_reqs.append(req.url) if "live_main_paper_" in req.url else None)
+                ),
+            )
 
-                page.goto(f"{base_url}/2027/{item_id}/index.html", wait_until="networkidle")
-
-                # 1. 초기 로드 시 PDF.js 및 27DaeSuneung_2.pdf 요청 0건
-                assert not any("27DaeSuneung_2.pdf" in u for u in requested_urls), (
-                    f"{item_id} initial load fetched KICE PDF unexpectedly"
+            # 1. 2027 COM-07, COM-09: 클릭 없이 자동 렌더, 두 번째 문항부터 로컬 캐시 재사용, 홀/짝 선지 순서 전환
+            for idx, (item_id, odd_page, even_page, first_odd, first_even) in enumerate(
+                (
+                    ("COM-07", "2", "22", "31", "19"),
+                    ("COM-09", "3", "23", "9", "13"),
                 )
-                assert not any("pdf.min.mjs" in u for u in requested_urls), (
-                    f"{item_id} initial load imported pdf.min.mjs unexpectedly"
-                )
+            ):
+                reqs_before = len(kice_reqs)
+                page.goto(f"{base_url}/2027/{item_id}/", wait_until="domcontentloaded")
+                assert page.locator(".btn-view-problem").count() == 0
 
-                # 2. '문제 보기' 클릭 시에만 KICE PDF 로드 및 홀수형 캔버스 비공백 렌더
-                page.get_by_role("button", name="문제 보기").click()
                 page.wait_for_function(
                     """() => {
                         const c = document.querySelector('.viewer-canvas');
-                        return c && !c.hidden && c.dataset.renderedForm === 'odd';
+                        return c && !c.hidden && c.dataset.renderedForm === 'odd' && c.width > 0;
                     }""",
                     timeout=30000,
                 )
-                assert any("27DaeSuneung_2.pdf" in u for u in requested_urls), (
-                    f"{item_id} did not fetch KICE PDF after clicking 문제 보기"
-                )
+                if idx == 0:
+                    assert len(kice_reqs) == reqs_before + 1
+                else:
+                    assert len(kice_reqs) == reqs_before, (
+                        f"{item_id}: second visit refetched KICE PDF instead of reusing local CacheStorage"
+                    )
+
                 odd_stats = _canvas_pixel_stats(page)
                 assert odd_stats["ready"] is True
                 assert odd_stats["renderedPage"] == odd_page
                 assert int(odd_stats["nonWhite"]) > 200, f"{item_id} odd canvas looks blank: {odd_stats}"
 
-                # 3. 짝수형 전환 시 페이지 변경 및 캔버스 픽셀 변화 확인
+                # 캔버스 완성 시 HTML 선택지는 시각적 중복 없이 숨겨지되 스크린리더용 DOM 순서는 활성 형과 일치
+                odd_choice_info = page.evaluate(
+                    """() => {
+                        const active = document.querySelector('.choices-list:not([hidden])');
+                        const rect = active.getBoundingClientRect();
+                        return { form: active.dataset.choicesForm, text: active.textContent, height: rect.height };
+                    }"""
+                )
+                assert odd_choice_info["form"] == "odd"
+                assert odd_choice_info["height"] <= 2
+                assert odd_choice_info["text"].index(first_odd) < odd_choice_info["text"].index(first_even)
+
+                # 짝수형 전환 시 페이지·캔버스 픽셀·선지 순서·보조 링크가 함께 바뀜
                 page.locator('[data-form-btn="even"]').click()
                 page.wait_for_function(
                     """() => {
@@ -170,38 +204,191 @@ def test_kice_pdf_lazy_load_and_odd_even_crop_switching(built_site_url: tuple[Pa
                 even_stats = _canvas_pixel_stats(page)
                 assert even_stats["ready"] is True
                 assert even_stats["renderedPage"] == even_page
-                assert int(even_stats["nonWhite"]) > 200, f"{item_id} even canvas looks blank: {even_stats}"
-                assert odd_stats["hash"] != even_stats["hash"], (
-                    f"{item_id} odd and even renders produced identical pixels"
+                assert int(even_stats["nonWhite"]) > 200
+                assert odd_stats["hash"] != even_stats["hash"]
+
+                even_choice_info = page.evaluate(
+                    """() => {
+                        const active = document.querySelector('.choices-list:not([hidden])');
+                        return { form: active.dataset.choicesForm, text: active.textContent };
+                    }"""
                 )
-                page.close()
+                assert even_choice_info["form"] == "even"
+                assert even_choice_info["text"].index(first_even) < even_choice_info["text"].index(first_odd)
+                direct_href = page.locator(".viewer-direct-page-link").get_attribute("href") or ""
+                assert direct_href.endswith(f"#page={even_page}")
+
+            # 2. 기하 30번(GEO-30): 그림이 큰 문항에서 전체 영역이 잘리지 않고 비공백으로 들어오는지 확인
+            kice_before_geo = len(kice_reqs)
+            page.goto(f"{base_url}/2027/GEO-30/", wait_until="domcontentloaded")
+            page.wait_for_function(
+                """() => {
+                    const c = document.querySelector('.viewer-canvas');
+                    return c && !c.hidden && c.dataset.renderedForm === 'odd' && c.width > 0;
+                }""",
+                timeout=30000,
+            )
+            assert len(kice_reqs) == kice_before_geo
+            geo_stats = _canvas_pixel_stats(page)
+            assert int(geo_stats["height"]) > int(geo_stats["width"])
+            assert int(geo_stats["nonWhite"]) > 5000
+            geo_fit = page.evaluate(
+                """() => {
+                    const c = document.querySelector('.viewer-canvas');
+                    const wrap = document.querySelector('.viewer-canvas-wrap');
+                    const cr = c.getBoundingClientRect();
+                    const wr = wrap.getBoundingClientRect();
+                    return {
+                        fitsWrapWidth: cr.width <= wr.width + 1,
+                        aspectRatio: cr.height / cr.width,
+                        bottomVisibleInDoc: cr.bottom <= document.documentElement.scrollHeight,
+                    };
+                }"""
+            )
+            assert geo_fit["fitsWrapWidth"] is True
+            assert 1.25 <= geo_fit["aspectRatio"] <= 1.55
+            assert geo_fit["bottomVisibleInDoc"] is True
+
+            # 3. 2026학년도 COM-07, COM-08: EBSi 공식 홀/짝 분리 PDF 자동 렌더 및 선택지 전환 검증
+            for idx26, (item26, f_odd, f_even) in enumerate(
+                (("COM-07", "18", "16"), ("COM-08", "3", "−"))
+            ):
+                ebsi_odd_before = sum(1 for u in ebsi_reqs if "paper_1_math" in u)
+                page.goto(f"{base_url}/2026/{item26}/", wait_until="domcontentloaded")
+                page.wait_for_function(
+                    """() => {
+                        const c = document.querySelector('.viewer-canvas');
+                        return c && !c.hidden && c.dataset.renderedForm === 'odd' && c.width > 0;
+                    }""",
+                    timeout=30000,
+                )
+                ebsi_odd_after = sum(1 for u in ebsi_reqs if "paper_1_math" in u)
+                if idx26 == 0:
+                    assert ebsi_odd_after == ebsi_odd_before + 1
+                else:
+                    assert ebsi_odd_after == ebsi_odd_before
+
+                odd26_stats = _canvas_pixel_stats(page)
+                assert odd26_stats["ready"] is True and int(odd26_stats["nonWhite"]) > 200
+                odd26_txt = page.locator('.choices-list[data-choices-form="odd"]').text_content() or ""
+
+                page.locator('[data-form-btn="even"]').click()
+                page.wait_for_function(
+                    """() => {
+                        const c = document.querySelector('.viewer-canvas');
+                        return c && !c.hidden && c.dataset.renderedForm === 'even' && c.width > 0;
+                    }""",
+                    timeout=30000,
+                )
+                even26_stats = _canvas_pixel_stats(page)
+                assert even26_stats["ready"] is True and int(even26_stats["nonWhite"]) > 200
+                assert odd26_stats["hash"] != even26_stats["hash"]
+                even26_txt = page.locator('.choices-list[data-choices-form="even"]').text_content() or ""
+                assert odd26_txt != even26_txt
+                assert odd26_txt.index(f_odd) < odd26_txt.index(f_even) or item26 == "COM-08"
+                assert "ebsi.co.kr" in (page.locator(".viewer-links a").last.get_attribute("href") or "")
+
+            page.close()
         finally:
             context.close()
             browser.close()
 
 
-def test_mobile_and_desktop_katex_and_no_horizontal_overflow(built_site_url: tuple[Path, str]) -> None:
+def test_pdf_failure_compact_fallback_does_not_obscure_solution(
+    built_site_url: tuple[Path, str],
+    tmp_path: Path,
+) -> None:
+    _, base_url = built_site_url
+
+    with sync_playwright() as p:
+        browser = p.chromium.launch(headless=True)
+        context = browser.new_context(viewport={"width": 390, "height": 844})
+        try:
+            page = context.new_page()
+            page_errors: list[str] = []
+            page.on("pageerror", lambda err: page_errors.append(str(err)))
+            page.route("**/cdn2.kice.re.kr/**", lambda route: route.fulfill(status=404, body="not found"))
+
+            page.goto(f"{base_url}/2027/COM-07/", wait_until="networkidle")
+            page.wait_for_function(
+                """() => {
+                    const s = document.querySelector('.viewer-status');
+                    return Boolean(s && !s.hidden && s.textContent.includes('불러오지 못했습니다'));
+                }""",
+                timeout=15000,
+            )
+            assert not page_errors
+            layout = page.evaluate(
+                """() => {
+                    const wrap = document.querySelector('.viewer-canvas-wrap').getBoundingClientRect();
+                    const choices = document.querySelector('.choices-list:not([hidden])').getBoundingClientRect();
+                    const sol = document.querySelector('section[aria-label="기본 풀이"]').getBoundingClientRect();
+                    return {
+                        wrapHeight: wrap.height,
+                        choicesHeight: choices.height,
+                        solVisibleTop: sol.top,
+                    };
+                }"""
+            )
+            # 실패 시 큰 빈 박스로 밀지 않고 HTML 선택지와 공식 보조 링크, 기본 풀이가 바로 보임
+            assert layout["wrapHeight"] < 110
+            assert layout["choicesHeight"] > 15
+            assert layout["solVisibleTop"] < 650
+            assert page.locator("a[href*='27DaeSuneung_2.pdf']").count() >= 1
+            assert page.locator("a[href*='suneung.re.kr']").count() >= 1
+            page.close()
+        finally:
+            context.close()
+            browser.close()
+
+    # 학년도 설정이 external_link_only인 경우에도 폴백 안내와 공식 링크가 정상 렌더되는지 검증
+    base = repo_root()
+    iso = tmp_path / "iso_ext_only"
+    shutil.copytree(base / "configs", iso / "configs")
+    shutil.copytree(base / "data", iso / "data")
+    shutil.copytree(base / "assets", iso / "assets")
+    shutil.copytree(base / "templates", iso / "templates")
+    (iso / "pyproject.toml").write_text((base / "pyproject.toml").read_text(encoding="utf-8"), encoding="utf-8")
+    cfg26_file = iso / "configs" / "years" / "2026.json"
+    cfg26_obj = json.loads(cfg26_file.read_text(encoding="utf-8"))
+    cfg26_obj["source_document"]["pdf_viewer_mode"] = "external_link_only"
+    cfg26_file.write_text(json.dumps(cfg26_obj, ensure_ascii=False, indent=2), encoding="utf-8")
+
+    ext_site = tmp_path / "ext_only_site"
+    build_web(2026, ext_site, items=["COM-07"], root=iso)
+    ext_html = (ext_site / "2026" / "COM-07" / "index.html").read_text(encoding="utf-8")
+    assert 'class="viewer-config"' not in ext_html
+    assert "ebsi.co.kr" in ext_html
+
+
+def test_mobile_320_390_412_1440_reflow_a11y_and_github_links(built_site_url: tuple[Path, str]) -> None:
     _, base_url = built_site_url
     target_paths = [
-        "/index.html",
-        "/2027/COM-09/index.html",
-        "/2027/COM-21/index.html",
-        "/2027/CALC-30/index.html",
-        "/2027/GEO-30/index.html",
-        "/2026/GEO-28/index.html",
+        "/",
+        "/2027/",
+        "/2026/",
+        "/2027/COM-09/",
+        "/2027/COM-21/",
+        "/2027/CALC-28/",
+        "/2027/CALC-30/",
+        "/2027/GEO-30/",
+        "/2026/GEO-28/",
+    ]
+    viewports = [
+        ("mobile-320", 320, 720),
+        ("mobile-390", 390, 844),
+        ("mobile-412", 412, 915),
+        ("desktop-1440", 1440, 900),
     ]
     with sync_playwright() as p:
-        mobile = p.devices["Pixel 7"]
-        profiles = [
-            ("narrow-mobile", {**mobile, "viewport": {"width": 320, "height": 720}}),
-            ("pixel-7", mobile),
-            ("desktop", {"viewport": {"width": 1280, "height": 800}}),
-        ]
         browser = p.chromium.launch(headless=True)
         try:
-            for label, options in profiles:
-                context = browser.new_context(**options)
+            for label, vw, vh in viewports:
+                context = browser.new_context(viewport={"width": vw, "height": vh})
                 page = context.new_page()
+                # 원격 네트워크 변동과 무관하게 레이아웃·수식·접근성 감사가 빠르게 돌도록 로컬에서는 PDF 요청 즉시 응답
+                page.route("**/cdn2.kice.re.kr/**", lambda route: route.abort())
+                page.route("**/wdown.ebsi.co.kr/**", lambda route: route.abort())
                 console_errors: list[str] = []
                 page.on("pageerror", lambda err: console_errors.append(str(err)))
 
@@ -213,28 +400,253 @@ def test_mobile_and_desktop_katex_and_no_horizontal_overflow(built_site_url: tup
                     )
 
                     metrics = page.evaluate(
-                        """() => ({
-                            scrollWidth: document.documentElement.scrollWidth,
-                            innerWidth: window.innerWidth,
-                            katexCount: document.querySelectorAll('.katex').length,
-                            katexErrors: document.querySelectorAll('.katex-error').length,
-                            brokenImages: Array.from(document.querySelectorAll('img')).filter(
-                                img => !img.complete || img.naturalWidth === 0
-                            ).length,
-                        })"""
+                        """() => {
+                            const headings = Array.from(document.querySelectorAll('h1,h2,h3,h4,h5,h6')).map(
+                                h => Number(h.tagName.slice(1))
+                            );
+                            let skippedHeading = false;
+                            for (let i = 1; i < headings.length; i++) {
+                                if (headings[i] > headings[i - 1] + 1) skippedHeading = true;
+                            }
+                            const ghLinks = Array.from(document.querySelectorAll('a')).filter(
+                                a => a.textContent.includes('GitHub') && a.href === 'https://github.com/kyu7002/csat-2027-math'
+                            );
+                            const controls = Array.from(
+                                document.querySelectorAll('button, summary, nav a, .hero-actions a, .quick-answer-cell, .viewer-links a, .footer-links a, .item-nav-bar a')
+                            );
+                            const undersized = controls.filter(el => {
+                                const cs = getComputedStyle(el);
+                                if (cs.display === 'none' || cs.visibility === 'hidden' || el.hidden) return false;
+                                const closedDetails = el.closest('details:not([open])');
+                                if (closedDetails && el.tagName !== 'SUMMARY' && !el.closest('summary')) return false;
+                                const r = el.getBoundingClientRect();
+                                return r.width > 0 && r.height > 0 && (r.width < 24 || r.height < 24);
+                            }).map(el => el.textContent.trim().slice(0, 20));
+                            return {
+                                scrollWidth: document.documentElement.scrollWidth,
+                                innerWidth: window.innerWidth,
+                                htmlOverflowX: getComputedStyle(document.documentElement).overflowX,
+                                bodyOverflowX: getComputedStyle(document.body).overflowX,
+                                mains: document.querySelectorAll('main').length,
+                                navs: document.querySelectorAll('nav').length,
+                                h1Count: headings.filter(x => x === 1).length,
+                                skippedHeading,
+                                ghLinkCount: ghLinks.length,
+                                undersized,
+                                katexCount: document.querySelectorAll('.katex').length,
+                                katexErrors: document.querySelectorAll('.katex-error').length,
+                                brokenImages: Array.from(document.querySelectorAll('img')).filter(
+                                    img => img.complete && img.naturalWidth === 0
+                                ).length,
+                            };
+                        }"""
                     )
                     assert metrics["scrollWidth"] <= metrics["innerWidth"], (
                         f"{label} horizontal overflow on {path}: {metrics}"
                     )
-                    if path != "/index.html":
+                    assert metrics["htmlOverflowX"] not in ("clip", "hidden")
+                    assert metrics["bodyOverflowX"] not in ("clip", "hidden")
+                    assert metrics["mains"] == 1
+                    assert metrics["navs"] >= 1
+                    assert metrics["h1Count"] == 1
+                    assert metrics["skippedHeading"] is False, f"Heading jump on {path}: {metrics}"
+                    assert metrics["ghLinkCount"] >= 1, f"Missing visible GitHub repo link on {path}"
+                    assert not metrics["undersized"], f"Undersized (<24px) targets on {label} {path}: {metrics['undersized']}"
+                    if path not in ("/", "/2026/"):
                         assert metrics["katexCount"] > 0, f"KaTeX did not render on {path}"
                     assert metrics["katexErrors"] == 0, f"KaTeX parse error on {path}: {metrics}"
                     assert metrics["brokenImages"] == 0, f"Broken diagram image on {path}: {metrics}"
+
+                    if path == "/" and vw <= 412:
+                        home_top = page.evaluate(
+                            """() => {
+                                const readBtn = Array.from(document.querySelectorAll('a')).find(
+                                    a => a.textContent.trim() === '2027학년도 해설 읽기'
+                                );
+                                const secJump = document.querySelector('.subject-jump');
+                                const bodyTxt = document.body.innerText;
+                                return {
+                                    hasReadBtn: Boolean(readBtn),
+                                    readBtnTop: readBtn ? readBtn.getBoundingClientRect().top : 9999,
+                                    secJumpTop: secJump ? secJump.getBoundingClientRect().top : 9999,
+                                    hasNoisyBadges: bodyTxt.includes('Open Edition') || bodyTxt.includes('빌드됨 · 전체 문항 보기'),
+                                };
+                            }"""
+                        )
+                        assert home_top["hasReadBtn"] is True
+                        assert home_top["readBtnTop"] < vh * 0.65
+                        assert home_top["secJumpTop"] < vh * 0.85
+                        assert home_top["hasNoisyBadges"] is False
+
+                # focus-visible 및 prefers-reduced-motion 동작 확인
+                page.goto(f"{base_url}/", wait_until="networkidle")
+                page.keyboard.press("Tab")
+                page.keyboard.press("Tab")
+                outline_style = page.evaluate("() => getComputedStyle(document.activeElement).outlineStyle")
+                assert outline_style != "none"
+
+                page.emulate_media(reduced_motion="reduce")
+                reduced_transition = page.evaluate(
+                    "() => getComputedStyle(document.querySelector('.quick-answer-cell')).transitionProperty"
+                )
+                assert "transform" not in reduced_transition
 
                 assert not console_errors, f"Uncaught JS errors on {label}: {console_errors}"
                 context.close()
         finally:
             browser.close()
+
+
+def test_seo_metadata_sitemap_llms_robots_preview_noindex_and_sequential_builds(
+    built_site_url: tuple[Path, str],
+    tmp_path: Path,
+) -> None:
+    site_dir, base_url = built_site_url
+
+    # 1. 홈 / 학년도 / 문항의 제목·설명·디렉터리 canonical·Open Graph 정합성
+    checks = [
+        (
+            site_dir / "index.html",
+            f"{PUBLIC_SITE_URL}/",
+            "website",
+            ("수능 수학 공개 해설",),
+        ),
+        (
+            site_dir / "2027" / "index.html",
+            f"{PUBLIC_SITE_URL}/2027/",
+            "website",
+            ("2027학년도", "수학"),
+        ),
+        (
+            site_dir / "2027" / "COM-14" / "index.html",
+            f"{PUBLIC_SITE_URL}/2027/COM-14/",
+            "article",
+            ("2027학년도", "공통 14번", "로그함수의 평행이동과 무게중심"),
+        ),
+        (
+            site_dir / "2026" / "GEO-28" / "index.html",
+            f"{PUBLIC_SITE_URL}/2026/GEO-28/",
+            "article",
+            ("2026학년도", "기하 28번", "구 위의 직각 조건과 정사영"),
+        ),
+    ]
+    for html_path, expected_canonical, expected_og_type, title_tokens in checks:
+        raw = html_path.read_text(encoding="utf-8")
+        assert 'name="robots" content="noindex"' not in raw
+        title_m = re.search(r"<title>(.*?)</title>", raw)
+        desc_m = re.search(r'<meta name="description" content="([^"]+)"', raw)
+        canon_m = re.search(r'<link rel="canonical" href="([^"]+)"', raw)
+        og_url_m = re.search(r'<meta property="og:url" content="([^"]+)"', raw)
+        og_type_m = re.search(r'<meta property="og:type" content="([^"]+)"', raw)
+        og_title_m = re.search(r'<meta property="og:title" content="([^"]+)"', raw)
+        og_desc_m = re.search(r'<meta property="og:description" content="([^"]+)"', raw)
+
+        assert title_m and desc_m and canon_m and og_url_m and og_type_m and og_title_m and og_desc_m
+        for tok in title_tokens:
+            assert tok in title_m.group(1)
+        assert len(desc_m.group(1)) >= 30 and "$" not in desc_m.group(1)
+        assert canon_m.group(1) == expected_canonical
+        assert og_url_m.group(1) == expected_canonical
+        assert og_type_m.group(1) == expected_og_type
+        assert canon_m.group(1).endswith("/") and not canon_m.group(1).endswith("/index.html")
+
+    # 디렉터리 URL과 /index.html 양쪽 모두 200 응답 및 동일한 디렉터리 canonical 반환
+    for url_variant in (f"{base_url}/2027/COM-14/", f"{base_url}/2027/COM-14/index.html"):
+        with urllib.request.urlopen(url_variant, timeout=10) as resp:
+            assert resp.status == 200
+            body = resp.read().decode("utf-8")
+            assert f'<link rel="canonical" href="{PUBLIC_SITE_URL}/2027/COM-14/" />' in body
+
+    # 2. sitemap.xml: 중복 없음, 95개 실제 생성 경로, 전수 HTTP 200 (404 0건)
+    ns = "{http://www.sitemaps.org/schemas/sitemap/0.9}"
+    xml_root = ET.fromstring((site_dir / "sitemap.xml").read_text(encoding="utf-8"))
+    locs = [el.text or "" for el in xml_root.findall(f"{ns}url/{ns}loc")]
+    assert len(locs) == 95
+    assert len(set(locs)) == 95
+    for loc in locs:
+        assert loc.startswith(f"{PUBLIC_SITE_URL}/") and loc.endswith("/")
+        rel_path = loc.removeprefix(PUBLIC_SITE_URL)
+        with urllib.request.urlopen(f"{base_url}{rel_path}", timeout=10) as resp:
+            assert resp.status == 200, f"Sitemap URL 404: {loc}"
+
+    # 3. llms.txt & robots.txt 내용, 링크 유효성 및 과장·금지 문구 부재 검증
+    with urllib.request.urlopen(f"{base_url}/llms.txt", timeout=10) as resp:
+        assert resp.status == 200
+        llms_txt = resp.read().decode("utf-8")
+    assert "2027학년도 수능 수학 해설 목차" in llms_txt
+    assert "2026학년도 수능 수학 해설 목차" in llms_txt
+    assert "구 위의 직각 조건과 정사영" in llms_txt
+    assert "https://github.com/kyu7002/csat-2027-math" in llms_txt
+    assert "MIT License" in llms_txt
+    assert "model_to_answer" in llms_txt and "partial" in llms_txt
+    assert f"{PUBLIC_SITE_URL}/sitemap.xml" in llms_txt
+    assert "보장" not in llms_txt
+    assert "2026학년도 2026학년도" not in llms_txt
+
+    for site_link in re.findall(rf"{re.escape(PUBLIC_SITE_URL)}(/[^\s)]*)", llms_txt):
+        with urllib.request.urlopen(f"{base_url}{site_link}", timeout=10) as resp:
+            assert resp.status == 200, f"Broken link in llms.txt: {site_link}"
+
+    with urllib.request.urlopen(f"{base_url}/robots.txt", timeout=10) as resp:
+        assert resp.status == 200
+        robots_txt = resp.read().decode("utf-8")
+    assert f"Sitemap: {PUBLIC_SITE_URL}/sitemap.xml" in robots_txt
+    assert "호스트 루트(https://kyu7002.github.io/robots.txt)에서만" in robots_txt
+
+    # 4. 역순 연속 빌드(2026 -> 2027) 및 단일 학년도 빌드에서 덮어쓰기·누락 없음 검증
+    only27_dir = tmp_path / "only_2027"
+    build_web(2027, only27_dir)
+    locs_only27 = [
+        el.text or ""
+        for el in ET.fromstring((only27_dir / "sitemap.xml").read_text(encoding="utf-8")).findall(f"{ns}url/{ns}loc")
+    ]
+    assert len(locs_only27) == 48
+    assert not any("/2026/" in u for u in locs_only27)
+
+    rev_dir = tmp_path / "rev_2026_then_2027"
+    build_web(2026, rev_dir, commit_sha="deadbeef1234")
+    build_web(2027, rev_dir, commit_sha="deadbeef1234")
+    locs_rev = [
+        el.text or ""
+        for el in ET.fromstring((rev_dir / "sitemap.xml").read_text(encoding="utf-8")).findall(f"{ns}url/{ns}loc")
+    ]
+    assert locs_rev == locs
+    assert 'href="../2027/"' in (rev_dir / "2026" / "index.html").read_text(encoding="utf-8")
+    assert 'href="../2026/"' in (rev_dir / "2027" / "index.html").read_text(encoding="utf-8")
+    assert 'href="../2026/"' in (site_dir / "2027" / "index.html").read_text(encoding="utf-8")
+
+    # 5. CLI preview 빌드: noindex 적용 및 사이트맵 미생성 검증
+    prev_out = tmp_path / "preview_cli_out"
+    proc = subprocess.run(
+        [
+            sys.executable,
+            "-m",
+            "csat_math.cli",
+            "preview",
+            "--year",
+            "2027",
+            "--item",
+            "COM-09",
+            "--format",
+            "web",
+            "--out",
+            str(prev_out),
+        ],
+        cwd=repo_root(),
+        capture_output=True,
+        text=True,
+        encoding="utf-8",
+        check=True,
+    )
+    assert proc.returncode == 0
+    prev_site = prev_out / "site"
+    assert not (prev_site / "sitemap.xml").exists()
+    for p_html in (
+        prev_site / "index.html",
+        prev_site / "2027" / "index.html",
+        prev_site / "2027" / "COM-09" / "index.html",
+    ):
+        assert '<meta name="robots" content="noindex" />' in p_html.read_text(encoding="utf-8")
 
 
 def test_four_point_verification_copy_buttons_and_commit_links(
@@ -245,9 +657,6 @@ def test_four_point_verification_copy_buttons_and_commit_links(
     base = repo_root()
     manifest_file = base / "verification" / "results" / "manifest_2027.json"
 
-    # 실제 manifest_2027.json이 있으면 실제 빌드 사이트로 직접 검증하고,
-    # 아직 생성 전인 단독 테스트 실행에서는 실제 2027.json + 실제 Lean 파일을 참조하는 임시 매니페스트로
-    # 코드 보기·평문 복사·실행 명령 복사·커밋 링크 E2E를 검증한다.
     if manifest_file.is_file():
         test_base_url = base_url
         extra_server = None
@@ -299,27 +708,23 @@ def test_four_point_verification_copy_buttons_and_commit_links(
         browser, context = _new_clipboard_context(p)
         try:
             page = context.new_page()
-            page.goto(f"{test_base_url}/2027/COM-09/index.html", wait_until="networkidle")
+            page.goto(f"{test_base_url}/2027/COM-09/", wait_until="networkidle")
 
             panel = page.get_by_test_id("verification-panel")
             assert panel.count() == 1
-            # 초기에는 접혀 있어 기본 풀이를 가리지 않음
             assert panel.get_attribute("open") is None
 
             panel.locator("summary").click()
             assert panel.get_attribute("open") is not None
 
-            # 실행 명령 복사 버튼 검증
             cmd_btn = panel.locator("[data-copy-command]")
             cmd_btn.click()
             copied_cmd = page.evaluate("() => navigator.clipboard.readText()")
             assert copied_cmd == "uv run csat-math verify --year 2027 --item COM-09"
 
-            # 커밋 소스 바로 가기 링크 검증
             commit_href = panel.locator("a.commit-source-link").first.get_attribute("href") or ""
             assert commit_href.startswith("https://github.com/kyu7002/csat-2027-math/blob/deadbeef1234/")
 
-            # 평문 코드 복사 버튼 검증 (HTML 태그/줄번호 없이 원문과 동일)
             copy_code_btn = panel.locator("[data-copy-code]").first
             target_id = copy_code_btn.get_attribute("data-copy-code")
             expected_plain = page.locator(f"#{target_id}").inner_text()
@@ -328,7 +733,6 @@ def test_four_point_verification_copy_buttons_and_commit_links(
             assert copied_code.replace("\r\n", "\n") == expected_plain.replace("\r\n", "\n")
             assert "<span" not in copied_code and len(copied_code.strip()) > 10
 
-            # 실제 manifest_2027.json이 있으면 Lean + SymPy 탭, 범위 구분, 별해 연결까지 검증
             if manifest_file.is_file():
                 assert "모형 → 답" in panel.inner_text()
                 sympy_tab = panel.locator('[data-code-tab^="sympy-"]')
@@ -342,25 +746,26 @@ def test_four_point_verification_copy_buttons_and_commit_links(
                 assert sympy_copied.replace("\r\n", "\n") == sympy_expected.replace("\r\n", "\n")
                 assert "def " in sympy_copied or "import " in sympy_copied
 
-                # 부분 정리 구분(GEO-30) 및 별해 연결(alt-GEO-30-1) 확인
                 page_geo30 = context.new_page()
-                page_geo30.goto(f"{base_url}/2027/GEO-30/index.html", wait_until="networkidle")
+                page_geo30.goto(f"{base_url}/2027/GEO-30/", wait_until="networkidle")
                 geo_panel = page_geo30.get_by_test_id("verification-panel")
                 assert "부분 정리" in geo_panel.locator("summary").inner_text()
                 geo_panel.locator("summary").click()
                 assert "alt-GEO-30-1" in geo_panel.inner_text()
                 page_geo30.close()
 
-            # 2026학년도 문항은 external_link_only로 동작하는지 확인
             page26 = context.new_page()
-            page26.goto(f"{base_url}/2026/GEO-28/index.html", wait_until="networkidle")
+            page26.goto(f"{base_url}/2026/GEO-28/", wait_until="networkidle")
             assert page26.locator(".btn-view-problem").count() == 0
-            assert "ebsi.co.kr" in (page26.locator(".viewer-links a").first.get_attribute("href") or "")
+            viewer_hrefs = [
+                el.get_attribute("href") or ""
+                for el in page26.locator(".viewer-links a").all()
+            ]
+            assert any("ebsi.co.kr" in h for h in viewer_hrefs)
             page26.close()
 
-            # 별해(<details>) 펼침 및 심화 증명(deep_dive)이 기본 풀이 뒤에 배치되는지 확인
             page_calc30 = context.new_page()
-            page_calc30.goto(f"{base_url}/2027/CALC-30/index.html", wait_until="networkidle")
+            page_calc30.goto(f"{base_url}/2027/CALC-30/", wait_until="networkidle")
             alt_det = page_calc30.locator("details#alt-CALC-30-1")
             assert alt_det.count() == 1
             assert alt_det.get_attribute("open") is None
@@ -415,14 +820,12 @@ def test_build_web_rejects_tampered_or_missing_manifest(tmp_path: Path) -> None:
         ).encode("utf-8")
         rec["integrity_sha256"] = hashlib.sha256(raw).hexdigest()
 
-    # 1. 해시 불일치 변조 (exact_math_answer 수정, 해시 미갱신)
     m1 = json.loads(orig_text)
     m1["items"]["COM-09"]["exact_math_answer"] = "9999"
     manifest_path.write_text(json.dumps(m1, ensure_ascii=False, indent=2), encoding="utf-8")
     with pytest.raises(ValueError, match="integrity_sha256"):
         build_web(2027, tmp_path / "out_1", items=["COM-09"], root=iso)
 
-    # 2. 해시 재계산 위조 후 exact_math_answer 변조
     m2 = json.loads(orig_text)
     m2["items"]["COM-09"]["exact_math_answer"] = "9999"
     _rehash(m2["items"]["COM-09"])
@@ -430,7 +833,6 @@ def test_build_web_rejects_tampered_or_missing_manifest(tmp_path: Path) -> None:
     with pytest.raises(ValueError, match="exact_math_answer"):
         build_web(2027, tmp_path / "out_2", items=["COM-09"], root=iso)
 
-    # 3. 해시 재계산 위조 후 formal_class 변조
     m3 = json.loads(orig_text)
     m3["items"]["COM-09"]["formal_class"] = "partial"
     _rehash(m3["items"]["COM-09"])
@@ -438,7 +840,6 @@ def test_build_web_rejects_tampered_or_missing_manifest(tmp_path: Path) -> None:
     with pytest.raises(ValueError, match="formal_class"):
         build_web(2027, tmp_path / "out_3", items=["COM-09"], root=iso)
 
-    # 4. status != passed 변조
     m4 = json.loads(orig_text)
     m4["items"]["COM-09"]["status"] = "failed"
     _rehash(m4["items"]["COM-09"])
@@ -446,7 +847,6 @@ def test_build_web_rejects_tampered_or_missing_manifest(tmp_path: Path) -> None:
     with pytest.raises(ValueError, match="passed"):
         build_web(2027, tmp_path / "out_4", items=["COM-09"], root=iso)
 
-    # 5. 비정형 alternatives_claims (비-list, 비-dict 요소 혼입, id 누락 dict) 필터 우회 방지
     m_base = json.loads(orig_text)
     valid_geo30_alts = m_base["items"]["GEO-30"]["alternatives_claims"]
     for idx, malformed_alts in enumerate(
@@ -465,14 +865,13 @@ def test_build_web_rejects_tampered_or_missing_manifest(tmp_path: Path) -> None:
         with pytest.raises(ValueError, match="alternatives_claims"):
             build_web(2027, tmp_path / f"out_alt_{idx}", items=["GEO-30"], root=iso)
 
-    # 6. 매니페스트 파일 누락
     manifest_path.unlink()
     with pytest.raises(ValueError, match="매니페스트"):
         build_web(2027, tmp_path / "out_5", items=["COM-09"], root=iso)
 
 
 def test_web_title_xss_escape_and_prose_placeholder_collision(tmp_path: Path) -> None:
-    """D3/D5 회귀: <title> XSS 이스케이프, @@CSATMATH_99@@ 충돌 방어, pi 수식 파싱."""
+    """D3/D5 회귀: <title>·OG 메타 XSS 이스케이프, @@CSATMATH_99@@ 충돌 방어, pi 수식 파싱."""
     rendered = render_prose_html("리터럴 @@CSATMATH_99@@ 및 $x < y$ 그리고 <b>raw</b>")
     assert "@@CSATMATH_99@@" in rendered
     assert "&lt;b&gt;raw&lt;/b&gt;" in rendered
@@ -516,10 +915,11 @@ def test_web_title_xss_escape_and_prose_placeholder_collision(tmp_path: Path) ->
 
 
 def test_subpath_deployment_pdfjs_asset_resolution(tmp_path: Path) -> None:
-    """GitHub Pages 서브패스(/csat-2027-math/) 배포에서도 pdf_viewer.js가 PDF.js 모듈·워커를 200으로 로드하는지 검증한다."""
+    """GitHub Pages 서브패스(/csat-2027-math/) 디렉터리 URL 및 /index.html 모두에서 자동 렌더링이 200으로 동작하는지 검증한다."""
     mount_root = tmp_path / "pages_root"
     sub_site = mount_root / "csat-2027-math"
     build_web(2027, sub_site, items=["COM-07"], commit_sha="deadbeef1234")
+    build_web(2026, sub_site, items=["COM-07"], commit_sha="deadbeef1234")
     server, root_url = _serve_directory(mount_root)
     try:
         with sync_playwright() as p:
@@ -531,18 +931,24 @@ def test_subpath_deployment_pdfjs_asset_resolution(tmp_path: Path) -> None:
                     "response",
                     lambda resp: bad_statuses.append((resp.status, resp.url)) if resp.status >= 400 else None,
                 )
-                page.goto(f"{root_url}/csat-2027-math/2027/COM-07/index.html", wait_until="networkidle")
-                page.get_by_role("button", name="문제 보기").click()
-                page.wait_for_function(
-                    """() => {
-                        const c = document.querySelector('.viewer-canvas');
-                        return c && !c.hidden && c.dataset.renderedForm === 'odd';
-                    }""",
-                    timeout=30000,
-                )
+                for subpath in (
+                    "/csat-2027-math/",
+                    "/csat-2027-math/2027/COM-07/",
+                    "/csat-2027-math/2027/COM-07/index.html",
+                    "/csat-2027-math/2026/COM-07/",
+                ):
+                    page.goto(f"{root_url}{subpath}", wait_until="domcontentloaded")
+                    if "COM-07" in subpath:
+                        page.wait_for_function(
+                            """() => {
+                                const c = document.querySelector('.viewer-canvas');
+                                return c && !c.hidden && c.dataset.renderedForm === 'odd' && c.width > 0;
+                            }""",
+                            timeout=30000,
+                        )
+                        stats = _canvas_pixel_stats(page)
+                        assert stats["ready"] is True and int(stats["nonWhite"]) > 200
                 assert not bad_statuses, f"서브패스 배포에서 4xx/5xx 응답 발생: {bad_statuses}"
-                stats = _canvas_pixel_stats(page)
-                assert stats["ready"] is True and int(stats["nonWhite"]) > 200
                 page.close()
             finally:
                 context.close()

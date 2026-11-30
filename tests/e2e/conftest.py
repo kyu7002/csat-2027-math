@@ -319,26 +319,33 @@ def serve_static_dir(directory: Path) -> Iterator[str]:
         server.server_close()
 
 
-def _build_mock_kice_pdf_bytes() -> bytes:
-    """Generate a 40-page mock KICE PDF matching page numbers & bbox coordinates."""
+def _build_mock_kice_pdf_bytes(variant: str = "kice27") -> bytes:
+    """Generate mock official PDFs matching 2027 combined (40p) or 2026 split (20p) coordinates."""
     fitz = require_module("pymupdf")
     doc = fitz.open()
-    for p in range(1, 41):
-        page = doc.new_page(width=792, height=1122)
-        label = f"KICE MOCK PAGE {p:02d}"
-        if p == 2:
-            label = "ODD FORM PAGE 02 (COM-07)"
-        elif p == 3:
-            label = "ODD FORM PAGE 03 (COM-09)"
-        elif p == 22:
-            label = "EVEN FORM PAGE 22 (COM-07)"
-        elif p == 23:
-            label = "EVEN FORM PAGE 23 (COM-09)"
-        # Draw visible shapes & text across common bbox regions
-        page.draw_rect(fitz.Rect(70, 140, 740, 740), color=(0.1, 0.2, 0.7), width=3)
-        page.insert_text((95, 200), label, fontsize=22, color=(0, 0, 0))
-        page.insert_text((95, 620), label, fontsize=22, color=(0.8, 0.1, 0.1))
-        page.insert_text((445, 200), label, fontsize=20, color=(0.1, 0.5, 0.1))
+    total_pages = 20 if variant.startswith("ebsi26_") else 40
+    is_even_split = variant == "ebsi26_even"
+    for p in range(1, total_pages + 1):
+        page = doc.new_page(width=842, height=1191)
+        if variant.startswith("ebsi26_"):
+            label = f"EBSI 2026 {'EVEN' if is_even_split else 'ODD'} PAGE {p:02d}"
+        else:
+            label = f"KICE MOCK PAGE {p:02d}"
+            if p == 2:
+                label = "ODD FORM PAGE 02 (COM-07)"
+            elif p == 3:
+                label = "ODD FORM PAGE 03 (COM-09)"
+            elif p == 22:
+                label = "EVEN FORM PAGE 22 (COM-07)"
+            elif p == 23:
+                label = "EVEN FORM PAGE 23 (COM-09)"
+        stroke_col = (0.75, 0.15, 0.15) if is_even_split else (0.1, 0.2, 0.7)
+        y_shift = 28 if is_even_split else 0
+        page.draw_rect(fitz.Rect(70, 140, 760, 740), color=stroke_col, width=3)
+        page.insert_text((95, 200 + y_shift), label, fontsize=22, color=(0, 0, 0))
+        page.insert_text((95, 620 - y_shift), label, fontsize=22, color=(0.8, 0.1, 0.1))
+        page.insert_text((445, 200 + y_shift), label, fontsize=20, color=(0.1, 0.5, 0.1))
+        page.insert_text((445, 480 - y_shift), label, fontsize=20, color=stroke_col)
     data = doc.tobytes()
     doc.close()
     return data
@@ -346,15 +353,23 @@ def _build_mock_kice_pdf_bytes() -> bytes:
 
 @contextlib.contextmanager
 def mock_kice_cors_server(fail_404: bool = False) -> Iterator[dict[str, Any]]:
-    """Local HTTP server mimicking KICE CDN CORS & Accept-Ranges behavior.
+    """Local HTTP server mimicking KICE/EBSi CDN CORS & Accept-Ranges behavior.
 
     Reproduces observed KICE headers:
     - Access-Control-Allow-Origin: *
     - Accept-Ranges: bytes
     - Access-Control-Expose-Headers omits Accept-Ranges and Content-Range
-    Logs every request so tests can assert lazy load and zero duplicate downloads.
+    Logs every request so tests can assert auto-render and zero duplicate downloads.
     """
-    pdf_bytes = b"" if fail_404 else _build_mock_kice_pdf_bytes()
+    pdf_map = (
+        {}
+        if fail_404
+        else {
+            "kice27": _build_mock_kice_pdf_bytes("kice27"),
+            "ebsi26_odd": _build_mock_kice_pdf_bytes("ebsi26_odd"),
+            "ebsi26_even": _build_mock_kice_pdf_bytes("ebsi26_even"),
+        }
+    )
     requests_log: list[dict[str, Any]] = []
     lock = threading.Lock()
 
@@ -413,6 +428,13 @@ def mock_kice_cors_server(fail_404: bool = False) -> Iterator[dict[str, Any]]:
                 self._send_cors_headers()
                 self.end_headers()
                 return
+
+            if "paper_1_math" in self.path or "ebsi_odd" in self.path:
+                pdf_bytes = pdf_map["ebsi26_odd"]
+            elif "paper_2_math" in self.path or "ebsi_even" in self.path:
+                pdf_bytes = pdf_map["ebsi26_even"]
+            else:
+                pdf_bytes = pdf_map["kice27"]
 
             parsed_range = _parse_byte_range(self.headers.get("Range"), len(pdf_bytes))
             if parsed_range == (-1, -1):
@@ -474,18 +496,25 @@ def mock_kice_cors_server(fail_404: bool = False) -> Iterator[dict[str, Any]]:
 
 
 def attach_kice_route_if_local(page: Any, mock_info: dict[str, Any], live: bool) -> None:
-    """Intercept cdn2.kice.re.kr requests and fulfill via local CORS mock server."""
+    """Intercept KICE & EBSi official PDF requests and fulfill via local CORS mock server."""
     if live:
         return
 
     def _handle(route: Any) -> None:
         req = route.request
         url = req.url
-        if "27DaeSuneung_2.pdf" not in url and "missing" not in url:
+        if "missing" in url:
+            target_url = f"{mock_info['base_url']}/missing.pdf"
+        elif "27DaeSuneung_2.pdf" in url:
+            target_url = mock_info["url"]
+        elif "live_main_paper_1_math" in url:
+            target_url = f"{mock_info['base_url']}/paper_1_math.pdf"
+        elif "live_main_paper_2_math" in url:
+            target_url = f"{mock_info['base_url']}/paper_2_math.pdf"
+        else:
             route.continue_()
             return
 
-        target_url = mock_info["url"] if "27DaeSuneung_2.pdf" in url else f"{mock_info['base_url']}/missing.pdf"
         fwd_headers: dict[str, str] = {}
         range_val = req.headers.get("range") or req.headers.get("Range")
         if range_val:
@@ -505,6 +534,7 @@ def attach_kice_route_if_local(page: Any, mock_info: dict[str, Any], live: bool)
             route.abort()
 
     page.route("**/cdn2.kice.re.kr/**", _handle)
+    page.route("**/wdown.ebsi.co.kr/**", _handle)
 
 
 class McpStdioClient:

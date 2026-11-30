@@ -153,14 +153,28 @@ def validate_year_data(
     core_subjects = {k: set(v) for k, v in cfg["curriculum"]["core_subjects"].items()}
 
     # 공식 뷰어 URL 화이트리스트 검증
+    cfg_src_doc = cfg["source_document"]
     src_doc = data["source_document"]
-    for url_key in ("official_page_url", "question_pdf_url", "answer_pdf_url"):
-        url_val = src_doc.get(url_key)
-        if url_val:
+    for doc_label, doc_obj in (("config", cfg_src_doc), ("data", src_doc)):
+        for url_key in ("official_page_url", "question_pdf_url", "answer_pdf_url"):
+            url_val = doc_obj.get(url_key)
+            if url_val:
+                _need(
+                    any(url_val.startswith(p) for p in allowed_prefixes),
+                    (year, "비허용 외부 URL", doc_label, url_key, url_val),
+                )
+        form_urls = doc_obj.get("form_pdf_urls") or {}
+        if form_urls:
             _need(
-                any(url_val.startswith(p) for p in allowed_prefixes),
-                (year, "비허용 외부 URL", url_key, url_val),
+                isinstance(form_urls, dict) and set(form_urls) <= {"odd", "even"},
+                (year, "form_pdf_urls 형식 오류", doc_label),
             )
+            for fk, furl in form_urls.items():
+                if furl:
+                    _need(
+                        any(str(furl).startswith(p) for p in allowed_prefixes),
+                        (year, "비허용 외부 URL", doc_label, f"form_pdf_urls.{fk}", furl),
+                    )
 
     counts: Counter[str] = Counter()
     for r in target_rows:

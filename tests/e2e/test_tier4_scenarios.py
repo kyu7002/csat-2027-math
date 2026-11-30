@@ -24,18 +24,12 @@ import reference_matrix as ref
 def test_t4_01_mobile_com09_odd_even_lazy_pdfjs_and_math_scroll(
     repo_root: Path, live_network: bool
 ) -> None:
-    """T4-01: 모바일(390x844) COM-09 홀/짝 전환 + 온디맨드 PDF.js 크롭 + 수식 스크롤."""
+    """T4-01: 모바일(390x844) COM-09 클릭 없는 자동 크롭 + 홀/짝 전환(선지 순서 동기화) + 수식 스크롤."""
     built = ctx.ensure_built_artifacts(2027, "web")
     with ctx.serve_static_dir(built["site"]) as base_url, ctx.mock_kice_cors_server() as mock_kice:
         with ctx.launch_playwright_page((390, 844)) as page:
             ctx.attach_kice_route_if_local(page, mock_kice, live_network)
-            reqs: list[str] = []
-            page.on("request", lambda r: reqs.append(r.url))
-
             page.goto(f"{base_url}/2027/COM-09/index.html", wait_until="networkidle")
-            assert not any("27DaeSuneung_2.pdf" in u or "pdf.min.mjs" in u for u in reqs)
-
-            page.get_by_role("button", name=re.compile("문제 보기")).click()
             page.wait_for_function(
                 """() => {
                     const c = document.querySelector('canvas.viewer-canvas');
@@ -44,6 +38,11 @@ def test_t4_01_mobile_com09_odd_even_lazy_pdfjs_and_math_scroll(
                 timeout=15000,
             )
             odd_data = page.locator("canvas.viewer-canvas").first.evaluate("c => c.toDataURL()")
+            odd_sr_choices = page.locator('.choices-list[data-choices-form="odd"]').evaluate(
+                "el => (!el.hidden ? el.textContent : '')"
+            )
+            assert "9" in odd_sr_choices and "13" in odd_sr_choices
+            assert odd_sr_choices.index("9") < odd_sr_choices.index("13")
 
             page.locator('[data-form-btn="even"]').click()
             page.wait_for_function(
@@ -55,6 +54,10 @@ def test_t4_01_mobile_com09_odd_even_lazy_pdfjs_and_math_scroll(
             )
             even_data = page.locator("canvas.viewer-canvas").first.evaluate("c => c.toDataURL()")
             assert odd_data != even_data
+            even_sr_choices = page.locator('.choices-list[data-choices-form="even"]').evaluate(
+                "el => (!el.hidden ? el.textContent : '')"
+            )
+            assert even_sr_choices.index("13") < even_sr_choices.index("9")
 
             page.locator('[data-form-btn="odd"]').click()
             page.wait_for_function(
@@ -151,14 +154,19 @@ def test_t4_03_2026_geo28_prob29_com07_preview_build_external_link(
         txt = ctx.extract_pdf_all_text(pdf)
         assert "2026학년도" in txt and "2027학년도" not in txt
 
-    with ctx.serve_static_dir(dist26 / "site") as base_url:
+    with ctx.serve_static_dir(dist26 / "site") as base_url, ctx.mock_kice_cors_server() as mock_kice:
         with ctx.launch_playwright_page() as page:
-            reqs: list[str] = []
-            page.on("request", lambda r: reqs.append(r.url))
+            ctx.attach_kice_route_if_local(page, mock_kice, live=False)
             for item_id in ("GEO-28", "PROB-29", "COM-07"):
                 resp = page.goto(f"{base_url}/2026/{item_id}/index.html", wait_until="networkidle")
                 assert resp is not None and resp.status == 200
-            assert not any("26DaeSuneung" in u or "pdf.min.mjs" in u for u in reqs)
+                page.wait_for_function(
+                    """() => {
+                        const c = document.querySelector('canvas.viewer-canvas');
+                        return Boolean(c && !c.hidden && c.dataset.renderedForm === 'odd' && c.width > 0);
+                    }""",
+                    timeout=15000,
+                )
             com07_txt = page.locator("body").inner_text()
             assert ("⑤" in com07_txt or "5" in com07_txt) and ("①" in com07_txt or "1" in com07_txt)
 
