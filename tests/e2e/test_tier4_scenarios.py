@@ -131,17 +131,18 @@ def test_t4_03_2026_geo28_prob29_com07_preview_build_external_link(
 ) -> None:
     """T4-03: 2026학년도 GEO-28 미리보기 + 전체 빌드 -> PDF/웹 external_link_only E2E."""
     ctx.check_typst_available()
+    iso = ctx.create_isolated_repo(tmp_path, "iso_t4_03")
     prev_dir = tmp_path / "t4_prev26"
     p1 = ctx.run_cli(
         ["preview", "--year", "2026", "--item", "GEO-28", "--format", "print", "--out", str(prev_dir)],
-        cwd=repo_root,
+        cwd=iso,
     )
     assert p1.returncode == 0
 
     dist26 = tmp_path / "t4_dist26"
     p2 = ctx.run_cli(
         ["build", "--year", "2026", "--format", "all", "--out", str(dist26)],
-        cwd=repo_root,
+        cwd=iso,
         timeout=300,
     )
     assert p2.returncode == 0
@@ -172,17 +173,18 @@ def test_t4_04_skill_md_guided_cli_and_readonly_mcp_e2e(
     skill_txt = ctx.require_repo_artifact("SKILL.md", repo_root).read_text(encoding="utf-8")
     assert "verify" in skill_txt and "preview" in skill_txt and "mcp" in skill_txt
 
+    iso_cli = ctx.create_isolated_repo(tmp_path, "iso_t4_cli")
     v_out = tmp_path / "t4_v_com10.json"
     p_ver = ctx.run_cli(
         ["verify", "--year", "2027", "--item", "COM-10", "--output", str(v_out)],
-        cwd=repo_root,
+        cwd=iso_cli,
     )
     assert p_ver.returncode == 0
 
     w_out = tmp_path / "t4_w_com10"
     p_prev = ctx.run_cli(
         ["preview", "--year", "2027", "--item", "COM-10", "--format", "web", "--out", str(w_out)],
-        cwd=repo_root,
+        cwd=iso_cli,
     )
     assert p_prev.returncode == 0 and list(w_out.rglob("*.html"))
 
@@ -227,13 +229,14 @@ def test_t4_05_clean_build_allowlist_pdf_qa_and_release_checksums(
 ) -> None:
     """T4-05: 클린 verify+build(all) -> 허용목록 감사 -> PDF SHA-256 & 릴리스 워크플로 정합."""
     ctx.check_typst_available()
+    iso = ctx.create_isolated_repo(tmp_path, "iso_t4_05")
     v_out = tmp_path / "t4_05_verify.json"
-    assert ctx.run_cli(["verify", "--year", "2027", "--output", str(v_out)], cwd=repo_root).returncode == 0
+    assert ctx.run_cli(["verify", "--year", "2027", "--output", str(v_out)], cwd=iso).returncode == 0
 
     dist_dir = tmp_path / "t4_05_dist"
     b_proc = ctx.run_cli(
         ["build", "--year", "2027", "--format", "all", "--commit-sha", "release01", "--out", str(dist_dir)],
-        cwd=repo_root,
+        cwd=iso,
         timeout=300,
     )
     assert b_proc.returncode == 0
@@ -273,7 +276,7 @@ def test_t4_05_clean_build_allowlist_pdf_qa_and_release_checksums(
 @pytest.mark.requires_m1_complete
 @pytest.mark.requires_typst
 def test_t4_06_46_audit_packets_to_public_web_pdf_leak_free_e2e(
-    audit_root: Path, repo_root: Path
+    audit_root: Path, repo_root: Path, tmp_path: Path
 ) -> None:
     """T4-06: 46문항 검수 패킷(46:46 대조·문항.json 실존) -> 공개 정본·verify·웹·PDF 무유출 E2E."""
     ctx.check_typst_available()
@@ -287,7 +290,8 @@ def test_t4_06_46_audit_packets_to_public_web_pdf_leak_free_e2e(
     for it in data["items"]:
         assert "stem" not in it and "crop" not in it["forms"]["odd"] and "research" not in it
 
-    assert ctx.run_cli(["verify", "--year", "2027"], cwd=repo_root).returncode == 0
+    iso = ctx.create_isolated_repo(tmp_path, "iso_t4_06")
+    assert ctx.run_cli(["verify", "--year", "2027"], cwd=iso).returncode == 0
 
     built = ctx.ensure_built_artifacts(2027, "all")
     forbidden_internal = (

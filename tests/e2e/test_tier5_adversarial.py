@@ -102,6 +102,7 @@ def test_t5_01_preview_calc30_and_cross_section_print_pdf(
     """T5-01 (F3 x F6 / D1): CALC-30 단독 및 교차 섹션 print preview 조판 QA 통과 확인."""
     ctx.check_typst_available()
     ctx.ensure_cli_available(repo_root)
+    iso = ctx.create_isolated_repo(tmp_path, "iso_t5_01")
     fitz = ctx.require_module("pymupdf")
 
     cases = [
@@ -117,7 +118,7 @@ def test_t5_01_preview_calc30_and_cross_section_print_pdf(
             args.extend(["--item", item_id])
         args.extend(["--format", "print", "--out", str(out_dir)])
 
-        proc = ctx.run_cli(args, cwd=repo_root, timeout=180)
+        proc = ctx.run_cli(args, cwd=iso, timeout=180)
         assert proc.returncode == 0, (
             f"preview {items} failed (rc={proc.returncode}):\n{proc.stderr}\n{proc.stdout}"
         )
@@ -435,6 +436,7 @@ def test_t5_06_cli_nested_out_duplicate_items_and_data_validation_boundaries(
 ) -> None:
     """T5-06 (F3 x F2 / D4a): 중첩 --out, 중복 --item 정규화, 정답/오프셋/성취기준/forms 변조 차단."""
     ctx.ensure_cli_available(repo_root)
+    iso_cli = ctx.create_isolated_repo(tmp_path, "iso_t5_06_cli")
 
     deep_report = tmp_path / "deep" / "nested" / "verify" / "report.json"
     p_dup = ctx.run_cli(
@@ -449,7 +451,7 @@ def test_t5_06_cli_nested_out_duplicate_items_and_data_validation_boundaries(
             "--output",
             str(deep_report),
         ],
-        cwd=repo_root,
+        cwd=iso_cli,
     )
     assert p_dup.returncode == 0, p_dup.stderr
     assert deep_report.is_file()
@@ -472,7 +474,7 @@ def test_t5_06_cli_nested_out_duplicate_items_and_data_validation_boundaries(
             "--out",
             str(deep_web),
         ],
-        cwd=repo_root,
+        cwd=iso_cli,
     )
     assert p_web.returncode == 0, p_web.stderr
     assert (deep_web / "site" / "2027" / "COM-09" / "index.html").is_file()
@@ -853,8 +855,9 @@ def test_t5_12_github_workflows_cli_flags_and_artifact_paths_parity(
     pages_txt = (repo_root / ".github" / "workflows" / "pages.yml").read_text(encoding="utf-8")
     release_txt = (repo_root / ".github" / "workflows" / "release.yml").read_text(encoding="utf-8")
 
+    iso = ctx.create_isolated_repo(tmp_path, "iso_t5_12")
     web_out = tmp_path / "t5_12_dist"
-    p_web = ctx.run_cli(["build", "--year", "2027", "--format", "web", "--out", str(web_out)], cwd=repo_root)
+    p_web = ctx.run_cli(["build", "--year", "2027", "--format", "web", "--out", str(web_out)], cwd=iso)
     assert p_web.returncode == 0, p_web.stderr
     assert (web_out / "site" / "index.html").is_file()
     assert "path: dist/site" in pages_txt

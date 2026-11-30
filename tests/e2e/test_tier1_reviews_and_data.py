@@ -108,7 +108,9 @@ def test_t1_f1_03_46_unique_agent_evidence(audit_root: Path) -> None:
 @pytest.mark.f1
 @pytest.mark.requires_local_audit
 @pytest.mark.requires_m1_complete
-def test_t1_f1_04_checks_schema_and_status_values(audit_root: Path, repo_root: Path) -> None:
+def test_t1_f1_04_checks_schema_and_status_values(
+    audit_root: Path, repo_root: Path, tmp_path: Path
+) -> None:
     """T1-F1-04: 46개 감사 결과 무결성(문항.json 실존·유효 status·모순 없음) 및 공개저장소 verify 통과."""
     audit_errors = ctx.validate_audit_directory(audit_root)
     assert not audit_errors, f"Audit directory validation failed: {audit_errors[:10]}"
@@ -139,7 +141,8 @@ def test_t1_f1_04_checks_schema_and_status_values(audit_root: Path, repo_root: P
             )
         assert isinstance(res.get("findings"), list), f"{item_id}: findings must be list"
 
-    proc = ctx.run_cli(["verify", "--year", "2027"], cwd=repo_root)
+    iso = ctx.create_isolated_repo(tmp_path, "iso_t1_f1_04")
+    proc = ctx.run_cli(["verify", "--year", "2027"], cwd=iso)
     assert proc.returncode == 0, f"Public repo verify failed: {proc.stderr}\n{proc.stdout}"
 
 

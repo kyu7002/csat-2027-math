@@ -1,81 +1,96 @@
-# 2027학년도 수능 수학 공개판 (`csat-2027-math`)
+# 수능 수학 공개 해설
 
-2027학년도 대학수학능력시험 수학 영역 전 문항(공통 22문항 + 확률과 통계·미적분·기하 각 8문항, 총 46문항)에 대한 **자체 해설·자체 작도 도해·4점 19문항 Lean/SymPy/분수 검증 파이프라인** 및 **학년도 재사용 가능한 빌드 시스템**(정적 웹, A4 2단 인쇄 PDF, 모바일 PDF)을 공개하는 저장소입니다.
+[![CI](https://github.com/kyu7002/csat-2027-math/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/kyu7002/csat-2027-math/actions/workflows/ci.yml)
+[![GitHub Release](https://img.shields.io/github/v/release/kyu7002/csat-2027-math?label=PDF)](https://github.com/kyu7002/csat-2027-math/releases/latest)
+[![MIT License](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 
-> **저작권 및 공개 경계**: 이 저장소는 자체 해설·자체 도해 SVG·수학적 검증 모형 및 빌드 코드만 포함합니다. 평가원 시험지 PDF, 원문 문제 발췌 이미지, 문제 지문 전체 전사(`stem`)는 저장소와 Git 이력에 포함하지 않습니다.
+**2027학년도 수능 수학 46문항의 해설과 4점 19문항의 검증 코드**를 공개합니다. 풀이의 첫 단서부터 별해와 심화 증명까지 문항별로 읽을 수 있습니다. 검증 항목을 열면 Lean이 증명한 명제와 SymPy·Python으로 확인한 계산을 해당 풀이와 함께 볼 수 있습니다.
 
----
+**[2027학년도 해설 읽기](https://kyu7002.github.io/csat-2027-math/2027/)** · [2026학년도 해설](https://kyu7002.github.io/csat-2027-math/2026/) · [인쇄판 PDF](https://github.com/kyu7002/csat-2027-math/releases/latest/download/csat-2027-print.pdf) · [모바일판 PDF](https://github.com/kyu7002/csat-2027-math/releases/latest/download/csat-2027-mobile.pdf)
 
-## 주요 기능
+## 해설 읽기
 
-1. **학년도 설정 분리 (`configs/years/<year>.json`)**
-   - 과목 구성, 배점(74/26), 교육과정 카탈로그, 홀/짝 페이지 오프셋, 공식 출처 링크 정책(`kice_pdfjs_cors` / `external_link_only`), 인쇄 2단 레이아웃 규칙을 학년도 설정 JSON에서 읽습니다.
-   - `2027`뿐만 아니라 `2026` 실제 문항(`COM-04`, `PROB-29`, `GEO-28` 등 전 문항)을 동일 템플릿·CLI로 빌드/미리보기할 수 있습니다.
-2. **단일 정본 기반 멀티 포맷 빌드 (`csat-math build`)**
-   - **A4 2단 인쇄 PDF** (`typst 0.15.1`): 1단 기준원고와 수식 트리·도해·텍스트 1:1 동치성을 바이트 가역적으로 검증하며, 가터(7mm)·꼬리말 침범·외부 링크 화이트리스트·`official_ref` 앵커 순서를 자동 검사합니다.
-   - **모바일 PDF** (`100mm × auto`): 모바일 가독성에 맞춘 단일 단 PDF 및 자동 검증.
-   - **정적 웹 (`dist/site/`)**: 안정된 문항 URL, 기본 풀이, 접힘 별해(`alt-<ID>-<n>`), 문항 직후 심화 증명, 4점 검증 코드 보기/복사/실행 명령, 온디맨드 KICE PDF.js 원문 보기.
-3. **4점 19문항 형식/기호/분수 검증 (`csat-math verify`)**
-   - **Lean 4.19.0 + Mathlib** (`c44e0c8e...`) 9개 4점 관련 모듈 컴파일 및 `#print axioms` 공리 감사 (`sorry`/`admit`/`axiom`/`unsafe` 0건).
-   - **SymPy 1.14.0 파라미터 모형 검증**: 원문 `stem` 전사 없이 `verification/params/2027/<ID>.json`의 수학적 모형 파라미터와 짧은 조건 스니펫을 입력받아 검산.
-   - **검증 범위(`formal_class`) 구분 공개**: `model_to_answer`(10문항)와 `partial`(9문항)의 성립 범위·가정·`formal_gap`을 구분 표시하며, 모든 4점 별해(`alt-<ID>-<n>`)의 주장·범위를 연결합니다.
-   - **선택 번호 vs 수학적 답 분리 비교**: 홀수형·짝수형 정답 번호(`odd`/`even`)와 수학적 답(`exact_math_answer`)을 독립 비교합니다.
-   - **독립 분수 입력 회귀 테스트 (`fraction_checks.py`)**: `COM-10`, `COM-14`에 대한 25건 이상의 TeX 분수 경계/오류 입력 테스트.
-   - **의존성 해시 기반 증분 재판정**: 해설/파라미터/검증 코드 변경 시 영향을 받은 문항만 `stale`로 감지합니다.
+- **웹**에서 과목과 번호를 고르면 첫 단서와 기본 풀이가 나옵니다. 별해는 펼쳐 볼 수 있고, 심화 증명이 있는 문항은 풀이 뒤에 이어서 실었습니다.
+- **2027학년도 문제 보기**는 평가원 공식 PDF에서 해당 문항을 불러옵니다. 공통 7번과 9번처럼 선지 순서가 다른 문항도 홀수형·짝수형을 바꿔 확인할 수 있습니다. 2026학년도 문항은 공식 자료 링크를 제공합니다.
+- **PDF**는 A4 2단 인쇄판과 휴대폰에서 읽기 좋은 1단 모바일판을 제공합니다. 빠른 정답표에서 해당 해설로 이동할 수 있습니다.
 
----
+| 어떤 내용을 볼 수 있나요? | 대표 문항 |
+| --- | --- |
+| 풀이에 필요한 점의 위치를 도해로 따라가기 | [공통 14번 · 로그함수와 평행이동](https://kyu7002.github.io/csat-2027-math/2027/COM-14/) |
+| 손풀이의 경우 분류와 코드의 전수 열거를 대조하기 | [확률과 통계 30번 · 세 시행의 조건부확률](https://kyu7002.github.io/csat-2027-math/2027/PROB-30/) |
+| 기본 풀이 뒤의 심화 증명과 Lean 정리 살펴보기 | [기하 30번 · 교선 원과 정사영](https://kyu7002.github.io/csat-2027-math/2027/GEO-30/) |
 
-## 지원 환경 및 설치
+<a href="https://kyu7002.github.io/csat-2027-math/2027/COM-14/"><img src="assets/diagrams/com14.svg" width="540" alt="공통 14번 풀이 도해. 두 로그함수의 그래프와 교점 P, Q, R을 표시한 그림" /></a>
 
-### 필수 도구
-- **Python 3.13.14** + **`uv`** (`0.11+`)
-- **Typst `0.15.1`** + 한글 글꼴 (`Noto Sans KR`, `Noto Sans CJK KR`, `Noto Serif KR`)
-- *(선택, `--lean` 실행 시)* **Lean `4.19.0`** (`leanprover/lean4:v4.19.0`) + 고정 Mathlib (`c44e0c8ee63ca166450922a373c7409c5d26b00b`)
+## 검증이 확인하는 것
 
-### 설치
-```bash
-# 전체(core + qa + dev + mcp) 동기화
+4점 문항의 **검증 범위**를 펼치면 검증이 출발한 가정, 확인한 결론, 별해에 연결된 정리를 볼 수 있습니다. 화면에서 Lean 정리와 Python 코드를 복사하거나, 발행에 사용한 커밋의 소스로 이동할 수 있습니다.
+
+| 방법 | 확인하는 범위 |
+| --- | --- |
+| **Lean** | **10문항**은 원문 조건을 옮겨 만든 수학적 모형의 가정에서 정답까지 증명합니다. **9문항**은 풀이에 쓰이는 중간 명제나 계산을 확인합니다. 문항마다 모형에 옮기는 과정과 증명 범위를 기록했습니다. |
+| **SymPy·Python** | 문제의 수치를 입력해 식을 다시 계산합니다. 기호 계산, 정확한 유리수 계산, 경우의 수 전수 열거 중 문항에 맞는 방법을 사용합니다. |
+| **입력·결과 검사** | 수학적으로 얻은 값과 홀수형·짝수형의 정답 번호를 구분해 비교합니다. 분수 입력의 경계 사례를 검사하고, 풀이·검증 코드·입력의 변경이 기존 결과에 영향을 주면 해당 문항을 재계산합니다. |
+
+예를 들어 **확률과 통계 30번**에서는 한 시행에서 가능한 20가지 결과를 바탕으로 세 시행의 8,000가지를 전수 열거합니다. 조건에 맞는 2,808가지 중 분자에 해당하는 경우는 432가지이고, 두 수의 비는 `2/13`입니다. 웹 해설에는 경우를 나누는 기준이 있고, 검증 기록에는 코드가 확인한 집계와 가정이 있습니다.
+
+[문항별 검증 기록](verification/results/manifest_2027.json) · [Lean 컴파일·공리 검사 결과](verification/results/lean_receipt_2027.json) · [분수 입력 검사 코드](verification/sympy/fraction_checks.py)
+
+## 내 컴퓨터에서 실행하기
+
+### 문항 한 개 검산
+
+[uv](https://docs.astral.sh/uv/)로 Python **3.13.14**와 의존성을 맞춥니다. 현재 공용 CLI는 검산할 때도 PDF 모듈을 불러오므로 `qa` 그룹을 함께 설치합니다. 저장소 루트에서 실행합니다.
+
+```sh
+uv sync --locked --no-default-groups --group qa
+uv run --locked --no-default-groups --group qa csat-math verify --year 2027 --item PROB-30
+```
+
+전체 4점 문항을 계산하려면 `--item PROB-30`을 빼면 됩니다. 저장된 검증 기록과 비교해 영향받은 문항만 재계산하려면 `--changed-only`를 사용합니다.
+
+### 웹과 PDF 만들기
+
+PDF 생성에는 **Typst 0.15.1**과 **Noto Sans KR·Noto Serif KR** 글꼴이 필요합니다. `uv sync --locked`는 PDF 검수와 웹 테스트에 필요한 Python 패키지도 설치합니다.
+
+```sh
 uv sync --locked
-
-# 또는 순수 BSD/MIT core 수학 검증만 설치 (AGPL/GPL 빌드·QA 도구 제외)
-uv sync --locked --no-default-groups
+uv run --locked csat-math build --year 2027 --format all
+uv run --locked csat-math preview --year 2026 --item COM-04 --format print
 ```
 
----
+전체 출력은 `dist/`, 웹 파일은 `dist/site/`에 생성됩니다. 모바일 화면 테스트는 프로젝트에 고정된 Playwright의 Chromium으로 실행할 수 있습니다.
 
-## 공용 CLI 사용법
-
-```bash
-# 1. 4점 19문항 SymPy + 분수 + 의존성 해시 검증
-uv run csat-math verify --year 2027
-
-# 2. Lean 4.19.0 모듈 컴파일 및 공리 감사까지 포함하여 검증 (WSL/Linux Lean 환경 필요)
-uv run csat-math verify --year 2027 --lean
-
-# 3. 특정 문항만 검증 또는 변경분만 증분 검증
-uv run csat-math verify --year 2027 --item COM-10 --item GEO-30
-uv run csat-math verify --year 2027 --changed-only
-
-# 4. 2027학년도 인쇄 A4 2단 PDF 및 모바일 PDF 빌드 (+ 자동 QA 검증)
-uv run csat-math build --year 2027 --format print
-uv run csat-math build --year 2027 --format mobile
-
-# 5. 2026학년도 실제 문항 미리보기 및 전체 빌드 (학년도 템플릿 재사용 확인)
-uv run csat-math preview --year 2026 --item COM-04 --item PROB-29 --item GEO-28 --format print
-uv run csat-math build --year 2026 --format print
-
-# 6. 읽기 전용 MCP 서버 실행 (stdio)
-uv run csat-math mcp
-
-# 7. 전체 테스트 실행
-uv run pytest
+```sh
+uv run --locked playwright install chromium
+uv run --locked pytest tests/test_web_e2e.py -q
 ```
 
----
+### Lean과 MCP
 
-## 검증 범위 요약 (2027학년도 4점 19문항)
+Lean 검증은 **Lean 4.19.0**과 고정된 **Mathlib 커밋**을 사용합니다. Linux 또는 Windows의 WSL에 Lean 작업 환경을 준비한 뒤 다음 명령을 실행합니다. 환경을 만드는 순서는 [CI의 Lean 검사 작업](.github/workflows/ci.yml#L51)을 참고할 수 있습니다.
 
-- `model_to_answer` (10문항): `COM-09`, `COM-11`, `COM-12`, `COM-13`, `COM-20`, `COM-22`, `PROB-28`, `PROB-29`, `PROB-30`, `CALC-29`
-- `partial` (9문항): `COM-10`, `COM-14`, `COM-15`, `COM-21`, `CALC-28`, `CALC-30`, `GEO-28`, `GEO-29`, `GEO-30`
+```sh
+uv run --locked csat-math verify --year 2027 --lean --lean-installation /opt/csat2027-lean
+```
 
-상세 매니페스트는 `verification/results/manifest_2027.json`, Lean 공리 감사 증빙은 `verification/results/lean_receipt_2027.json`에서 확인할 수 있습니다. 자세한 의존성 및 라이선스 고지는 `NOTICE.md`를 참고하십시오.
+`uv run --locked csat-math mcp`로 로컬 읽기 전용 MCP 서버를 실행할 수 있습니다. 문항 목록, 해설과 별해, 검증 범위를 조회하는 데 사용합니다. 전체 의존성은 [버전 고지](NOTICE.md)와 [잠금 파일](uv.lock)에 기록돼 있습니다.
+
+## 프로젝트 구성
+
+웹과 두 종류의 PDF는 **학년도별 해설 데이터**에서 생성합니다. 별해를 추가할 때는 해당 별해가 사용하는 주장과 검증 근거를 연결합니다. 다른 학년도를 추가할 때는 시험의 과목 구성, 배점, 문항 번호와 공식 자료를 학년도 설정에 적습니다. 2026학년도와 2027학년도는 같은 생성기와 템플릿을 사용합니다.
+
+| 위치 | 들어 있는 내용 |
+| --- | --- |
+| [`configs/years/`](configs/years) · [`data/years/`](data/years) | 학년도 설정, 정답, 해설, 별해, 심화 증명 |
+| [`assets/diagrams/`](assets/diagrams) · [`templates/`](templates) | 직접 그린 풀이 도해와 웹·Typst 템플릿 |
+| [`verification/`](verification) | 문항별 검증 입력값, Lean 증명, Python 검산, 실행 결과 |
+| [`src/csat_math/`](src/csat_math) · [`tests/`](tests) | 실행 명령, 출력 생성기, MCP, 시험 코드 |
+
+## 기여하기
+
+더 짧은 풀이, 보완할 조건, 읽기 어려운 도해를 발견했다면 [GitHub Issues](https://github.com/kyu7002/csat-2027-math/issues/new)에 남겨 주세요. **학년도와 문항 번호, 바꾸려는 단계, 이유**를 함께 적어 주시면 대조하기 쉽습니다. 별해를 제안할 때는 첫 발상과 기존 풀이에서 줄어드는 계산을 알려 주세요. 저장소에서 문항을 검토하거나 고치는 절차는 [문항 편집 스킬](SKILL.md)에 정리했습니다.
+
+## 출처와 라이선스
+
+프로젝트의 자체 해설·도해와 코드는 [MIT License](LICENSE)를 따릅니다. 시험지 저작권은 한국교육과정평가원에 있습니다. 공식 문제지는 평가원 서버의 PDF를 통해 열람합니다. 외부 자료 출처와 라이브러리·글꼴의 이용 조건은 [NOTICE](NOTICE.md)에 정리했습니다.

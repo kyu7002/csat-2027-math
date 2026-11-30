@@ -24,7 +24,7 @@
 | dev | `pytest` | `9.2.0` | MIT | 단위/통합 테스트 러너 |
 | dev | `playwright` | `1.65.2` | Apache-2.0 | 정적 웹 및 원격 PDF.js E2E 테스트 |
 
-> **순수 허용형 라이선스 검증 환경만 설치하려면**: `uv sync --locked --no-default-groups`를 사용하면 `pymupdf`(AGPL-3.0)와 `pypandoc-binary`(번들 Pandoc GPL-2.0) 없이 핵심 SymPy 검증만 실행할 수 있습니다.
+> `uv sync --locked --no-default-groups`는 핵심 의존성만 설치합니다. 현재 `csat-math` 명령은 PDF 모듈도 불러오므로, 문항 검산 명령을 실행하려면 `--group qa`를 함께 지정하세요.
 
 ---
 

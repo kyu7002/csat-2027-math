@@ -74,10 +74,11 @@ def test_t1_f3_02_year_configs_2027_and_2026_schema_complete(repo_root: Path) ->
 @pytest.mark.f3
 def test_t1_f3_03_cli_verify_2027_full_pass(repo_root: Path, tmp_path: Path) -> None:
     """T1-F3-03: csat-math verify --year 2027 --output 실행 및 46문항/4점 19문항 통과."""
+    iso = ctx.create_isolated_repo(tmp_path, "iso_t1_f3_03")
     out_json = tmp_path / "verify_2027.json"
     proc = ctx.run_cli(
         ["verify", "--year", "2027", "--output", str(out_json)],
-        cwd=repo_root,
+        cwd=iso,
     )
     assert proc.returncode == 0, f"verify failed: {proc.stderr}\n{proc.stdout}"
     assert out_json.is_file(), "verify did not write --output JSON"
@@ -93,10 +94,11 @@ def test_t1_f3_03_cli_verify_2027_full_pass(repo_root: Path, tmp_path: Path) -> 
 @pytest.mark.f3
 def test_t1_f3_04_cli_preview_com09_web(repo_root: Path, tmp_path: Path) -> None:
     """T1-F3-04: csat-math preview --year 2027 --item COM-09 --format web 미리보기 생성."""
+    iso = ctx.create_isolated_repo(tmp_path, "iso_t1_f3_04")
     out_dir = tmp_path / "prev_com09"
     proc = ctx.run_cli(
         ["preview", "--year", "2027", "--item", "COM-09", "--format", "web", "--out", str(out_dir)],
-        cwd=repo_root,
+        cwd=iso,
     )
     assert proc.returncode == 0, f"preview failed: {proc.stderr}\n{proc.stdout}"
     html_files = list(out_dir.rglob("*.html"))
@@ -111,6 +113,7 @@ def test_t1_f3_04_cli_preview_com09_web(repo_root: Path, tmp_path: Path) -> None
 def test_t1_f3_05_cli_build_2027_all_formats(repo_root: Path, tmp_path: Path) -> None:
     """T1-F3-05: csat-math build --year 2027 --format all 일괄 빌드 및 3종 산출물 생성."""
     ctx.check_typst_available()
+    iso = ctx.create_isolated_repo(tmp_path, "iso_t1_f3_05")
     out_dir = tmp_path / "dist27"
     proc = ctx.run_cli(
         [
@@ -124,7 +127,7 @@ def test_t1_f3_05_cli_build_2027_all_formats(repo_root: Path, tmp_path: Path) ->
             "--out",
             str(out_dir),
         ],
-        cwd=repo_root,
+        cwd=iso,
         timeout=300,
     )
     assert proc.returncode == 0, f"build all failed: {proc.stderr}\n{proc.stdout}"
@@ -181,10 +184,11 @@ def test_t1_f4_01_2026_config_separation_and_external_link_mode(repo_root: Path)
 def test_t1_f4_02_2026_geo28_print_pdf_preview(repo_root: Path, tmp_path: Path) -> None:
     """T1-F4-02: 2026 GEO-28 인쇄 PDF 미리보기 및 '2026학년도' 표기·#official-ref 링크 확인."""
     ctx.check_typst_available()
+    iso = ctx.create_isolated_repo(tmp_path, "iso_t1_f4_02")
     out_dir = tmp_path / "p26_geo28"
     proc = ctx.run_cli(
         ["preview", "--year", "2026", "--item", "GEO-28", "--format", "print", "--out", str(out_dir)],
-        cwd=repo_root,
+        cwd=iso,
     )
     assert proc.returncode == 0, f"2026 GEO-28 preview failed: {proc.stderr}\n{proc.stdout}"
     pdfs = list(out_dir.rglob("*.pdf"))
@@ -205,10 +209,11 @@ def test_t1_f4_02_2026_geo28_print_pdf_preview(repo_root: Path, tmp_path: Path) 
 @pytest.mark.f4
 def test_t1_f4_03_2026_prob29_short_answer_web_preview(repo_root: Path, tmp_path: Path) -> None:
     """T1-F4-03: 2026 PROB-29 단답형(정답 977) 웹 미리보기 생성."""
+    iso = ctx.create_isolated_repo(tmp_path, "iso_t1_f4_03")
     out_dir = tmp_path / "w26_prob29"
     proc = ctx.run_cli(
         ["preview", "--year", "2026", "--item", "PROB-29", "--format", "web", "--out", str(out_dir)],
-        cwd=repo_root,
+        cwd=iso,
     )
     assert proc.returncode == 0, f"2026 PROB-29 web preview failed: {proc.stderr}\n{proc.stdout}"
     html_files = list(out_dir.rglob("*.html"))
@@ -224,10 +229,11 @@ def test_t1_f4_03_2026_prob29_short_answer_web_preview(repo_root: Path, tmp_path
 def test_t1_f4_04_2026_com04_mobile_pdf_preview(repo_root: Path, tmp_path: Path) -> None:
     """T1-F4-04: 2026 COM-04 모바일 PDF 미리보기(폭 100mm, 정답 ③) 확인."""
     ctx.check_typst_available()
+    iso = ctx.create_isolated_repo(tmp_path, "iso_t1_f4_04")
     out_dir = tmp_path / "m26_com04"
     proc = ctx.run_cli(
         ["preview", "--year", "2026", "--item", "COM-04", "--format", "mobile", "--out", str(out_dir)],
-        cwd=repo_root,
+        cwd=iso,
     )
     assert proc.returncode == 0, f"2026 COM-04 mobile preview failed: {proc.stderr}\n{proc.stdout}"
     pdfs = list(out_dir.rglob("*.pdf"))
@@ -250,10 +256,11 @@ def test_t1_f4_04_2026_com04_mobile_pdf_preview(repo_root: Path, tmp_path: Path)
 def test_t1_f4_05_2026_full_46_build_all_formats(repo_root: Path, tmp_path: Path) -> None:
     """T1-F4-05: 2026 전체 46문항 웹+PDF 빌드 및 홀/짝 차이('공통 7번과 8번') 동적 안내."""
     ctx.check_typst_available()
+    iso = ctx.create_isolated_repo(tmp_path, "iso_t1_f4_05")
     out_dir = tmp_path / "dist26"
     proc = ctx.run_cli(
         ["build", "--year", "2026", "--format", "all", "--out", str(out_dir)],
-        cwd=repo_root,
+        cwd=iso,
         timeout=300,
     )
     assert proc.returncode == 0, f"2026 build all failed: {proc.stderr}\n{proc.stdout}"

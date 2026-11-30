@@ -80,16 +80,17 @@ def test_t1_f5_02_formal_class_10_vs_9_and_assumptions(repo_root: Path) -> None:
 @pytest.mark.f5
 def test_t1_f5_03_19_sympy_and_choice_vs_math_answer(repo_root: Path, tmp_path: Path) -> None:
     """T1-F5-03: csat-math verify 실행으로 19문항 SymPy 수학답과 홀/짝 선택 번호 분리 일치 검증."""
+    iso = ctx.create_isolated_repo(tmp_path, "iso_t1_f5_03")
     out_json = tmp_path / "verify_sympy.json"
-    proc = ctx.run_cli(["verify", "--year", "2027", "--output", str(out_json)], cwd=repo_root)
+    proc = ctx.run_cli(["verify", "--year", "2027", "--output", str(out_json)], cwd=iso)
     assert proc.returncode == 0, f"verify failed: {proc.stderr}\n{proc.stdout}"
     data_2027 = json.loads(
-        ctx.require_repo_artifact("data/years/2027.json", repo_root).read_text(encoding="utf-8")
+        ctx.require_repo_artifact("data/years/2027.json", iso).read_text(encoding="utf-8")
     )
     by_key = {it["id"].removeprefix("CSAT-2027-MATH-"): it for it in data_2027["items"]}
 
     manifest = json.loads(
-        ctx.require_repo_artifact("verification/results/manifest_2027.json", repo_root).read_text(
+        ctx.require_repo_artifact("verification/results/manifest_2027.json", iso).read_text(
             encoding="utf-8"
         )
     )
@@ -196,7 +197,7 @@ def test_t1_f5_05_16_4pt_alternatives_claims_and_theorem_links(repo_root: Path) 
 @pytest.mark.tier1
 @pytest.mark.f5
 @pytest.mark.requires_lean
-def test_t1_f5_06_lean_9_modules_and_axiom_audit(repo_root: Path) -> None:
+def test_t1_f5_06_lean_9_modules_and_axiom_audit(repo_root: Path, tmp_path: Path) -> None:
     """T1-F5-06: Lean 4.19.0 9개 모듈·Mathlib 고정·공리 감사(ofReduceBool PROB-28/30만 허용)."""
     lean_dir = ctx.require_repo_artifact("verification/lean", repo_root)
     toolchain = ctx.require_repo_artifact("verification/lean/lean-toolchain", repo_root).read_text(
@@ -252,9 +253,11 @@ def test_t1_f5_06_lean_9_modules_and_axiom_audit(repo_root: Path) -> None:
     _audit_receipt(receipt_path)
 
     ctx.check_wsl_lean_available()
-    proc = ctx.run_cli(["verify", "--year", "2027", "--lean"], cwd=repo_root, timeout=720)
+    iso = ctx.create_isolated_repo(tmp_path, "iso_t1_f5_06")
+    proc = ctx.run_cli(["verify", "--year", "2027", "--lean"], cwd=iso, timeout=720)
     assert proc.returncode == 0, f"Lean verify failed: {proc.stderr}\n{proc.stdout}"
-    _audit_receipt(receipt_path)
+    iso_receipt_path = ctx.require_repo_artifact("verification/results/lean_receipt_2027.json", iso)
+    _audit_receipt(iso_receipt_path)
 
 
 @pytest.mark.tier1
@@ -830,21 +833,31 @@ def test_t1_f9_05_opaque_box_no_csat_math_imports(repo_root: Path) -> None:
 @pytest.mark.tier1
 @pytest.mark.f10
 def test_t1_f10_01_readme_env_versions_repro_cmds_and_scope(repo_root: Path) -> None:
-    """T1-F10-01: README.md 내 환경 버전, 재현 명령, model_to_answer/partial 구분 문서화."""
+    """T1-F10-01: README.md·NOTICE.md·manifest 내 환경 버전, 재현 명령, 10/9문항 검증 범위 문서화."""
     readme = ctx.require_repo_artifact("README.md", repo_root).read_text(encoding="utf-8")
     for token in (
         "3.13.14",
         "uv",
         "4.19.0",
-        "c44e0c8e",
         "0.15.1",
         "verify",
         "preview",
         "build",
-        "model_to_answer",
-        "partial",
+        "10문항",
+        "9문항",
+        "NOTICE.md",
+        "manifest_2027.json",
     ):
         assert token in readme, f"README.md missing required token: {token}"
+
+    notice = ctx.require_repo_artifact("NOTICE.md", repo_root).read_text(encoding="utf-8")
+    assert "c44e0c8e" in notice, "NOTICE.md missing Mathlib pinned commit c44e0c8e"
+
+    manifest_txt = ctx.require_repo_artifact(
+        "verification/results/manifest_2027.json", repo_root
+    ).read_text(encoding="utf-8")
+    for formal_cls in ("model_to_answer", "partial"):
+        assert formal_cls in manifest_txt, f"manifest_2027.json missing formal_class {formal_cls!r}"
 
 
 @pytest.mark.tier1

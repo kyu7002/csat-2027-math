@@ -1182,7 +1182,6 @@ def build_pdfs(
 
     results: dict[str, Any] = {}
     stage_parent = base / "build"
-    created_parent = not stage_parent.exists()
     stage_parent.mkdir(parents=True, exist_ok=True)
     stage: Path | None = None
     try:
@@ -1221,6 +1220,5 @@ def build_pdfs(
     finally:
         if stage is not None and stage.exists():
             _rmtree_with_retry(stage)
-        if created_parent:
-            _rmdir_if_empty_with_retry(stage_parent)
+        _rmdir_if_empty_with_retry(stage_parent)
     return results

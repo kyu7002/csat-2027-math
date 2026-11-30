@@ -190,16 +190,17 @@ def test_mobile_and_desktop_katex_and_no_horizontal_overflow(built_site_url: tup
         "/2027/GEO-30/index.html",
         "/2026/GEO-28/index.html",
     ]
-    viewports = [
-        ("mobile", {"width": 390, "height": 844}),
-        ("desktop", {"width": 1280, "height": 800}),
-    ]
-
     with sync_playwright() as p:
+        mobile = p.devices["Pixel 7"]
+        profiles = [
+            ("narrow-mobile", {**mobile, "viewport": {"width": 320, "height": 720}}),
+            ("pixel-7", mobile),
+            ("desktop", {"viewport": {"width": 1280, "height": 800}}),
+        ]
         browser = p.chromium.launch(headless=True)
         try:
-            for label, vp in viewports:
-                context = browser.new_context(viewport=vp)
+            for label, options in profiles:
+                context = browser.new_context(**options)
                 page = context.new_page()
                 console_errors: list[str] = []
                 page.on("pageerror", lambda err: console_errors.append(str(err)))

@@ -335,6 +335,7 @@ def test_t2_f3_04_malformed_year_config_9999_rejected(repo_root: Path, tmp_path:
 @pytest.mark.f3
 def test_t2_f3_05_multiple_item_flags_scope_filtering(repo_root: Path, tmp_path: Path) -> None:
     """T2-F3-05: 복수 --item 지정(COM-09, CALC-30) 시 해당 2문항만 검증 리포트 포함."""
+    iso = ctx.create_isolated_repo(tmp_path, "iso_t2_f3_05")
     out_json = tmp_path / "multi_item.json"
     proc = ctx.run_cli(
         [
@@ -348,7 +349,7 @@ def test_t2_f3_05_multiple_item_flags_scope_filtering(repo_root: Path, tmp_path:
             "--output",
             str(out_json),
         ],
-        cwd=repo_root,
+        cwd=iso,
     )
     assert proc.returncode == 0, f"multi-item verify failed: {proc.stderr}\n{proc.stdout}"
     report = json.loads(out_json.read_text(encoding="utf-8"))
@@ -367,14 +368,15 @@ def test_t2_f3_05_multiple_item_flags_scope_filtering(repo_root: Path, tmp_path:
 @pytest.mark.f4
 def test_t2_f4_01_2026_comparison_null_no_typeerror(repo_root: Path, tmp_path: Path) -> None:
     """T2-F4-01: 2026 전 문항 comparison=null 상태에서 TypeError 없이 웹 빌드."""
+    iso = ctx.create_isolated_repo(tmp_path, "iso_t2_f4_01")
     data_2026 = json.loads(
-        ctx.require_repo_artifact("data/years/2026.json", repo_root).read_text(encoding="utf-8")
+        ctx.require_repo_artifact("data/years/2026.json", iso).read_text(encoding="utf-8")
     )
     assert all(it.get("comparison") is None for it in data_2026["items"])
     out_dir = tmp_path / "w26_comp_null"
     proc = ctx.run_cli(
         ["preview", "--year", "2026", "--item", "COM-04", "--format", "web", "--out", str(out_dir)],
-        cwd=repo_root,
+        cwd=iso,
     )
     assert proc.returncode == 0
     assert "TypeError" not in proc.stderr
@@ -388,10 +390,11 @@ def test_t2_f4_02_2026_empty_alternatives_and_null_diagram(
 ) -> None:
     """T2-F4-02: 2026 alternatives=[] & solution_diagram=null 문항 인쇄 PDF/웹 무오류 빌드."""
     ctx.check_typst_available()
+    iso = ctx.create_isolated_repo(tmp_path, "iso_t2_f4_02")
     out_dir = tmp_path / "p26_no_alt"
     proc = ctx.run_cli(
         ["preview", "--year", "2026", "--item", "PROB-29", "--format", "print", "--out", str(out_dir)],
-        cwd=repo_root,
+        cwd=iso,
     )
     assert proc.returncode == 0
     pdfs = list(out_dir.rglob("*.pdf"))
@@ -406,14 +409,15 @@ def test_t2_f4_02_2026_empty_alternatives_and_null_diagram(
 def test_t2_f4_03_2026_missing_crop_key_no_keyerror(repo_root: Path, tmp_path: Path) -> None:
     """T2-F4-03: 2026 forms.odd.crop 키 부재 시 KeyError 없이 #official-ref 생성."""
     ctx.check_typst_available()
+    iso = ctx.create_isolated_repo(tmp_path, "iso_t2_f4_03")
     data_2026 = json.loads(
-        ctx.require_repo_artifact("data/years/2026.json", repo_root).read_text(encoding="utf-8")
+        ctx.require_repo_artifact("data/years/2026.json", iso).read_text(encoding="utf-8")
     )
     assert all("crop" not in it["forms"]["odd"] for it in data_2026["items"])
     out_dir = tmp_path / "p26_nocrop"
     proc = ctx.run_cli(
         ["preview", "--year", "2026", "--item", "COM-07", "--format", "print", "--out", str(out_dir)],
-        cwd=repo_root,
+        cwd=iso,
     )
     assert proc.returncode == 0
     assert "KeyError" not in proc.stderr
@@ -426,10 +430,11 @@ def test_t2_f4_04_2026_external_link_only_zero_pdfjs_requests(
     repo_root: Path, tmp_path: Path
 ) -> None:
     """T2-F4-04: 2026 웹(external_link_only) 열람 시 26DaeSuneung/PDF.js 요청 0건."""
+    iso = ctx.create_isolated_repo(tmp_path, "iso_t2_f4_04")
     out_dir = tmp_path / "dist26_web"
     proc = ctx.run_cli(
         ["build", "--year", "2026", "--format", "web", "--out", str(out_dir)],
-        cwd=repo_root,
+        cwd=iso,
     )
     assert proc.returncode == 0
     site_dir = out_dir / "site"
@@ -450,10 +455,11 @@ def test_t2_f4_05_2026_subset_preview_without_full_46_sum_error(
 ) -> None:
     """T2-F4-05: 2026 단건 preview --item GEO-28 실행 시 전체 46문항 배점 합 검증으로 실패하지 않음."""
     ctx.check_typst_available()
+    iso = ctx.create_isolated_repo(tmp_path, "iso_t2_f4_05")
     out_dir = tmp_path / "p26_subset"
     proc = ctx.run_cli(
         ["preview", "--year", "2026", "--item", "GEO-28", "--format", "print", "--out", str(out_dir)],
-        cwd=repo_root,
+        cwd=iso,
     )
     assert proc.returncode == 0
     pdfs = list(out_dir.rglob("*.pdf"))
@@ -471,10 +477,11 @@ def test_t2_f4_05_2026_subset_preview_without_full_46_sum_error(
 @pytest.mark.f4
 def test_t2_f4_06_2026_dynamic_odd_even_diff_com07_com08(repo_root: Path, tmp_path: Path) -> None:
     """T2-F4-06: 2026 홀/짝 차이 문항 COM-07(⑤/①)·COM-08(①/⑤) 동적 판별('7번과 8번')."""
+    iso = ctx.create_isolated_repo(tmp_path, "iso_t2_f4_06")
     out_dir = tmp_path / "w26_oddeven"
     proc = ctx.run_cli(
         ["build", "--year", "2026", "--format", "web", "--out", str(out_dir)],
-        cwd=repo_root,
+        cwd=iso,
     )
     assert proc.returncode == 0
     index_txt = (out_dir / "site" / "2026" / "index.html").read_text(encoding="utf-8")

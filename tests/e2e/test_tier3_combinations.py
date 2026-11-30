@@ -107,10 +107,11 @@ def test_t3_03_cli_build_allowlist_and_workflows_alignment(
     assert "csat-math build" in release_txt
     assert "SHA256SUMS" in release_txt
 
+    iso = ctx.create_isolated_repo(tmp_path, "iso_t3_03")
     out_dir = tmp_path / "dist_t3_03"
     proc = ctx.run_cli(
         ["build", "--year", "2027", "--format", "all", "--out", str(out_dir)],
-        cwd=repo_root,
+        cwd=iso,
         timeout=300,
     )
     assert proc.returncode == 0
@@ -128,10 +129,11 @@ def test_t3_03_cli_build_allowlist_and_workflows_alignment(
 def test_t3_04_2026_config_cli_typst_web_integration(repo_root: Path, tmp_path: Path) -> None:
     """T3-04 (F3 x F4 x F6 x F7): 2026 빌드 -> external_link_only 웹 동작 & ebsi PDF 링크 일치."""
     ctx.check_typst_available()
+    iso = ctx.create_isolated_repo(tmp_path, "iso_t3_04")
     out_dir = tmp_path / "dist_t3_04"
     proc = ctx.run_cli(
         ["build", "--year", "2026", "--format", "all", "--out", str(out_dir)],
-        cwd=repo_root,
+        cwd=iso,
         timeout=300,
     )
     assert proc.returncode == 0
@@ -198,7 +200,7 @@ def test_t3_05_mcp_scope_manifest_and_web_badge_alignment(repo_root: Path) -> No
 @pytest.mark.requires_local_audit
 @pytest.mark.requires_m1_complete
 def test_t3_06_46_review_packets_and_public_2027_data_consistency(
-    audit_root: Path, repo_root: Path
+    audit_root: Path, repo_root: Path, tmp_path: Path
 ) -> None:
     """T3-06 (F1 x F2): 46개 검수 패킷(46:46 해시·문항.json 실존)과 공개 정본 2027.json·verify 일관성."""
     errors = ctx.validate_audit_directory(audit_root)
@@ -214,7 +216,8 @@ def test_t3_06_46_review_packets_and_public_2027_data_consistency(
         assert "stem" not in it
         assert int(it["forms"]["odd"]["official_answer"]) == ref.ITEMS_2027[key]["odd"]
         assert int(it["forms"]["even"]["official_answer"]) == ref.ITEMS_2027[key]["even"]
-    proc = ctx.run_cli(["verify", "--year", "2027"], cwd=repo_root)
+    iso = ctx.create_isolated_repo(tmp_path, "iso_t3_06")
+    proc = ctx.run_cli(["verify", "--year", "2027"], cwd=iso)
     assert proc.returncode == 0, f"Public verify failed: {proc.stderr}\n{proc.stdout}"
 
 
@@ -226,10 +229,11 @@ def test_t3_07_manifest_alt_ids_code_commit_sha_and_web_panel(
     repo_root: Path, tmp_path: Path
 ) -> None:
     """T3-07 (F5 x F7): --commit-sha 주입 빌드 후 웹에 별해 정리·평문코드·커밋링크 일치."""
+    iso = ctx.create_isolated_repo(tmp_path, "iso_t3_07")
     out_dir = tmp_path / "dist_sha"
     proc = ctx.run_cli(
         ["build", "--year", "2027", "--format", "web", "--commit-sha", "abc1234", "--out", str(out_dir)],
-        cwd=repo_root,
+        cwd=iso,
     )
     assert proc.returncode == 0
     with ctx.serve_static_dir(out_dir / "site") as base_url:
@@ -298,10 +302,11 @@ def test_t3_09_skill_md_cli_and_mcp_interface_parity(repo_root: Path) -> None:
 @pytest.mark.f5
 def test_t3_10_2026_vs_2027_cli_verify_branching(repo_root: Path, tmp_path: Path) -> None:
     """T3-10 (F4 x F5): verification.enabled 분기에 따라 2026/2027 verify 모두 정상 동작."""
+    iso = ctx.create_isolated_repo(tmp_path, "iso_t3_10")
     out26 = tmp_path / "v26.json"
     out27 = tmp_path / "v27.json"
-    p26 = ctx.run_cli(["verify", "--year", "2026", "--output", str(out26)], cwd=repo_root)
-    p27 = ctx.run_cli(["verify", "--year", "2027", "--output", str(out27)], cwd=repo_root)
+    p26 = ctx.run_cli(["verify", "--year", "2026", "--output", str(out26)], cwd=iso)
+    p27 = ctx.run_cli(["verify", "--year", "2027", "--output", str(out27)], cwd=iso)
     assert p26.returncode == 0, p26.stderr
     assert p27.returncode == 0, p27.stderr
     r26 = json.loads(out26.read_text(encoding="utf-8"))

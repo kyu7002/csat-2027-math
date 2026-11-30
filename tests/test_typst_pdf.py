@@ -115,3 +115,45 @@ def test_2027_calc30_and_cross_section_preview_print_qa(tmp_path: Path) -> None:
         assert qa["items"] == expected_items
         assert qa["official_refs"] == expected_items
         assert len(qa["proof_pages"]) == expected_proofs
+
+
+def test_build_pdfs_removes_empty_preexisting_build_dir(tmp_path: Path) -> None:
+    """build/ 디렉터리가 사전에 빈 상태로 존재해도 빌드 종료 시 깔끔히 제거되고, 비공백 파일은 보존된다."""
+    base = repo_root()
+    iso = tmp_path / "iso_empty_build"
+    iso.mkdir()
+    (iso / "pyproject.toml").write_text((base / "pyproject.toml").read_text(encoding="utf-8"), encoding="utf-8")
+    for rel in ("configs", "data", "assets", "templates"):
+        shutil.copytree(base / rel, iso / rel)
+
+    cfg27 = load_year_config(2027, iso)
+    d27 = load_year_data(2027, iso)
+
+    build_dir = iso / "build"
+    build_dir.mkdir()
+    res1 = build_pdfs(
+        cfg27,
+        d27,
+        tmp_path / "out_empty",
+        fmt="mobile",
+        item_ids=["COM-09"],
+        root=iso,
+        verify=False,
+    )
+    assert Path(res1["mobile"]["pdf"]).is_file()
+    assert not build_dir.exists(), "사전 존재한 빈 build/ 디렉터리가 제거되지 않음"
+
+    build_dir.mkdir()
+    keep_file = build_dir / "keep.txt"
+    keep_file.write_text("preserve", encoding="utf-8")
+    res2 = build_pdfs(
+        cfg27,
+        d27,
+        tmp_path / "out_keep",
+        fmt="mobile",
+        item_ids=["COM-09"],
+        root=iso,
+        verify=False,
+    )
+    assert Path(res2["mobile"]["pdf"]).is_file()
+    assert keep_file.is_file(), "비어 있지 않은 build/ 내 기존 파일이 삭제됨"
