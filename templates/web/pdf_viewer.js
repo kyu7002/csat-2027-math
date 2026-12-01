@@ -268,7 +268,8 @@ export function initPdfViewer(container) {
 
       const wrapWidth = canvasWrap ? canvasWrap.clientWidth : 480;
       const availWidth = Math.max(200, wrapWidth - 16);
-      const cssScale = Math.min(2.0, availWidth / cropWidthPt);
+      const maxCanvasHeight = window.innerWidth >= 960 ? 560 : Number.POSITIVE_INFINITY;
+      const cssScale = Math.min(2.0, availWidth / cropWidthPt, maxCanvasHeight / cropHeightPt);
       const dpr = Math.min(window.devicePixelRatio || 1, 2.5);
       const renderScale = Math.max(1.5, cssScale * dpr);
 
@@ -339,7 +340,7 @@ export function initPdfViewer(container) {
       if (statusEl && statusTextEl) {
         statusEl.hidden = false;
         statusTextEl.textContent =
-          "문제 이미지를 불러오지 못했습니다. 다시 시도하거나 아래 원본 PDF를 열어 주세요.";
+          "문제 이미지를 불러오지 못했습니다. 아래에서 원본 PDF를 열 수 있습니다.";
       }
       if (retryBtn) {
         retryBtn.hidden = false;

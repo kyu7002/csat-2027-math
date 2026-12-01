@@ -122,6 +122,14 @@ function initExternalFormChoiceToggle(container) {
 async function initViewerIfPresent() {
   const viewerEl = document.querySelector(".pdf-viewer-card");
   if (!viewerEl) return;
+  if (typeof ResizeObserver === "function") {
+    const fitViewer = () => {
+      const offset = Number.parseFloat(getComputedStyle(viewerEl).scrollMarginBlockStart);
+      viewerEl.classList.toggle("fits-viewport", viewerEl.offsetHeight + offset + 12 <= window.innerHeight);
+    };
+    new ResizeObserver(fitViewer).observe(viewerEl);
+    window.addEventListener("resize", fitViewer);
+  }
   if (viewerEl.querySelector("script.viewer-config")) {
     const mod = await import("./pdf_viewer.js");
     if (typeof mod.initPdfViewer === "function") {
@@ -132,11 +140,158 @@ async function initViewerIfPresent() {
   }
 }
 
+function openDetailsForElement(targetEl) {
+  if (!targetEl) return;
+  if (targetEl.tagName === "DETAILS") {
+    targetEl.open = true;
+  }
+  let ancestor = targetEl.parentElement ? targetEl.parentElement.closest("details") : null;
+  while (ancestor) {
+    ancestor.open = true;
+    ancestor = ancestor.parentElement ? ancestor.parentElement.closest("details") : null;
+  }
+}
+
+function highlightAltClaimRow(altId) {
+  const prev = document.querySelectorAll("tr.is-highlighted-row");
+  for (const row of prev) {
+    row.classList.remove("is-highlighted-row");
+  }
+  if (!altId) return;
+  const rows = document.querySelectorAll("tr[data-alt-claim-row]");
+  const targetRow = Array.from(rows).find((row) => row.dataset.altClaimRow === altId);
+  if (!targetRow) return;
+  targetRow.classList.add("is-highlighted-row");
+  window.requestAnimationFrame(() => {
+    targetRow.scrollIntoView({ block: "center" });
+  });
+}
+
+function initOutlineAndAnchorReveal() {
+  const outline = document.querySelector(".item-outline");
+  if (!outline) return;
+  const links = Array.from(outline.querySelectorAll('a[href^="#"]'));
+  const entries = links
+    .map((link) => {
+      const id = (link.getAttribute("href") || "").slice(1);
+      const target = id ? document.getElementById(id) : null;
+      return target ? { id, link, target } : null;
+    })
+    .filter(Boolean);
+
+  let activeId = "";
+  let rafId = 0;
+
+  function setActive(id) {
+    if (!id || id === activeId) return;
+    activeId = id;
+    for (const entry of entries) {
+      const isMatch = entry.id === id;
+      entry.link.classList.toggle("is-current", isMatch);
+      if (isMatch) {
+        entry.link.setAttribute("aria-current", "location");
+      } else {
+        entry.link.removeAttribute("aria-current");
+      }
+    }
+  }
+
+  function updateOutlineState() {
+    rafId = 0;
+    if (!entries.length) return;
+
+    const outlineRect = outline.getBoundingClientRect();
+    outline.classList.toggle("is-stuck", outlineRect.top <= 1 && window.scrollY > 40);
+
+    const readingLine = outlineRect.bottom + 24;
+    const isWide = window.innerWidth >= 960;
+    const nearBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 24;
+
+    if (nearBottom) {
+      const lastEntry = entries[entries.length - 1];
+      if (lastEntry && lastEntry.target.getBoundingClientRect().top < window.innerHeight) {
+        setActive(lastEntry.id);
+        return;
+      }
+    }
+
+    let current = entries[0].id;
+    for (const entry of entries) {
+      // 데스크톱 2열에서는 sticky 문제 영역이 아래 섹션의 활성 표시를 가리지 않도록 본문 흐름 기준으로 판정
+      const measureEl =
+        isWide && entry.id === "problem"
+          ? entry.target.closest(".viewer-column") || entry.target
+          : entry.target;
+      if (measureEl.getBoundingClientRect().top <= readingLine) {
+        current = entry.id;
+      }
+    }
+    if (isWide && current === "problem" && window.scrollY < 40) {
+      const sol = entries.find((e) => e.id === "solution");
+      if (sol) current = sol.id;
+    }
+    setActive(current);
+  }
+
+  function scheduleUpdate() {
+    if (!rafId) {
+      rafId = window.requestAnimationFrame(updateOutlineState);
+    }
+  }
+
+  if (entries.length) {
+    window.addEventListener("scroll", scheduleUpdate, { passive: true });
+    window.addEventListener("resize", scheduleUpdate, { passive: true });
+    updateOutlineState();
+  }
+
+  document.addEventListener("click", (event) => {
+    const modified = event.ctrlKey || event.metaKey || event.shiftKey || event.altKey;
+    if (event.defaultPrevented || event.button !== 0 || modified) return;
+    const anchor = event.target.closest('a[href^="#"]');
+    if (!anchor) return;
+    const targetId = (anchor.getAttribute("href") || "").slice(1);
+    if (!targetId) return;
+    const targetEl = document.getElementById(targetId);
+    if (!targetEl) return;
+
+    openDetailsForElement(targetEl);
+    if (entries.some((e) => e.id === targetId)) {
+      setActive(targetId);
+    }
+
+    const altClaimId = anchor.getAttribute("data-target-alt-claim");
+    if (altClaimId) {
+      highlightAltClaimRow(altClaimId);
+    }
+  });
+
+  function revealFromHash() {
+    let hashId = window.location.hash.slice(1);
+    if (!hashId) return;
+    try {
+      hashId = decodeURIComponent(hashId);
+    } catch {
+      // Keep the literal segment if the URL contains an invalid percent escape.
+    }
+    const targetEl = document.getElementById(hashId);
+    if (!targetEl) return;
+    openDetailsForElement(targetEl);
+    if (entries.some((e) => e.id === hashId)) {
+      setActive(hashId);
+    }
+  }
+
+  window.addEventListener("hashchange", revealFromHash);
+  revealFromHash();
+}
+
 function bootstrap() {
   renderMath();
   initCopyButtons();
   initCodeTabs();
   initViewerIfPresent();
+  initOutlineAndAnchorReveal();
 }
 
 if (document.readyState === "loading") {

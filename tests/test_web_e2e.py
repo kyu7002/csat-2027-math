@@ -191,6 +191,8 @@ def test_auto_render_cache_odd_even_choices_and_large_figure(built_site_url: tup
                 assert odd_choice_info["form"] == "odd"
                 assert odd_choice_info["height"] <= 2
                 assert odd_choice_info["text"].index(first_odd) < odd_choice_info["text"].index(first_even)
+                assert "정답" not in page.locator("#problem").inner_text()
+                assert "홀수형 정답" in page.locator("[data-active-form-answer]").inner_text()
 
                 # 짝수형 전환 시 페이지·캔버스 픽셀·선지 순서·보조 링크가 함께 바뀜
                 page.locator('[data-form-btn="even"]').click()
@@ -248,6 +250,9 @@ def test_auto_render_cache_odd_even_choices_and_large_figure(built_site_url: tup
             assert geo_fit["fitsWrapWidth"] is True
             assert 1.25 <= geo_fit["aspectRatio"] <= 1.55
             assert geo_fit["bottomVisibleInDoc"] is True
+            page.set_viewport_size({"width": 1280, "height": 500})
+            page.wait_for_function("getComputedStyle(document.querySelector('#problem')).position !== 'sticky'")
+            page.set_viewport_size({"width": 1280, "height": 800})
 
             # 3. 2026학년도 COM-07, COM-08: EBSi 공식 홀/짝 분리 PDF 자동 렌더 및 선택지 전환 검증
             for idx26, (item26, f_odd, f_even) in enumerate(
@@ -456,6 +461,25 @@ def test_mobile_320_390_412_1440_reflow_a11y_and_github_links(built_site_url: tu
                         assert metrics["katexCount"] > 0, f"KaTeX did not render on {path}"
                     assert metrics["katexErrors"] == 0, f"KaTeX parse error on {path}: {metrics}"
                     assert metrics["brokenImages"] == 0, f"Broken diagram image on {path}: {metrics}"
+
+                    if path == "/2027/CALC-30/":
+                        outline = page.get_by_role("navigation", name="이 페이지에서")
+                        assert outline.get_by_role("link").all_text_contents() == [
+                            "문제", "기본 풀이", "별해", "심화 증명", "검증",
+                        ]
+                        outline.get_by_role("link", name="심화 증명").click()
+                        assert page.url.endswith("#proof")
+                        assert outline.get_by_role("link", name="심화 증명").get_attribute("aria-current") == "location"
+                        outline_box = outline.bounding_box()
+                        outline_bottom = outline_box["y"] + outline_box["height"]
+                        heading_top = page.locator("#proof h2").bounding_box()["y"]
+                        assert heading_top >= outline_bottom, (label, heading_top, outline_bottom)
+                        outline.get_by_role("link", name="검증").click()
+                        verification = page.get_by_test_id("verification-panel")
+                        assert verification.get_attribute("open") is not None
+                        command = verification.locator(".cmd-code")
+                        assert command.locator("span").last.inner_text() == "CALC-30"
+                        assert command.evaluate("(el) => el.scrollWidth <= el.clientWidth")
 
                     if path == "/" and vw <= 412:
                         home_top = page.evaluate(
@@ -785,6 +809,11 @@ def test_four_point_verification_copy_buttons_and_commit_links(
                 }"""
             )
             assert order_ok is True
+            if manifest_file.is_file():
+                alt_det.get_by_role("link", name="별해의 검증 범위 보기").click()
+                claim_row = page_calc30.locator("tr.is-highlighted-row")
+                assert claim_row.get_attribute("data-alt-claim-row") == "alt-CALC-30-1"
+                assert claim_row.is_visible()
             page_calc30.close()
         finally:
             context.close()

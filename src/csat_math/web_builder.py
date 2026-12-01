@@ -741,15 +741,7 @@ def _render_viewer_card(year: int, sec_name: str, cfg: dict[str, Any], row: dict
         row["forms"]["odd"]["official_answer"] != row["forms"]["even"]["official_answer"]
         or (row["forms"]["odd"].get("choice_order_in_odd") != row["forms"]["even"].get("choice_order_in_odd"))
     )
-    odd_even_banner = ""
-    if odd_even_diff:
-        odd_even_banner = (
-            '<div class="badge-row" style="margin-bottom:0.55rem;">'
-            '<span class="badge badge-warm">'
-            f'홀·짝 선지 순서 상이 (홀 {_esc(_format_answer_choice(row, "odd"))} · '
-            f'짝 {_esc(_format_answer_choice(row, "even"))})'
-            "</span></div>"
-        )
+    form_note = '<p class="viewer-note">홀수형과 짝수형의 선지 순서가 다릅니다.</p>' if odd_even_diff else ""
 
     portal_label = "평가원 기출 자료실 ↗" if "suneung.re.kr" in official_page_url else "공식 기출 자료실 ↗"
     has_pdf_urls = bool(odd_meta.get("pdf_url") or default_pdf_url)
@@ -767,26 +759,26 @@ def _render_viewer_card(year: int, sec_name: str, cfg: dict[str, Any], row: dict
         canvas_label = f"{year}학년도 {sec_name} {row['number']}번 공식 시험지 문항 영역"
 
         return (
-            '<section class="pdf-viewer-card" aria-label="공식 시험지 문제">'
+            '<section class="pdf-viewer-card" id="problem" aria-label="공식 시험지 문제">'
             '<script type="application/json" class="viewer-config">'
             f"{json_payload}"
             "</script>"
             '<div class="viewer-header">'
             '<h2 class="viewer-title">문제</h2>'
             '<div class="viewer-controls" role="group" aria-label="문제지 형 선택">'
-            f'<button type="button" class="btn btn-tab active" data-form-btn="odd" aria-pressed="true">홀수형 ({odd_meta["form_page"]}쪽)</button>'
-            f'<button type="button" class="btn btn-tab" data-form-btn="even" aria-pressed="false">짝수형 ({even_meta["form_page"]}쪽)</button>'
+            '<button type="button" class="btn btn-tab active" data-form-btn="odd" aria-pressed="true">홀수형</button>'
+            '<button type="button" class="btn btn-tab" data-form-btn="even" aria-pressed="false">짝수형</button>'
             "</div>"
             "</div>"
-            f"{odd_even_banner}"
             '<div class="viewer-canvas-wrap">'
             '<div class="viewer-status">'
-            '<span class="viewer-status-text">문제 이미지를 불러오는 중…</span>'
+            '<span class="viewer-status-text" role="status">문제 이미지를 불러오는 중…</span>'
             '<button type="button" class="btn btn-tab btn-retry-problem" hidden>다시 시도</button>'
             "</div>"
             f'<canvas class="viewer-canvas" role="img" aria-label="{_esc(canvas_label)}" hidden></canvas>'
             "</div>"
             f"{choices_html}"
+            f"{form_note}"
             '<div class="viewer-links">'
             f'<a class="viewer-direct-page-link" href="{_esc(odd_pdf_url)}#page={odd_meta["direct_page"]}" target="_blank" rel="noopener noreferrer">'
             f'원본 PDF 홀수형 {odd_meta["form_page"]}쪽 ↗</a>'
@@ -805,15 +797,15 @@ def _render_viewer_card(year: int, sec_name: str, cfg: dict[str, Any], row: dict
             "</div>"
         )
     else:
-        form_tabs_html = f'<span class="badge">홀수형 {odd_meta["form_page"]}쪽 · 짝수형 {even_meta["form_page"]}쪽</span>'
+        form_tabs_html = f'<span class="viewer-note">홀수형 {odd_meta["form_page"]}쪽 · 짝수형 {even_meta["form_page"]}쪽</span>'
 
     return (
-        '<section class="pdf-viewer-card" aria-label="공식 기출 문제 안내">'
+        '<section class="pdf-viewer-card" id="problem" aria-label="공식 기출 문제 안내">'
         '<div class="viewer-header">'
         '<h2 class="viewer-title">문제 안내</h2>'
         f"{form_tabs_html}"
         "</div>"
-        f"{odd_even_banner}"
+        f"{form_note}"
         '<p class="prose-body" style="font-size:0.9rem;color:var(--quiet);margin:0;">'
         "원문 시험지는 아래 공식 기출 자료실 링크에서 확인할 수 있습니다."
         "</p>"
@@ -852,8 +844,7 @@ def _render_verification_panel(
         return ""
 
     short_id = ver["short_id"]
-    badge_cls = f"badge-scope-{ver['formal_class']}" if ver["formal_class"] in ("model_to_answer", "partial") else "badge"
-    status_cls = "badge-status-passed" if ver["status"] == "passed" else "badge-status-pending"
+    status_label = {"passed": "통과", "failed": "미통과"}.get(ver["status"], ver["status"])
 
     odd_choice = _format_answer_choice(row, "odd")
     even_choice = _format_answer_choice(row, "even")
@@ -871,19 +862,36 @@ def _render_verification_panel(
 
     scope_html = ""
     if ver["scope_summary"]:
-        scope_html += f'<div class="prose-body" style="margin-top:0.5rem;"><strong>검증 범위 설명:</strong> {render_prose_html(ver["scope_summary"])}</div>'
+        scope_html += (
+            '<div class="verify-block">'
+            '<p class="verify-block-title">검증 범위 설명</p>'
+            f'<div class="prose-body">{render_prose_html(ver["scope_summary"])}</div>'
+            "</div>"
+        )
     if ver.get("formal_new"):
-        scope_html += f'<div class="prose-body" style="margin-top:0.4rem;"><strong>최신 형식화 범위:</strong> {render_prose_html(ver["formal_new"])}</div>'
+        scope_html += (
+            '<div class="verify-block">'
+            '<p class="verify-block-title">최신 형식화 범위</p>'
+            f'<div class="prose-body">{render_prose_html(ver["formal_new"])}</div>'
+            "</div>"
+        )
     if short_id == "COM-09":
         scope_html += (
-            '<div class="prose-body" style="margin-top:0.4rem;">'
-            "<strong>모듈별 범위 구분:</strong> <code>Common.lean</code>은 다항식 인수분해·구간 부호·끝값 합으로의 대수적 환원 정리를, "
+            '<div class="verify-block">'
+            '<p class="verify-block-title">모듈별 범위 구분</p>'
+            '<div class="prose-body"><p>'
+            "<code>Common.lean</code>은 다항식 인수분해·구간 부호·끝값 합으로의 대수적 환원 정리를, "
             "<code>CommonA.lean</code>(<code>q09_distance_integral</code>)은 정적분과 부정적분 연결까지 증명합니다."
-            "</div>"
+            "</p></div></div>"
         )
     if ver["assumptions"]:
         li_a = "".join(f"<li>{render_prose_html(a)}</li>" for a in ver["assumptions"])
-        scope_html += f'<div style="margin-top:0.5rem;"><strong>가정 및 형식화 범위 밖(formal_gap):</strong><ul>{li_a}</ul></div>'
+        scope_html += (
+            '<div class="verify-block">'
+            '<p class="verify-block-title">가정 및 형식화 범위 밖(formal_gap)</p>'
+            f'<ul class="verify-list">{li_a}</ul>'
+            "</div>"
+        )
 
     sympy_checks_html = ""
     if ver.get("sympy_checks"):
@@ -897,7 +905,7 @@ def _render_verification_panel(
                 )
         if sc_rows:
             sympy_checks_html = (
-                '<div style="margin-top:0.75rem;"><strong>SymPy 기호 검산 항목</strong>'
+                '<div class="verify-block"><p class="verify-block-title">SymPy 기호 검산 항목</p>'
                 '<div class="table-wrap"><table class="data-table">'
                 '<thead><tr><th scope="col">검산 항목</th><th scope="col">상태</th><th scope="col">내용</th></tr></thead>'
                 f"<tbody>{''.join(sc_rows)}</tbody></table></div></div>"
@@ -906,10 +914,20 @@ def _render_verification_panel(
     theorems_html = ""
     if ver["primary_theorems"]:
         li_t = "".join(_format_theorem_entry(t) for t in ver["primary_theorems"])
-        theorems_html += f'<div style="margin-top:0.75rem;"><strong>주요 Lean 정리:</strong><ul>{li_t}</ul></div>'
+        theorems_html += (
+            '<div class="verify-block"><p class="verify-block-title">주요 Lean 정리</p>'
+            f'<ul class="verify-list">{li_t}</ul></div>'
+        )
     if ver["supporting_lemmas"]:
         li_l = "".join(_format_theorem_entry(t) for t in ver["supporting_lemmas"])
-        theorems_html += f'<details class="meta-details" style="margin-top:0.5rem;"><summary>보조 레마 ({len(ver["supporting_lemmas"])}개)</summary><div class="meta-body"><ul>{li_l}</ul></div></details>'
+        theorems_html += (
+            '<details class="meta-details verify-subdetails">'
+            "<summary>"
+            f'<span class="summary-main"><span class="summary-title">보조 레마 ({len(ver["supporting_lemmas"])}개)</span></span>'
+            '<span class="summary-toggle" aria-hidden="true"></span>'
+            "</summary>"
+            f'<div class="meta-body"><ul class="verify-list">{li_l}</ul></div></details>'
+        )
 
     alts_claims_html = ""
     if ver["alternatives_claims"]:
@@ -925,11 +943,11 @@ def _render_verification_panel(
                 scheck = str(raw_scheck or "")
             lthms = ", ".join(ac.get("lean_theorems") or [])
             rows_html.append(
-                f"<tr><td><code>{_esc(aid)}</code></td><td>{render_prose_html(claim)}</td>"
+                f'<tr data-alt-claim-row="{_esc(aid)}"><td><code>{_esc(aid)}</code></td><td>{render_prose_html(claim)}</td>'
                 f"<td>{_esc(ascope)}</td><td><code>{_esc(scheck)}</code></td><td><code>{_esc(lthms)}</code></td></tr>"
             )
         alts_claims_html = (
-            '<div style="margin-top:0.75rem;"><strong>별해별 주장·검증 범위 연결</strong>'
+            '<div class="verify-block" id="verification-alternatives"><p class="verify-block-title">별해별 주장·검증 범위 연결</p>'
             '<div class="table-wrap"><table class="data-table">'
             '<thead><tr><th scope="col">별해 ID</th><th scope="col">수학적 주장</th><th scope="col">범위</th><th scope="col">SymPy 검산</th><th scope="col">연결 Lean 정리</th></tr></thead>'
             f"<tbody>{''.join(rows_html)}</tbody></table></div></div>"
@@ -952,9 +970,14 @@ def _render_verification_panel(
                     f"<td>{_esc(d_status)}</td><td><code>{_esc(d_ans)}</code></td><td>{_esc(match)}</td></tr>"
                 )
             frac_html = (
-                f'<details class="meta-details" style="margin-top:0.75rem;">'
-                f'<summary><span>독립 분수 입력 회귀 테스트 ({fc.get("case_count", len(fc["cases"]))}건)</span>'
-                f'<span class="badge badge-status-passed">{_esc(fc.get("status", "passed"))}</span></summary>'
+                '<details class="meta-details verify-subdetails">'
+                "<summary>"
+                '<span class="summary-main">'
+                f'<span class="summary-title">독립 분수 입력 회귀 테스트 ({fc.get("case_count", len(fc["cases"]))}건)</span>'
+                f'<span class="verify-summary-bar">{_esc(fc.get("status", "passed"))}</span>'
+                "</span>"
+                '<span class="summary-toggle" aria-hidden="true"></span>'
+                "</summary>"
                 '<div class="meta-body"><div class="table-wrap"><table class="data-table">'
                 '<thead><tr><th scope="col">케이스</th><th scope="col">입력 조건</th><th scope="col">직접 판정</th><th scope="col">결과/거부 사유</th><th scope="col">일치</th></tr></thead>'
                 f"<tbody>{''.join(case_rows)}</tbody></table></div></div></details>"
@@ -1022,22 +1045,23 @@ def _render_verification_panel(
         )
 
     manifest_url = _github_blob_url(commit_sha, ver["manifest_path"])
+    command_parts = " ".join(f"<span>{_esc(part)}</span>" for part in ver["cli_verify_cmd"].split())
 
     return (
-        '<details class="verification-details" data-testid="verification-panel">'
+        '<details class="verification-details" id="verification" data-testid="verification-panel">'
         "<summary>"
-        "<span>4점 검증 범위 · Lean 4 &amp; SymPy</span>"
-        '<span class="verify-summary-bar">'
-        f'<span class="badge {badge_cls}">{_esc(ver["scope_label"])}</span>'
-        f'<span class="badge {status_cls}">{_esc(ver["status"])}</span>'
+        '<span class="summary-main">'
+        '<span class="summary-title">4점 검증 · Lean 4 &amp; SymPy</span>'
+        f'<span class="verify-summary-bar">{_esc(ver["scope_label"])} · {_esc(status_label)}</span>'
         "</span>"
+        '<span class="summary-toggle" aria-hidden="true"></span>'
         "</summary>"
         '<div class="verification-body">'
         '<div class="cmd-box">'
-        f'<code class="cmd-code">{_esc(ver["cli_verify_cmd"])}</code>'
-        '<div style="display:flex;gap:0.5rem;align-items:center;flex-wrap:wrap;">'
+        f'<code class="cmd-code">{command_parts}</code>'
+        '<div class="cmd-actions">'
         f'<button type="button" class="btn btn-tab" data-copy-command="{_esc(ver["cli_verify_cmd"])}">실행 명령 복사</button>'
-        f'<a href="{_esc(manifest_url)}" target="_blank" rel="noopener noreferrer" class="btn commit-source-link">커밋 매니페스트 ↗</a>'
+        f'<a href="{_esc(manifest_url)}" target="_blank" rel="noopener noreferrer" class="commit-source-link verify-manifest-link">커밋 매니페스트 ↗</a>'
         "</div>"
         "</div>"
         f"{scope_html}"
@@ -1066,30 +1090,25 @@ def _render_item_page(
     item_template: str,
 ) -> str:
     short_id = item_short_id(row)
-    sec_name = next((s["name"] for s in cfg["sections"] if s["code"] == row["section"]), row["section"])
+    section_names = {section["code"]: section["name"] for section in cfg["sections"]}
+    sec_name = section_names.get(row["section"], row["section"])
     base_path = "../.."
 
     nav_links = [
-        '<a class="nav-pill" href="../../">홈</a>',
-        f'<a class="nav-pill active" href="../">{year} 목차</a>',
-        f'<a class="nav-pill" href="{_esc(GITHUB_REPO_URL)}" target="_blank" rel="noopener noreferrer">GitHub</a>',
+        f'<a href="../">{year} 목차</a>',
+        f'<a href="{_esc(GITHUB_REPO_URL)}" target="_blank" rel="noopener noreferrer">GitHub</a>',
     ]
 
     prev_link = (
-        f'<a class="btn" href="../{item_short_id(prev_row)}/">← {item_short_id(prev_row)}</a>'
+        f'<a rel="prev" href="../{item_short_id(prev_row)}/">← {_esc(section_names[prev_row["section"]])} {prev_row["number"]}번</a>'
         if prev_row
         else '<span></span>'
     )
     next_link = (
-        f'<a class="btn" href="../{item_short_id(next_row)}/">{item_short_id(next_row)} →</a>'
+        f'<a rel="next" href="../{item_short_id(next_row)}/">{_esc(section_names[next_row["section"]])} {next_row["number"]}번 →</a>'
         if next_row
         else '<span></span>'
     )
-
-    scope_badge = ""
-    if ver:
-        bcls = f"badge-scope-{ver['formal_class']}" if ver["formal_class"] in ("model_to_answer", "partial") else "badge"
-        scope_badge = f' · <span class="badge {bcls}">검증 {_esc(ver["scope_label"])}</span>'
 
     # 기본 풀이 단계 + 도해
     step_labels = row.get("step_labels") or []
@@ -1098,12 +1117,13 @@ def _render_item_page(
     for idx, step_body in enumerate(row["solution"], start=1):
         label = step_labels[idx - 1] if idx - 1 < len(step_labels) else ""
         title_html = f'<span class="step-title">{_esc(label)}</span>' if label else ""
+        step_header = (
+            f'<div class="step-header"><span class="step-num">{idx}.</span>{title_html}</div>'
+            if len(row["solution"]) > 1 or label else ""
+        )
         steps_html.append(
             '<div class="solution-step">'
-            '<div class="step-header">'
-            f'<span class="step-num">{idx}.</span>'
-            f"{title_html}"
-            "</div>"
+            f"{step_header}"
             f'<div class="step-body">{render_prose_html(step_body)}</div>'
             "</div>"
         )
@@ -1128,25 +1148,17 @@ def _render_item_page(
                 f'<div class="step-body">{render_prose_html(s_body)}</div>'
                 "</div>"
             )
-        claim_badge = ""
-        claim_box = ""
-        if ver and alt_id in ver["alternatives_claims"]:
-            ac = ver["alternatives_claims"][alt_id]
-            claim_badge = f'<span class="badge badge-accent">{_esc(ac.get("scope") or "검증 연결")}</span>'
-            if ac.get("claim"):
-                claim_box = (
-                    '<div class="first-idea-box" style="margin-top:0.5rem;">'
-                    f'<span class="box-label">검증 연결 ({_esc(alt_id)})</span>'
-                    f'<div class="prose-body">{render_prose_html(ac["claim"])}</div>'
-                    "</div>"
-                )
+        verification_link = (
+            f'<a class="alt-verification-link" href="#verification" data-target-alt-claim="{_esc(alt_id)}">별해의 검증 범위 보기</a>'
+            if ver and alt_id in ver["alternatives_claims"] else ""
+        )
         alts_html.append(
             f'<details class="alt-details" id="{_esc(alt_id)}">'
             "<summary>"
-            f'<span>다른 풀이 · {_esc(alt["title"])}</span>'
-            f'<span class="badge-row"><span class="badge">{_esc(alt_id)}</span>{claim_badge}</span>'
+            f'<span class="summary-main"><span class="summary-title">{_esc(alt["title"])}</span></span>'
+            '<span class="summary-toggle" aria-hidden="true"></span>'
             "</summary>"
-            f'<div class="alt-body">{claim_box}{"".join(alt_steps)}</div>'
+            f'<div class="alt-body">{"".join(alt_steps)}{verification_link}</div>'
             "</details>"
         )
 
@@ -1166,9 +1178,9 @@ def _render_item_page(
             if p_diag and p_diag.get("after_section") == sec_idx:
                 sec_blocks.append(_render_diagram_html(p_diag, base_path))
         deep_dive_html = (
-            '<section class="card deep-dive-card" aria-label="심화 증명">'
-            '<span class="box-label">심화 증명</span>'
-            f'<h2 class="deep-dive-heading">{_esc(proof["title"])}</h2>'
+            '<section class="deep-dive-card" id="proof" aria-label="심화 증명">'
+            '<h2 class="section-subhead">심화 증명</h2>'
+            f'<p class="deep-dive-heading">{_esc(proof["title"])}</p>'
             f'{"".join(sec_blocks)}'
             "</section>"
         )
@@ -1188,20 +1200,23 @@ def _render_item_page(
         analog_txt = ""
         if comp.get("analog_id"):
             analog_txt = (
-                f'<div style="margin-top:0.35rem;"><strong>유사 개념 문항 ({_esc(comp["analog_section"])} {comp["analog_number"]}번):</strong> '
-                f'{render_prose_html(comp.get("analog_reason", ""))}</div>'
+                '<div class="comparison-entry">'
+                f'<p class="comparison-title">유사 개념 문항 ({_esc(comp["analog_section"])} {comp["analog_number"]}번)</p>'
+                f'<div class="prose-body">{render_prose_html(comp.get("analog_reason", ""))}</div>'
+                "</div>"
             )
         comparison_html = (
             '<div class="comparison-box">'
-            f'<div><strong>전년 같은 번호 비교 ({_esc(comp["direction"])}):</strong> {render_prose_html(comp["reason"])}</div>'
+            '<div class="comparison-entry">'
+            f'<p class="comparison-title">전년 같은 번호 비교 ({_esc(comp["direction"])})</p>'
+            f'<div class="prose-body">{render_prose_html(comp["reason"])}</div>'
+            "</div>"
             f"{analog_txt}"
             "</div>"
         )
 
     # 성취기준 & 정답률 & 난도 근거 (필요할 때 여는 부가 메타데이터, 정적 HTML 보존)
-    standards_badges = "".join(
-        f'<span class="badge">{_esc(code)}</span>' for code in row.get("standards") or []
-    )
+    standards_codes = " · ".join(_esc(code) for code in row.get("standards") or [])
     std_rows = []
     for st in row.get("standard_steps") or []:
         std_rows.append(
@@ -1217,10 +1232,13 @@ def _render_item_page(
         )
     meta_html = (
         '<details class="meta-details">'
-        "<summary><span>성취기준·정답률 및 출제 메모</span><span class=\"badge\">2015 개정 교육과정</span></summary>"
+        "<summary>"
+        '<span class="summary-main"><span class="summary-title">성취기준·정답률 및 출제 메모</span></span>'
+        '<span class="summary-toggle" aria-hidden="true"></span>'
+        "</summary>"
         '<div class="meta-body">'
         f'<p class="prose-body" style="margin:0 0 0.6rem;color:var(--quiet);">{_esc(row["difficulty_reason"])}</p>'
-        + (f'<div class="badge-row" style="margin-bottom:0.6rem;">{standards_badges}</div>' if standards_badges else "")
+        + (f'<p class="standards-codes">2015 개정 교육과정 · {standards_codes}</p>' if standards_codes else "")
         + '<div class="table-wrap"><table class="data-table">'
         '<thead><tr><th scope="col">코드</th><th scope="col">과목</th><th scope="col">역할</th><th scope="col">적용</th></tr></thead>'
         f"<tbody>{''.join(std_rows)}</tbody></table></div>"
@@ -1244,35 +1262,44 @@ def _render_item_page(
     else:
         forms_answer_html = f"홀·짝 공통 {_esc(odd_ans_str)}"
 
+    outline_links = ['<a href="#problem">문제</a>', '<a href="#solution">기본 풀이</a>']
+    alternatives_html = ""
+    if alts_html:
+        outline_links.append('<a href="#alternatives">별해</a>')
+        alternatives_html = (
+            '<section class="alternatives-section" id="alternatives">'
+            '<h2 class="section-subhead">별해</h2>'
+            f'{"".join(alts_html)}</section>'
+        )
+    if proof:
+        outline_links.append('<a href="#proof">심화 증명</a>')
+    if ver:
+        outline_links.append('<a href="#verification">검증</a>')
+
     main_html = (
-        '<div class="item-nav-bar">'
-        f"{prev_link}"
-        f'<a class="nav-pill" href="../#sec-{_esc(row["section"])}">{_esc(sec_name)} 목록</a>'
-        f"{next_link}"
-        "</div>"
-        '<article class="card item-header">'
-        '<div class="item-eyebrow">'
-        f'<span class="item-eyebrow-primary">{year}학년도 · {_esc(sec_name)} {row["number"]}번</span>'
-        f'<span>{row["points"]}점 · {_esc(row["response_type"])} · 난도 {_esc(row["difficulty"])}{scope_badge}</span>'
-        "</div>"
+        '<header class="item-header">'
         f'<h1 class="item-title">{_esc(row["title"])}</h1>'
-        "</article>"
+        '<p class="item-context">'
+        f'<strong>{year}학년도 {_esc(sec_name)} {row["number"]}번</strong>'
+        f'<span>{row["points"]}점 · {_esc(row["response_type"])} · 난도 {_esc(row["difficulty"])}</span>'
+        "</p></header>"
+        f'<nav class="item-outline" aria-label="이 페이지에서">{"".join(outline_links)}</nav>'
         '<div class="item-workspace">'
         f'<div class="viewer-column">{_render_viewer_card(year, sec_name, cfg, row)}</div>'
         '<div class="solution-column">'
-        '<section class="card" aria-label="기본 풀이">'
+        '<section class="solution-section" id="solution" aria-label="기본 풀이">'
+        '<h2 class="section-subhead">기본 풀이</h2>'
         '<div class="first-idea-box">'
         '<span class="box-label">첫 단서</span>'
         f'<div class="prose-body">{render_prose_html(row["first_idea"])}</div>'
         "</div>"
-        '<h2 class="section-subhead">기본 풀이</h2>'
         f'{"".join(steps_html)}'
         '<div class="answer-box">'
-        f'<div class="answer-main">정답: {render_prose_html(row["answer_value"])}</div>'
+        f'<div class="answer-main"><span class="answer-label">정답</span> {render_prose_html(row["answer_value"])}</div>'
         f'<div class="answer-forms">{forms_answer_html}</div>'
         "</div>"
         "</section>"
-        f'{"".join(alts_html)}'
+        f"{alternatives_html}"
         f"{deep_dive_html}"
         f"{teaching_html}"
         f"{comparison_html}"
@@ -1280,6 +1307,10 @@ def _render_item_page(
         f"{_render_verification_panel(year, row, ver, base, commit_sha)}"
         "</div>"
         "</div>"
+        '<nav class="item-nav-bar" aria-label="문항 이동">'
+        f"{prev_link}"
+        f'<a href="../#sec-{_esc(row["section"])}">{_esc(sec_name)} 목록</a>'
+        f"{next_link}</nav>"
     )
 
     official_src_url = cfg["source_document"]["official_page_url"]
